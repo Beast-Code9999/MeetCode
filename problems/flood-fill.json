@@ -1,0 +1,134 @@
+{
+  "id": "flood-fill",
+  "title": "Flood Fill",
+  "difficulty": "Easy",
+  "topic": "graphs",
+  "description": "Starting at `image[sr][sc]`, recolour that pixel and every 4-directionally connected pixel of the same original colour to `color`. Return the image.\n\n```\n[[1,1,1],[1,1,0],[1,0,1]], 1, 1, 2  →  [[2,2,2],[2,2,0],[2,0,1]]\n```",
+  "functionName": "flood_fill",
+  "starterCode": {
+    "python": "def flood_fill(image, sr, sc, color):\n    pass\n",
+    "javascript": "function floodFill(image, sr, sc, color) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            1
+          ]
+        ],
+        1,
+        1,
+        2
+      ],
+      "expected": [
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          0
+        ],
+        [
+          2,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        0,
+        0,
+        0
+      ],
+      "expected": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1
+          ]
+        ],
+        1,
+        1,
+        1
+      ],
+      "expected": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          [
+            5
+          ]
+        ],
+        0,
+        0,
+        7
+      ],
+      "expected": [
+        [
+          7
+        ]
+      ]
+    }
+  ]
+}

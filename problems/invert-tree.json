@@ -1,0 +1,134 @@
+{
+  "id": "invert-tree",
+  "title": "Invert Binary Tree",
+  "difficulty": "Easy",
+  "topic": "trees",
+  "description": "Mirror the tree (swap every left/right child) and return the root.\n\nTrees are plain objects: `{\"val\": 1, \"left\": <node or null>, \"right\": <node or null>}` (a `dict` in Python), and an empty tree is `null`/`None`.",
+  "functionName": "invert_tree",
+  "starterCode": {
+    "python": "def invert_tree(root):\n    pass\n",
+    "javascript": "function invertTree(root) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        {
+          "val": 4,
+          "left": {
+            "val": 2,
+            "left": {
+              "val": 1,
+              "left": null,
+              "right": null
+            },
+            "right": {
+              "val": 3,
+              "left": null,
+              "right": null
+            }
+          },
+          "right": {
+            "val": 7,
+            "left": {
+              "val": 6,
+              "left": null,
+              "right": null
+            },
+            "right": {
+              "val": 9,
+              "left": null,
+              "right": null
+            }
+          }
+        }
+      ],
+      "expected": {
+        "val": 4,
+        "left": {
+          "val": 7,
+          "left": {
+            "val": 9,
+            "left": null,
+            "right": null
+          },
+          "right": {
+            "val": 6,
+            "left": null,
+            "right": null
+          }
+        },
+        "right": {
+          "val": 2,
+          "left": {
+            "val": 3,
+            "left": null,
+            "right": null
+          },
+          "right": {
+            "val": 1,
+            "left": null,
+            "right": null
+          }
+        }
+      }
+    },
+    {
+      "input": [
+        {
+          "val": 2,
+          "left": {
+            "val": 1,
+            "left": null,
+            "right": null
+          },
+          "right": {
+            "val": 3,
+            "left": null,
+            "right": null
+          }
+        }
+      ],
+      "expected": {
+        "val": 2,
+        "left": {
+          "val": 3,
+          "left": null,
+          "right": null
+        },
+        "right": {
+          "val": 1,
+          "left": null,
+          "right": null
+        }
+      }
+    },
+    {
+      "input": [
+        null
+      ],
+      "expected": null
+    },
+    {
+      "input": [
+        {
+          "val": 1,
+          "left": {
+            "val": 2,
+            "left": null,
+            "right": null
+          },
+          "right": null
+        }
+      ],
+      "expected": {
+        "val": 1,
+        "left": null,
+        "right": {
+          "val": 2,
+          "left": null,
+          "right": null
+        }
+      }
+    }
+  ]
+}

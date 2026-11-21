@@ -1,0 +1,120 @@
+{
+  "id": "diameter-of-binary-tree",
+  "title": "Diameter of Binary Tree",
+  "difficulty": "Easy",
+  "topic": "trees",
+  "description": "Return the number of **edges** on the longest path between any two nodes (it needn't pass through the root).\n\nTrees are plain objects: `{\"val\": 1, \"left\": <node or null>, \"right\": <node or null>}` (a `dict` in Python). An empty tree is `null`/`None`.",
+  "functionName": "diameter_of_binary_tree",
+  "starterCode": {
+    "python": "def diameter_of_binary_tree(root):\n    pass\n",
+    "javascript": "function diameterOfBinaryTree(root) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        {
+          "val": 1,
+          "left": {
+            "val": 2,
+            "left": {
+              "val": 4,
+              "left": null,
+              "right": null
+            },
+            "right": {
+              "val": 5,
+              "left": null,
+              "right": null
+            }
+          },
+          "right": {
+            "val": 3,
+            "left": null,
+            "right": null
+          }
+        }
+      ],
+      "expected": 3
+    },
+    {
+      "input": [
+        {
+          "val": 1,
+          "left": {
+            "val": 2,
+            "left": null,
+            "right": null
+          },
+          "right": null
+        }
+      ],
+      "expected": 1
+    },
+    {
+      "input": [
+        {
+          "val": 1,
+          "left": null,
+          "right": null
+        }
+      ],
+      "expected": 0
+    },
+    {
+      "input": [
+        {
+          "val": 1,
+          "left": {
+            "val": 2,
+            "left": {
+              "val": 3,
+              "left": {
+                "val": 4,
+                "left": null,
+                "right": null
+              },
+              "right": null
+            },
+            "right": null
+          },
+          "right": null
+        }
+      ],
+      "expected": 3
+    },
+    {
+      "input": [
+        {
+          "val": 1,
+          "left": {
+            "val": 2,
+            "left": {
+              "val": 4,
+              "left": {
+                "val": 6,
+                "left": null,
+                "right": null
+              },
+              "right": null
+            },
+            "right": {
+              "val": 5,
+              "left": null,
+              "right": {
+                "val": 7,
+                "left": null,
+                "right": null
+              }
+            }
+          },
+          "right": {
+            "val": 3,
+            "left": null,
+            "right": null
+          }
+        }
+      ],
+      "expected": 4
+    }
+  ]
+}

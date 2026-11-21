@@ -1,0 +1,118 @@
+{
+  "id": "max-area-of-island",
+  "title": "Max Area of Island",
+  "difficulty": "Medium",
+  "topic": "graphs",
+  "description": "`grid` holds 1 (land) and 0 (water). An island is 4-directionally connected land. Return the area of the largest island (0 if none).",
+  "functionName": "max_area_of_island",
+  "starterCode": {
+    "python": "def max_area_of_island(grid):\n    pass\n",
+    "javascript": "function maxAreaOfIsland(grid) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        [
+          [
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            1
+          ]
+        ]
+      ],
+      "expected": 5
+    },
+    {
+      "input": [
+        [
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "expected": 0
+    },
+    {
+      "input": [
+        [
+          [
+            1
+          ]
+        ]
+      ],
+      "expected": 1
+    },
+    {
+      "input": [
+        [
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            1
+          ]
+        ]
+      ],
+      "expected": 1
+    },
+    {
+      "input": [
+        [
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            1
+          ]
+        ]
+      ],
+      "expected": 4
+    }
+  ]
+}

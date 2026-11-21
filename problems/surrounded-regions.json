@@ -1,0 +1,146 @@
+{
+  "id": "surrounded-regions",
+  "title": "Surrounded Regions",
+  "difficulty": "Medium",
+  "topic": "graphs",
+  "description": "Capture every region of `\"O\"` that is completely surrounded by `\"X\"` (not connected to the border) by turning it into `\"X\"`. Return the board.",
+  "functionName": "solve",
+  "starterCode": {
+    "python": "def solve(board):\n    pass\n",
+    "javascript": "function solve(board) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        [
+          [
+            "X",
+            "X",
+            "X",
+            "X"
+          ],
+          [
+            "X",
+            "O",
+            "O",
+            "X"
+          ],
+          [
+            "X",
+            "X",
+            "O",
+            "X"
+          ],
+          [
+            "X",
+            "O",
+            "X",
+            "X"
+          ]
+        ]
+      ],
+      "expected": [
+        [
+          "X",
+          "X",
+          "X",
+          "X"
+        ],
+        [
+          "X",
+          "X",
+          "X",
+          "X"
+        ],
+        [
+          "X",
+          "X",
+          "X",
+          "X"
+        ],
+        [
+          "X",
+          "O",
+          "X",
+          "X"
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          [
+            "X"
+          ]
+        ]
+      ],
+      "expected": [
+        [
+          "X"
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          [
+            "O",
+            "O"
+          ],
+          [
+            "O",
+            "O"
+          ]
+        ]
+      ],
+      "expected": [
+        [
+          "O",
+          "O"
+        ],
+        [
+          "O",
+          "O"
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          [
+            "X",
+            "O",
+            "X"
+          ],
+          [
+            "O",
+            "X",
+            "O"
+          ],
+          [
+            "X",
+            "O",
+            "X"
+          ]
+        ]
+      ],
+      "expected": [
+        [
+          "X",
+          "O",
+          "X"
+        ],
+        [
+          "O",
+          "X",
+          "O"
+        ],
+        [
+          "X",
+          "O",
+          "X"
+        ]
+      ]
+    }
+  ]
+}

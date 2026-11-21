@@ -1,0 +1,206 @@
+{
+  "id": "lca-of-bst",
+  "title": "Lowest Common Ancestor of a BST",
+  "difficulty": "Medium",
+  "topic": "trees",
+  "description": "Given a binary **search** tree and two values `p` and `q` that are both in it, return the value of their lowest common ancestor (a node counts as its own ancestor).\n\nTrees are plain objects: `{\"val\": 1, \"left\": <node or null>, \"right\": <node or null>}` (a `dict` in Python). An empty tree is `null`/`None`.",
+  "functionName": "lowest_common_ancestor",
+  "starterCode": {
+    "python": "def lowest_common_ancestor(root, p, q):\n    pass\n",
+    "javascript": "function lowestCommonAncestor(root, p, q) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        {
+          "val": 6,
+          "left": {
+            "val": 2,
+            "left": {
+              "val": 0,
+              "left": null,
+              "right": null
+            },
+            "right": {
+              "val": 4,
+              "left": {
+                "val": 3,
+                "left": null,
+                "right": null
+              },
+              "right": {
+                "val": 5,
+                "left": null,
+                "right": null
+              }
+            }
+          },
+          "right": {
+            "val": 8,
+            "left": {
+              "val": 7,
+              "left": null,
+              "right": null
+            },
+            "right": {
+              "val": 9,
+              "left": null,
+              "right": null
+            }
+          }
+        },
+        2,
+        8
+      ],
+      "expected": 6
+    },
+    {
+      "input": [
+        {
+          "val": 6,
+          "left": {
+            "val": 2,
+            "left": {
+              "val": 0,
+              "left": null,
+              "right": null
+            },
+            "right": {
+              "val": 4,
+              "left": {
+                "val": 3,
+                "left": null,
+                "right": null
+              },
+              "right": {
+                "val": 5,
+                "left": null,
+                "right": null
+              }
+            }
+          },
+          "right": {
+            "val": 8,
+            "left": {
+              "val": 7,
+              "left": null,
+              "right": null
+            },
+            "right": {
+              "val": 9,
+              "left": null,
+              "right": null
+            }
+          }
+        },
+        2,
+        4
+      ],
+      "expected": 2
+    },
+    {
+      "input": [
+        {
+          "val": 2,
+          "left": {
+            "val": 1,
+            "left": null,
+            "right": null
+          },
+          "right": null
+        },
+        2,
+        1
+      ],
+      "expected": 2
+    },
+    {
+      "input": [
+        {
+          "val": 6,
+          "left": {
+            "val": 2,
+            "left": {
+              "val": 0,
+              "left": null,
+              "right": null
+            },
+            "right": {
+              "val": 4,
+              "left": {
+                "val": 3,
+                "left": null,
+                "right": null
+              },
+              "right": {
+                "val": 5,
+                "left": null,
+                "right": null
+              }
+            }
+          },
+          "right": {
+            "val": 8,
+            "left": {
+              "val": 7,
+              "left": null,
+              "right": null
+            },
+            "right": {
+              "val": 9,
+              "left": null,
+              "right": null
+            }
+          }
+        },
+        3,
+        5
+      ],
+      "expected": 4
+    },
+    {
+      "input": [
+        {
+          "val": 6,
+          "left": {
+            "val": 2,
+            "left": {
+              "val": 0,
+              "left": null,
+              "right": null
+            },
+            "right": {
+              "val": 4,
+              "left": {
+                "val": 3,
+                "left": null,
+                "right": null
+              },
+              "right": {
+                "val": 5,
+                "left": null,
+                "right": null
+              }
+            }
+          },
+          "right": {
+            "val": 8,
+            "left": {
+              "val": 7,
+              "left": null,
+              "right": null
+            },
+            "right": {
+              "val": 9,
+              "left": null,
+              "right": null
+            }
+          }
+        },
+        7,
+        9
+      ],
+      "expected": 8
+    }
+  ]
+}

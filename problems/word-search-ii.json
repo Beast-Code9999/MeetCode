@@ -1,0 +1,131 @@
+{
+  "id": "word-search-ii",
+  "title": "Word Search II",
+  "difficulty": "Hard",
+  "topic": "tries",
+  "description": "🐉 **Boss of the Cattle Station Strings.** Return every word from `words` that can be traced in the grid (adjacent cells, each used once per word), **sorted alphabetically**.\n\n```\nwords = [\"oath\", \"pea\", \"eat\", \"rain\"]  →  [\"eat\", \"oath\"]\n```",
+  "functionName": "find_words",
+  "starterCode": {
+    "python": "def find_words(board, words):\n    pass\n",
+    "javascript": "function findWords(board, words) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        [
+          [
+            "o",
+            "a",
+            "a",
+            "n"
+          ],
+          [
+            "e",
+            "t",
+            "a",
+            "e"
+          ],
+          [
+            "i",
+            "h",
+            "k",
+            "r"
+          ],
+          [
+            "i",
+            "f",
+            "l",
+            "v"
+          ]
+        ],
+        [
+          "oath",
+          "pea",
+          "eat",
+          "rain"
+        ]
+      ],
+      "expected": [
+        "eat",
+        "oath"
+      ]
+    },
+    {
+      "input": [
+        [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "c",
+            "d"
+          ]
+        ],
+        [
+          "abcb"
+        ]
+      ],
+      "expected": []
+    },
+    {
+      "input": [
+        [
+          [
+            "a"
+          ]
+        ],
+        [
+          "a",
+          "b"
+        ]
+      ],
+      "expected": [
+        "a"
+      ]
+    },
+    {
+      "input": [
+        [
+          [
+            "o",
+            "a",
+            "a",
+            "n"
+          ],
+          [
+            "e",
+            "t",
+            "a",
+            "e"
+          ],
+          [
+            "i",
+            "h",
+            "k",
+            "r"
+          ],
+          [
+            "i",
+            "f",
+            "l",
+            "v"
+          ]
+        ],
+        [
+          "oat",
+          "eta",
+          "tea",
+          "hike",
+          "oath",
+          "kite"
+        ]
+      ],
+      "expected": [
+        "eta",
+        "oat",
+        "oath"
+      ]
+    }
+  ]
+}

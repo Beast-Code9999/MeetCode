@@ -1,0 +1,70 @@
+{
+  "id": "word-break",
+  "title": "Word Break",
+  "difficulty": "Medium",
+  "topic": "dp",
+  "description": "Can `s` be split into a sequence of words from `word_dict` (words may repeat)?\n\n```\n\"applepenapple\", [\"apple\", \"pen\"]  →  true\n\"catsandog\", [\"cats\",\"dog\",\"sand\",\"and\",\"cat\"]  →  false\n```",
+  "functionName": "word_break",
+  "starterCode": {
+    "python": "def word_break(s, word_dict):\n    pass\n",
+    "javascript": "function wordBreak(s, wordDict) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        "applepenapple",
+        [
+          "apple",
+          "pen"
+        ]
+      ],
+      "expected": true
+    },
+    {
+      "input": [
+        "catsandog",
+        [
+          "cats",
+          "dog",
+          "sand",
+          "and",
+          "cat"
+        ]
+      ],
+      "expected": false
+    },
+    {
+      "input": [
+        "crocodile",
+        [
+          "croc",
+          "o",
+          "dile"
+        ]
+      ],
+      "expected": true
+    },
+    {
+      "input": [
+        "billabong",
+        [
+          "bill",
+          "a",
+          "bong",
+          "abo"
+        ]
+      ],
+      "expected": true
+    },
+    {
+      "input": [
+        "aaaaaaa",
+        [
+          "aaaa",
+          "aaa"
+        ]
+      ],
+      "expected": true
+    }
+  ]
+}

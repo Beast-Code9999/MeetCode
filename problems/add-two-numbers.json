@@ -1,0 +1,150 @@
+{
+  "id": "add-two-numbers",
+  "title": "Add Two Numbers",
+  "difficulty": "Medium",
+  "topic": "linked-list",
+  "description": "Two non-negative numbers are stored as linked lists of digits in **reverse order** (ones digit first). Return their sum in the same format.\n\nLinked lists are plain objects: `{\"val\": 1, \"next\": <node or null>}` (a `dict` in Python). An empty list is `null`/`None`.\n\n```\n2→4→3  +  5→6→4   =   7→0→8     (342 + 465 = 807)\n```",
+  "functionName": "add_two_numbers",
+  "starterCode": {
+    "python": "def add_two_numbers(l1, l2):\n    pass\n",
+    "javascript": "function addTwoNumbers(l1, l2) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        {
+          "val": 2,
+          "next": {
+            "val": 4,
+            "next": {
+              "val": 3,
+              "next": null
+            }
+          }
+        },
+        {
+          "val": 5,
+          "next": {
+            "val": 6,
+            "next": {
+              "val": 4,
+              "next": null
+            }
+          }
+        }
+      ],
+      "expected": {
+        "val": 7,
+        "next": {
+          "val": 0,
+          "next": {
+            "val": 8,
+            "next": null
+          }
+        }
+      }
+    },
+    {
+      "input": [
+        {
+          "val": 0,
+          "next": null
+        },
+        {
+          "val": 0,
+          "next": null
+        }
+      ],
+      "expected": {
+        "val": 0,
+        "next": null
+      }
+    },
+    {
+      "input": [
+        {
+          "val": 9,
+          "next": {
+            "val": 9,
+            "next": {
+              "val": 9,
+              "next": {
+                "val": 9,
+                "next": {
+                  "val": 9,
+                  "next": {
+                    "val": 9,
+                    "next": {
+                      "val": 9,
+                      "next": null
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "val": 9,
+          "next": {
+            "val": 9,
+            "next": {
+              "val": 9,
+              "next": {
+                "val": 9,
+                "next": null
+              }
+            }
+          }
+        }
+      ],
+      "expected": {
+        "val": 8,
+        "next": {
+          "val": 9,
+          "next": {
+            "val": 9,
+            "next": {
+              "val": 9,
+              "next": {
+                "val": 0,
+                "next": {
+                  "val": 0,
+                  "next": {
+                    "val": 0,
+                    "next": {
+                      "val": 1,
+                      "next": null
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "input": [
+        {
+          "val": 1,
+          "next": {
+            "val": 8,
+            "next": null
+          }
+        },
+        {
+          "val": 0,
+          "next": null
+        }
+      ],
+      "expected": {
+        "val": 1,
+        "next": {
+          "val": 8,
+          "next": null
+        }
+      }
+    }
+  ]
+}

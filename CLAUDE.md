@@ -1,0 +1,50 @@
+# MeetCode — competitive coding practice for a friend group
+
+The RANKING SYSTEM is the heart of this app. Every feature should feed into it:
+solving problems earns rating, ranks are visible everywhere, and the leaderboard
+is the home page. Make rank-ups, streaks and duels feel fun and celebratory.
+
+## Stack
+- React + Vite + TypeScript, Tailwind CSS, Framer Motion (animations), canvas-confetti
+- Monaco editor (`@monaco-editor/react`)
+- Code execution in the browser only:
+  - Python via Pyodide in a Web Worker; JavaScript in a separate Web Worker
+  - 5s timeout per run; terminate + recreate the worker on timeout
+- Supabase: auth (GitHub + email magic link + guest mode via anonymous sign-ins, SPEC §25), Postgres, Realtime (live leaderboard/duels)
+- Cloudflare Pages (static build, `dist/`)
+
+## Game systems
+ALL ranking/gamification rules (MP formula, tiers, streaks, seasons, duels, bounties, crowns,
+coins, power-ups, quests, Season Pass, Battle Royale, badges, data model, server functions,
+build phases) live in **SPEC.md**. Read it before working on any feature. Build in the phase
+order in SPEC.md §22 and stop after each phase.
+
+## Folder structure
+- `src/pages/` — Home/Leaderboard, Problems, Problem, Duel, Arena, Quests, Pass, Shop, Profile, Settings, Admin, Login, Chat, Meet, Bugle
+- `src/components/` — UI (TierBadge, StreakFlame, EvolutionOverlay, Podium, ChatPanel...); `src/components/pixel/` — the kit (Sprite, Critter/CritterAvatar + Chomp mascot, PixelCard/Button/Bar, SwampScene)
+- `src/lib/critters.ts` (the 9 playable species), `src/lib/croc.ts` (Chomp), `src/lib/draw.ts`, `src/lib/sprites.ts` — all pixel art (preview: `node scripts/sprite-sheet.ts out.png [roo,frog]`); `src/lib/frame.ts` — rounded "modern pixel" surfaces
+- `src/runners/` — workers plus runner API (`runPython`, `runJS`)
+- `src/lib/` — supabase client, ranking helpers (tier from MP, etc.)
+- `problems/` — one JSON per problem (schema below)
+- `supabase/` — `schema.sql`, `functions.sql` (award_points, duel resolution, weekly reset via pg_cron)
+
+## Problem JSON schema
+```json
+{
+  "id": "two-sum", "title": "Two Sum", "difficulty": "Easy",
+  "description": "Markdown...", "functionName": "two_sum",
+  "starterCode": { "python": "def two_sum(nums, target):\n    pass", "javascript": "function twoSum(nums, target) {\n}" },
+  "tests": [{ "input": [[2,7,11,15], 9], "expected": [0,1] }]
+}
+```
+
+## Database
+Full schema, server functions, RLS and Realtime channels: SPEC.md §20.
+
+## Commands
+- `npm run dev` · `npm run build` · `npm run lint`
+
+## Rules
+- Never commit `.env` (`VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`)
+- Small functional components plus hooks
+- After each feature works, stop and tell me so I can test and commit

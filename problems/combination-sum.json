@@ -1,0 +1,142 @@
+{
+  "id": "combination-sum",
+  "title": "Combination Sum",
+  "difficulty": "Medium",
+  "topic": "backtracking",
+  "description": "Using the distinct `candidates` (each may be reused any number of times), list every combination adding to `target`. Each combination ascending; return the list **sorted lexicographically** (compare element by element; a shorter list that is a prefix comes first, like Python's `sorted`).\n\n```\n[2, 3, 6, 7], 7  →  [[2, 2, 3], [7]]\n```",
+  "functionName": "combination_sum",
+  "starterCode": {
+    "python": "def combination_sum(candidates, target):\n    pass\n",
+    "javascript": "function combinationSum(candidates, target) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        [
+          2,
+          3,
+          6,
+          7
+        ],
+        7
+      ],
+      "expected": [
+        [
+          2,
+          2,
+          3
+        ],
+        [
+          7
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          2,
+          3,
+          5
+        ],
+        8
+      ],
+      "expected": [
+        [
+          2,
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          3,
+          3
+        ],
+        [
+          3,
+          5
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          2
+        ],
+        1
+      ],
+      "expected": []
+    },
+    {
+      "input": [
+        [
+          7,
+          3,
+          2
+        ],
+        18
+      ],
+      "expected": [
+        [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          3,
+          3
+        ],
+        [
+          2,
+          2,
+          2,
+          2,
+          3,
+          7
+        ],
+        [
+          2,
+          2,
+          2,
+          3,
+          3,
+          3,
+          3
+        ],
+        [
+          2,
+          2,
+          7,
+          7
+        ],
+        [
+          2,
+          3,
+          3,
+          3,
+          7
+        ],
+        [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      ]
+    }
+  ]
+}

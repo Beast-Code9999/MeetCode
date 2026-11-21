@@ -1,0 +1,110 @@
+{
+  "id": "reorder-list",
+  "title": "Reorder List",
+  "difficulty": "Medium",
+  "topic": "linked-list",
+  "description": "Rearrange `L0 → L1 → … → Ln` into `L0 → Ln → L1 → Ln-1 → L2 → …` by relinking nodes (don't just change values). Return the head.\n\nLinked lists are plain objects: `{\"val\": 1, \"next\": <node or null>}` (a `dict` in Python). An empty list is `null`/`None`.\n\n```\n1→2→3→4→5   →   1→5→2→4→3\n```",
+  "functionName": "reorder_list",
+  "starterCode": {
+    "python": "def reorder_list(head):\n    pass\n",
+    "javascript": "function reorderList(head) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        {
+          "val": 1,
+          "next": {
+            "val": 2,
+            "next": {
+              "val": 3,
+              "next": {
+                "val": 4,
+                "next": null
+              }
+            }
+          }
+        }
+      ],
+      "expected": {
+        "val": 1,
+        "next": {
+          "val": 4,
+          "next": {
+            "val": 2,
+            "next": {
+              "val": 3,
+              "next": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "input": [
+        {
+          "val": 1,
+          "next": {
+            "val": 2,
+            "next": {
+              "val": 3,
+              "next": {
+                "val": 4,
+                "next": {
+                  "val": 5,
+                  "next": null
+                }
+              }
+            }
+          }
+        }
+      ],
+      "expected": {
+        "val": 1,
+        "next": {
+          "val": 5,
+          "next": {
+            "val": 2,
+            "next": {
+              "val": 4,
+              "next": {
+                "val": 3,
+                "next": null
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "input": [
+        {
+          "val": 1,
+          "next": null
+        }
+      ],
+      "expected": {
+        "val": 1,
+        "next": null
+      }
+    },
+    {
+      "input": [
+        {
+          "val": 1,
+          "next": {
+            "val": 2,
+            "next": null
+          }
+        }
+      ],
+      "expected": {
+        "val": 1,
+        "next": {
+          "val": 2,
+          "next": null
+        }
+      }
+    }
+  ]
+}

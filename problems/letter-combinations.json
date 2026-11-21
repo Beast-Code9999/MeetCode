@@ -1,0 +1,69 @@
+{
+  "id": "letter-combinations",
+  "title": "Letter Combinations of a Phone Number",
+  "difficulty": "Medium",
+  "topic": "backtracking",
+  "description": "Using the old phone keypad (2 → abc, 3 → def, …, 9 → wxyz), return every letter string `digits` could spell, **sorted**. Empty input → `[]`.\n\n```\n\"23\"  →  [\"ad\",\"ae\",\"af\",\"bd\",\"be\",\"bf\",\"cd\",\"ce\",\"cf\"]\n```",
+  "functionName": "letter_combinations",
+  "starterCode": {
+    "python": "def letter_combinations(digits):\n    pass\n",
+    "javascript": "function letterCombinations(digits) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        "23"
+      ],
+      "expected": [
+        "ad",
+        "ae",
+        "af",
+        "bd",
+        "be",
+        "bf",
+        "cd",
+        "ce",
+        "cf"
+      ]
+    },
+    {
+      "input": [
+        ""
+      ],
+      "expected": []
+    },
+    {
+      "input": [
+        "2"
+      ],
+      "expected": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    {
+      "input": [
+        "79"
+      ],
+      "expected": [
+        "pw",
+        "px",
+        "py",
+        "pz",
+        "qw",
+        "qx",
+        "qy",
+        "qz",
+        "rw",
+        "rx",
+        "ry",
+        "rz",
+        "sw",
+        "sx",
+        "sy",
+        "sz"
+      ]
+    }
+  ]
+}

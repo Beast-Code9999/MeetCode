@@ -1,0 +1,38 @@
+{
+  "id": "reverse-bits",
+  "title": "Reverse Bits",
+  "difficulty": "Easy",
+  "topic": "bits",
+  "description": "Reverse the bits of the **32-bit unsigned** integer `n` and return the result (as an unsigned number).\n\n```\n43261596  →  964176192\n```",
+  "functionName": "reverse_bits",
+  "starterCode": {
+    "python": "def reverse_bits(n):\n    pass\n",
+    "javascript": "function reverseBits(n) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        43261596
+      ],
+      "expected": 964176192
+    },
+    {
+      "input": [
+        4294967293
+      ],
+      "expected": 3221225471
+    },
+    {
+      "input": [
+        0
+      ],
+      "expected": 0
+    },
+    {
+      "input": [
+        1
+      ],
+      "expected": 2147483648
+    }
+  ]
+}

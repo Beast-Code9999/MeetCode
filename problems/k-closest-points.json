@@ -1,0 +1,114 @@
+{
+  "id": "k-closest-points",
+  "title": "K Closest Points to Origin",
+  "difficulty": "Medium",
+  "topic": "heap",
+  "description": "Return the `k` points closest to `(0, 0)` by Euclidean distance, ordered by distance (ties broken by x, then y).\n\n```\n[[3,3], [5,-1], [-2,4]], k = 2  →  [[3,3], [-2,4]]\n```",
+  "functionName": "k_closest",
+  "starterCode": {
+    "python": "def k_closest(points, k):\n    pass\n",
+    "javascript": "function kClosest(points, k) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        [
+          [
+            1,
+            3
+          ],
+          [
+            -2,
+            2
+          ]
+        ],
+        1
+      ],
+      "expected": [
+        [
+          -2,
+          2
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          [
+            3,
+            3
+          ],
+          [
+            5,
+            -1
+          ],
+          [
+            -2,
+            4
+          ]
+        ],
+        2
+      ],
+      "expected": [
+        [
+          3,
+          3
+        ],
+        [
+          -2,
+          4
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        2
+      ],
+      "expected": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          [
+            2,
+            2
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        1
+      ],
+      "expected": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  ]
+}

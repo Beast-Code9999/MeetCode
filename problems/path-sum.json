@@ -1,0 +1,113 @@
+{
+  "id": "path-sum",
+  "title": "Path Sum",
+  "difficulty": "Easy",
+  "topic": "trees",
+  "description": "Is there a **root-to-leaf** path whose values add up to `target_sum`? (A leaf has no children.)\n\nTrees are plain objects: `{\"val\": 1, \"left\": <node or null>, \"right\": <node or null>}` (a `dict` in Python). An empty tree is `null`/`None`.",
+  "functionName": "has_path_sum",
+  "starterCode": {
+    "python": "def has_path_sum(root, target_sum):\n    pass\n",
+    "javascript": "function hasPathSum(root, targetSum) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        {
+          "val": 5,
+          "left": {
+            "val": 4,
+            "left": {
+              "val": 11,
+              "left": {
+                "val": 7,
+                "left": null,
+                "right": null
+              },
+              "right": {
+                "val": 2,
+                "left": null,
+                "right": null
+              }
+            },
+            "right": null
+          },
+          "right": {
+            "val": 8,
+            "left": {
+              "val": 13,
+              "left": null,
+              "right": null
+            },
+            "right": {
+              "val": 4,
+              "left": null,
+              "right": {
+                "val": 1,
+                "left": null,
+                "right": null
+              }
+            }
+          }
+        },
+        22
+      ],
+      "expected": true
+    },
+    {
+      "input": [
+        {
+          "val": 1,
+          "left": {
+            "val": 2,
+            "left": null,
+            "right": null
+          },
+          "right": {
+            "val": 3,
+            "left": null,
+            "right": null
+          }
+        },
+        5
+      ],
+      "expected": false
+    },
+    {
+      "input": [
+        null,
+        0
+      ],
+      "expected": false
+    },
+    {
+      "input": [
+        {
+          "val": 1,
+          "left": {
+            "val": 2,
+            "left": null,
+            "right": null
+          },
+          "right": null
+        },
+        1
+      ],
+      "expected": false
+    },
+    {
+      "input": [
+        {
+          "val": -2,
+          "left": null,
+          "right": {
+            "val": -3,
+            "left": null,
+            "right": null
+          }
+        },
+        -5
+      ],
+      "expected": true
+    }
+  ]
+}

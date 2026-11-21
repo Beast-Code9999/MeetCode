@@ -1,0 +1,94 @@
+{
+  "id": "implement-trie",
+  "title": "Implement a Trie",
+  "difficulty": "Medium",
+  "topic": "tries",
+  "description": "Build a prefix tree supporting `insert(word)`, `search(word)` (exact word inserted?) and `startsWith(prefix)` (any inserted word begins with it?).\n\nYou get two lists: `ops` (method names) and `args` (each call's arguments). Run them in order and **return a list with each call's result** (`null`/`None` for calls that return nothing).\n\n```\nops  = [\"insert\", \"search\", \"search\", \"startsWith\", \"insert\", \"search\"]\nargs = [[\"apple\"], [\"apple\"], [\"app\"], [\"app\"], [\"app\"], [\"app\"]]\n→ [null, true, false, true, null, true]\n```",
+  "functionName": "trie_ops",
+  "starterCode": {
+    "python": "def trie_ops(ops, args):\n    pass\n",
+    "javascript": "function trieOps(ops, args) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        [
+          "insert",
+          "search",
+          "search",
+          "startsWith",
+          "insert",
+          "search"
+        ],
+        [
+          [
+            "apple"
+          ],
+          [
+            "apple"
+          ],
+          [
+            "app"
+          ],
+          [
+            "app"
+          ],
+          [
+            "app"
+          ],
+          [
+            "app"
+          ]
+        ]
+      ],
+      "expected": [
+        null,
+        true,
+        false,
+        true,
+        null,
+        true
+      ]
+    },
+    {
+      "input": [
+        [
+          "insert",
+          "insert",
+          "startsWith",
+          "search",
+          "startsWith",
+          "search"
+        ],
+        [
+          [
+            "croc"
+          ],
+          [
+            "crocodile"
+          ],
+          [
+            "croco"
+          ],
+          [
+            "cro"
+          ],
+          [
+            "dog"
+          ],
+          [
+            "crocodile"
+          ]
+        ]
+      ],
+      "expected": [
+        null,
+        null,
+        true,
+        false,
+        false,
+        true
+      ]
+    }
+  ]
+}

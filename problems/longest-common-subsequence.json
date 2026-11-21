@@ -1,0 +1,49 @@
+{
+  "id": "longest-common-subsequence",
+  "title": "Longest Common Subsequence",
+  "difficulty": "Medium",
+  "topic": "dp",
+  "description": "Return the length of the longest subsequence common to both strings (0 if none).\n\n```\n\"abcde\", \"ace\"  →  3\n```",
+  "functionName": "longest_common_subsequence",
+  "starterCode": {
+    "python": "def longest_common_subsequence(text1, text2):\n    pass\n",
+    "javascript": "function longestCommonSubsequence(text1, text2) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        "abcde",
+        "ace"
+      ],
+      "expected": 3
+    },
+    {
+      "input": [
+        "abc",
+        "abc"
+      ],
+      "expected": 3
+    },
+    {
+      "input": [
+        "abc",
+        "def"
+      ],
+      "expected": 0
+    },
+    {
+      "input": [
+        "crocodile",
+        "cordial"
+      ],
+      "expected": 5
+    },
+    {
+      "input": [
+        "bsbininm",
+        "jmjkbkjkv"
+      ],
+      "expected": 1
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "id": "pascals-triangle",
+  "title": "Pascal's Triangle",
+  "difficulty": "Easy",
+  "topic": "arrays",
+  "description": "Return the first `num_rows` rows of Pascal's triangle.\n\n```\n5  →  [[1],[1,1],[1,2,1],[1,3,3,1],[1,4,6,4,1]]\n```",
+  "functionName": "generate",
+  "starterCode": {
+    "python": "def generate(num_rows):\n    pass\n",
+    "javascript": "function generate(numRows) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        1
+      ],
+      "expected": [
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "input": [
+        2
+      ],
+      "expected": [
+        [
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "input": [
+        5
+      ],
+      "expected": [
+        [
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2,
+          1
+        ],
+        [
+          1,
+          3,
+          3,
+          1
+        ],
+        [
+          1,
+          4,
+          6,
+          4,
+          1
+        ]
+      ]
+    },
+    {
+      "input": [
+        7
+      ],
+      "expected": [
+        [
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2,
+          1
+        ],
+        [
+          1,
+          3,
+          3,
+          1
+        ],
+        [
+          1,
+          4,
+          6,
+          4,
+          1
+        ],
+        [
+          1,
+          5,
+          10,
+          10,
+          5,
+          1
+        ],
+        [
+          1,
+          6,
+          15,
+          20,
+          15,
+          6,
+          1
+        ]
+      ]
+    }
+  ]
+}

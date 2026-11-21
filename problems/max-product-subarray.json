@@ -1,0 +1,73 @@
+{
+  "id": "max-product-subarray",
+  "title": "Maximum Product Subarray",
+  "difficulty": "Medium",
+  "topic": "dp",
+  "description": "Return the largest product of any contiguous non-empty subarray.\n\n```\n[2, 3, -2, 4]  →  6\n[-2, 3, -4]    →  24\n```",
+  "functionName": "max_product",
+  "starterCode": {
+    "python": "def max_product(nums):\n    pass\n",
+    "javascript": "function maxProduct(nums) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        [
+          2,
+          3,
+          -2,
+          4
+        ]
+      ],
+      "expected": 6
+    },
+    {
+      "input": [
+        [
+          -2,
+          0,
+          -1
+        ]
+      ],
+      "expected": 0
+    },
+    {
+      "input": [
+        [
+          -2,
+          3,
+          -4
+        ]
+      ],
+      "expected": 24
+    },
+    {
+      "input": [
+        [
+          -2
+        ]
+      ],
+      "expected": -2
+    },
+    {
+      "input": [
+        [
+          0,
+          2
+        ]
+      ],
+      "expected": 2
+    },
+    {
+      "input": [
+        [
+          -1,
+          -2,
+          -9,
+          -6
+        ]
+      ],
+      "expected": 108
+    }
+  ]
+}

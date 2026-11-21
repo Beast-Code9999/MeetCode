@@ -1,0 +1,38 @@
+{
+  "id": "reverse-words",
+  "title": "Reverse Words in a String",
+  "difficulty": "Medium",
+  "topic": "strings",
+  "description": "Reverse the order of the words. Remove leading/trailing spaces and collapse multiple spaces into one.\n\n```\n\"  the sky   is blue \"  →  \"blue is sky the\"\n```",
+  "functionName": "reverse_words",
+  "starterCode": {
+    "python": "def reverse_words(s):\n    pass\n",
+    "javascript": "function reverseWords(s) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        "the sky is blue"
+      ],
+      "expected": "blue is sky the"
+    },
+    {
+      "input": [
+        "  hello world  "
+      ],
+      "expected": "world hello"
+    },
+    {
+      "input": [
+        "a good   example"
+      ],
+      "expected": "example good a"
+    },
+    {
+      "input": [
+        "croc"
+      ],
+      "expected": "croc"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "id": "best-time-stock",
+  "title": "Best Time to Buy & Sell",
+  "difficulty": "Easy",
+  "topic": "arrays",
+  "description": "`prices[i]` is a stock price on day `i`. Buy once and sell once later. Return the max profit (0 if none).\n\n```\n[7, 1, 5, 3, 6, 4]  →  5\n```",
+  "functionName": "max_profit",
+  "starterCode": {
+    "python": "def max_profit(prices):\n    pass\n",
+    "javascript": "function maxProfit(prices) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        [
+          7,
+          1,
+          5,
+          3,
+          6,
+          4
+        ]
+      ],
+      "expected": 5
+    },
+    {
+      "input": [
+        [
+          7,
+          6,
+          4,
+          3,
+          1
+        ]
+      ],
+      "expected": 0
+    },
+    {
+      "input": [
+        [
+          1
+        ]
+      ],
+      "expected": 0
+    },
+    {
+      "input": [
+        [
+          2,
+          4,
+          1
+        ]
+      ],
+      "expected": 2
+    },
+    {
+      "input": [
+        [
+          3,
+          3,
+          5,
+          0,
+          0,
+          3,
+          1,
+          4
+        ]
+      ],
+      "expected": 4
+    }
+  ]
+}

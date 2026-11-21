@@ -1,0 +1,64 @@
+{
+  "id": "generate-parentheses",
+  "title": "Generate Parentheses",
+  "difficulty": "Medium",
+  "topic": "backtracking",
+  "description": "Return every well-formed string of `n` pairs of parentheses, **sorted** (plain string order, `\"(\"` before `\")\"`).\n\n```\n3  →  [\"((()))\", \"(()())\", \"(())()\", \"()(())\", \"()()()\"]\n```",
+  "functionName": "generate_parenthesis",
+  "starterCode": {
+    "python": "def generate_parenthesis(n):\n    pass\n",
+    "javascript": "function generateParenthesis(n) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        1
+      ],
+      "expected": [
+        "()"
+      ]
+    },
+    {
+      "input": [
+        2
+      ],
+      "expected": [
+        "(())",
+        "()()"
+      ]
+    },
+    {
+      "input": [
+        3
+      ],
+      "expected": [
+        "((()))",
+        "(()())",
+        "(())()",
+        "()(())",
+        "()()()"
+      ]
+    },
+    {
+      "input": [
+        4
+      ],
+      "expected": [
+        "(((())))",
+        "((()()))",
+        "((())())",
+        "((()))()",
+        "(()(()))",
+        "(()()())",
+        "(()())()",
+        "(())(())",
+        "(())()()",
+        "()((()))",
+        "()(()())",
+        "()(())()",
+        "()()(())",
+        "()()()()"
+      ]
+    }
+  ]
+}

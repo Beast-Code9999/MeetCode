@@ -1,0 +1,49 @@
+{
+  "id": "distinct-subsequences",
+  "title": "Distinct Subsequences",
+  "difficulty": "Hard",
+  "topic": "dp",
+  "description": "In how many different ways does `t` appear as a subsequence of `s`?\n\n```\n\"rabbbit\", \"rabbit\"  →  3\n```",
+  "functionName": "num_distinct",
+  "starterCode": {
+    "python": "def num_distinct(s, t):\n    pass\n",
+    "javascript": "function numDistinct(s, t) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        "rabbbit",
+        "rabbit"
+      ],
+      "expected": 3
+    },
+    {
+      "input": [
+        "babgbag",
+        "bag"
+      ],
+      "expected": 5
+    },
+    {
+      "input": [
+        "a",
+        "b"
+      ],
+      "expected": 0
+    },
+    {
+      "input": [
+        "aaa",
+        "a"
+      ],
+      "expected": 3
+    },
+    {
+      "input": [
+        "crocodile",
+        "cod"
+      ],
+      "expected": 3
+    }
+  ]
+}

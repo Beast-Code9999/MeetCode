@@ -1,0 +1,56 @@
+import type { Difficulty } from './ranking'
+import questsJson from '../../problems/quests.json'
+
+export type Language = 'python' | 'javascript'
+
+export interface TestCase {
+  input: unknown[]
+  expected: unknown
+}
+
+export interface Problem {
+  id: string
+  title: string
+  difficulty: Difficulty
+  topic?: string
+  description: string
+  functionName: string
+  starterCode: Record<Language, string>
+  tests: TestCase[]
+}
+
+export interface Quest {
+  id: string
+  name: string
+  emoji: string
+  problemIds: string[]
+  bossId: string
+}
+
+// hints.json is deliberately excluded: hints are unlocked server-side (💡 power-up).
+const modules = import.meta.glob<Problem>(['../../problems/*.json', '!../../problems/quests.json', '!../../problems/hints.json'], {
+  eager: true,
+  import: 'default',
+})
+
+const ORDER: Record<Difficulty, number> = { Easy: 0, Medium: 1, Hard: 2 }
+
+export const PROBLEMS: Problem[] = Object.values(modules).sort(
+  (a, b) => ORDER[a.difficulty] - ORDER[b.difficulty] || a.title.localeCompare(b.title),
+)
+
+const BY_ID = new Map(PROBLEMS.map((p) => [p.id, p]))
+export const getProblem = (id: string) => BY_ID.get(id)
+export const problemTitle = (id: string | null | undefined) => (id ? (BY_ID.get(id)?.title ?? id) : '')
+
+export const QUESTS: Quest[] = questsJson as Quest[]
+export const questOf = (problemId: string) =>
+  QUESTS.find((q) => q.problemIds.includes(problemId) || q.bossId === problemId)
+export const isBoss = (problemId: string) => QUESTS.some((q) => q.bossId === problemId)
+
+export const TOPICS = [...new Set(PROBLEMS.map((p) => p.topic).filter(Boolean))].sort() as string[]
+
+/** two_sum → twoSum (JS naming convention; JSON stores the Python name). */
+export const jsName = (snake: string) => snake.replace(/_([a-z0-9])/g, (_, c: string) => c.toUpperCase())
+
+export const functionNameFor = (p: Problem, lang: Language) => (lang === 'python' ? p.functionName : jsName(p.functionName))

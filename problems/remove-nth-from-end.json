@@ -1,0 +1,90 @@
+{
+  "id": "remove-nth-from-end",
+  "title": "Remove Nth Node From End",
+  "difficulty": "Medium",
+  "topic": "linked-list",
+  "description": "Remove the `n`-th node from the **end** of the list and return the head. Can you do it in one pass?\n\nLinked lists are plain objects: `{\"val\": 1, \"next\": <node or null>}` (a `dict` in Python). An empty list is `null`/`None`.\n\n```\n1→2→3→4→5, n = 2   →   1→2→3→5\n```",
+  "functionName": "remove_nth_from_end",
+  "starterCode": {
+    "python": "def remove_nth_from_end(head, n):\n    pass\n",
+    "javascript": "function removeNthFromEnd(head, n) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        {
+          "val": 1,
+          "next": {
+            "val": 2,
+            "next": {
+              "val": 3,
+              "next": {
+                "val": 4,
+                "next": {
+                  "val": 5,
+                  "next": null
+                }
+              }
+            }
+          }
+        },
+        2
+      ],
+      "expected": {
+        "val": 1,
+        "next": {
+          "val": 2,
+          "next": {
+            "val": 3,
+            "next": {
+              "val": 5,
+              "next": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "input": [
+        {
+          "val": 1,
+          "next": null
+        },
+        1
+      ],
+      "expected": null
+    },
+    {
+      "input": [
+        {
+          "val": 1,
+          "next": {
+            "val": 2,
+            "next": null
+          }
+        },
+        1
+      ],
+      "expected": {
+        "val": 1,
+        "next": null
+      }
+    },
+    {
+      "input": [
+        {
+          "val": 1,
+          "next": {
+            "val": 2,
+            "next": null
+          }
+        },
+        2
+      ],
+      "expected": {
+        "val": 2,
+        "next": null
+      }
+    }
+  ]
+}

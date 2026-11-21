@@ -1,0 +1,94 @@
+{
+  "id": "min-cost-connect-points",
+  "title": "Min Cost to Connect All Points",
+  "difficulty": "Medium",
+  "topic": "graphs",
+  "description": "Connect all `points` so there's a path between any two; joining `a` and `b` costs their Manhattan distance |xa−xb| + |ya−yb|. Return the minimum total cost.\n\n```\n[[0,0],[2,2],[3,10],[5,2],[7,0]]  →  20\n```",
+  "functionName": "min_cost_connect_points",
+  "starterCode": {
+    "python": "def min_cost_connect_points(points):\n    pass\n",
+    "javascript": "function minCostConnectPoints(points) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            10
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            7,
+            0
+          ]
+        ]
+      ],
+      "expected": 20
+    },
+    {
+      "input": [
+        [
+          [
+            3,
+            12
+          ],
+          [
+            -2,
+            5
+          ],
+          [
+            -4,
+            1
+          ]
+        ]
+      ],
+      "expected": 18
+    },
+    {
+      "input": [
+        [
+          [
+            0,
+            0
+          ]
+        ]
+      ],
+      "expected": 0
+    },
+    {
+      "input": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            -1,
+            1
+          ]
+        ]
+      ],
+      "expected": 4
+    }
+  ]
+}

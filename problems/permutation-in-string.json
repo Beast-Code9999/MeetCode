@@ -1,0 +1,49 @@
+{
+  "id": "permutation-in-string",
+  "title": "Permutation in String",
+  "difficulty": "Medium",
+  "topic": "sliding-window",
+  "description": "Return `true` if some permutation of `s1` appears as a contiguous substring of `s2`.\n\n```\n\"ab\", \"eidbaooo\"  →  true   (\"ba\")\n\"ab\", \"eidboaoo\"  →  false\n```",
+  "functionName": "check_inclusion",
+  "starterCode": {
+    "python": "def check_inclusion(s1, s2):\n    pass\n",
+    "javascript": "function checkInclusion(s1, s2) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        "ab",
+        "eidbaooo"
+      ],
+      "expected": true
+    },
+    {
+      "input": [
+        "ab",
+        "eidboaoo"
+      ],
+      "expected": false
+    },
+    {
+      "input": [
+        "adc",
+        "dcda"
+      ],
+      "expected": true
+    },
+    {
+      "input": [
+        "abc",
+        "ab"
+      ],
+      "expected": false
+    },
+    {
+      "input": [
+        "a",
+        "a"
+      ],
+      "expected": true
+    }
+  ]
+}

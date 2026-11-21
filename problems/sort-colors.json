@@ -1,0 +1,90 @@
+{
+  "id": "sort-colors",
+  "title": "Sort Colours",
+  "difficulty": "Medium",
+  "topic": "two-pointers",
+  "description": "`nums` contains only 0s, 1s and 2s (red, white, blue). Return them sorted — try a single pass without a library sort.\n\n```\n[2, 0, 2, 1, 1, 0]  →  [0, 0, 1, 1, 2, 2]\n```",
+  "functionName": "sort_colors",
+  "starterCode": {
+    "python": "def sort_colors(nums):\n    pass\n",
+    "javascript": "function sortColors(nums) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        [
+          2,
+          0,
+          2,
+          1,
+          1,
+          0
+        ]
+      ],
+      "expected": [
+        0,
+        0,
+        1,
+        1,
+        2,
+        2
+      ]
+    },
+    {
+      "input": [
+        [
+          2,
+          0,
+          1
+        ]
+      ],
+      "expected": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "input": [
+        [
+          0
+        ]
+      ],
+      "expected": [
+        0
+      ]
+    },
+    {
+      "input": [
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "expected": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "input": [
+        [
+          2,
+          2,
+          0,
+          0,
+          1
+        ]
+      ],
+      "expected": [
+        0,
+        0,
+        1,
+        2,
+        2
+      ]
+    }
+  ]
+}

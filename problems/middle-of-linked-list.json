@@ -1,0 +1,104 @@
+{
+  "id": "middle-of-linked-list",
+  "title": "Middle of the Linked List",
+  "difficulty": "Easy",
+  "topic": "linked-list",
+  "description": "Return the middle node of the list (the **second** middle if there are two) — i.e. the list from that node onward.\n\nLinked lists are plain objects: `{\"val\": 1, \"next\": <node or null>}` (a `dict` in Python). An empty list is `null`/`None`.\n\n```\n1→2→3→4→5      →  3→4→5\n1→2→3→4→5→6    →  4→5→6\n```",
+  "functionName": "middle_node",
+  "starterCode": {
+    "python": "def middle_node(head):\n    pass\n",
+    "javascript": "function middleNode(head) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        {
+          "val": 1,
+          "next": {
+            "val": 2,
+            "next": {
+              "val": 3,
+              "next": {
+                "val": 4,
+                "next": {
+                  "val": 5,
+                  "next": null
+                }
+              }
+            }
+          }
+        }
+      ],
+      "expected": {
+        "val": 3,
+        "next": {
+          "val": 4,
+          "next": {
+            "val": 5,
+            "next": null
+          }
+        }
+      }
+    },
+    {
+      "input": [
+        {
+          "val": 1,
+          "next": {
+            "val": 2,
+            "next": {
+              "val": 3,
+              "next": {
+                "val": 4,
+                "next": {
+                  "val": 5,
+                  "next": {
+                    "val": 6,
+                    "next": null
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "expected": {
+        "val": 4,
+        "next": {
+          "val": 5,
+          "next": {
+            "val": 6,
+            "next": null
+          }
+        }
+      }
+    },
+    {
+      "input": [
+        {
+          "val": 1,
+          "next": null
+        }
+      ],
+      "expected": {
+        "val": 1,
+        "next": null
+      }
+    },
+    {
+      "input": [
+        {
+          "val": 1,
+          "next": {
+            "val": 2,
+            "next": null
+          }
+        }
+      ],
+      "expected": {
+        "val": 2,
+        "next": null
+      }
+    }
+  ]
+}

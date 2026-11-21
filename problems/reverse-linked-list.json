@@ -1,0 +1,86 @@
+{
+  "id": "reverse-linked-list",
+  "title": "Reverse Linked List",
+  "difficulty": "Easy",
+  "topic": "linked-list",
+  "description": "Reverse a singly linked list and return the new head.\n\nLinked lists are plain objects: `{\"val\": 1, \"next\": <node or null>}` (a `dict` in Python). An empty list is `null`/`None`.\n\n```\n1 → 2 → 3 → 4 → 5   becomes   5 → 4 → 3 → 2 → 1\n```",
+  "functionName": "reverse_list",
+  "starterCode": {
+    "python": "def reverse_list(head):\n    pass\n",
+    "javascript": "function reverseList(head) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        {
+          "val": 1,
+          "next": {
+            "val": 2,
+            "next": {
+              "val": 3,
+              "next": {
+                "val": 4,
+                "next": {
+                  "val": 5,
+                  "next": null
+                }
+              }
+            }
+          }
+        }
+      ],
+      "expected": {
+        "val": 5,
+        "next": {
+          "val": 4,
+          "next": {
+            "val": 3,
+            "next": {
+              "val": 2,
+              "next": {
+                "val": 1,
+                "next": null
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "input": [
+        {
+          "val": 1,
+          "next": {
+            "val": 2,
+            "next": null
+          }
+        }
+      ],
+      "expected": {
+        "val": 2,
+        "next": {
+          "val": 1,
+          "next": null
+        }
+      }
+    },
+    {
+      "input": [
+        null
+      ],
+      "expected": null
+    },
+    {
+      "input": [
+        {
+          "val": 7,
+          "next": null
+        }
+      ],
+      "expected": {
+        "val": 7,
+        "next": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "id": "counting-bits",
+  "title": "Counting Bits",
+  "difficulty": "Easy",
+  "topic": "bits",
+  "description": "For every `i` from 0 to `n`, count the 1 bits in `i`. Return the list.\n\n```\n5  →  [0, 1, 1, 2, 1, 2]\n```",
+  "functionName": "count_bits",
+  "starterCode": {
+    "python": "def count_bits(n):\n    pass\n",
+    "javascript": "function countBits(n) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        2
+      ],
+      "expected": [
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "input": [
+        5
+      ],
+      "expected": [
+        0,
+        1,
+        1,
+        2,
+        1,
+        2
+      ]
+    },
+    {
+      "input": [
+        0
+      ],
+      "expected": [
+        0
+      ]
+    },
+    {
+      "input": [
+        16
+      ],
+      "expected": [
+        0,
+        1,
+        1,
+        2,
+        1,
+        2,
+        2,
+        3,
+        1,
+        2,
+        2,
+        3,
+        2,
+        3,
+        3,
+        4,
+        1
+      ]
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "id": "house-robber-ii",
+  "title": "House Robber II",
+  "difficulty": "Medium",
+  "topic": "dp",
+  "description": "Same as House Robber, but the houses are in a **circle**: the first and last are neighbours. Return the most you can take without robbing two adjacent houses.\n\n```\n[2, 3, 2]  →  3\n```",
+  "functionName": "rob_circle",
+  "starterCode": {
+    "python": "def rob_circle(nums):\n    pass\n",
+    "javascript": "function robCircle(nums) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        [
+          2,
+          3,
+          2
+        ]
+      ],
+      "expected": 3
+    },
+    {
+      "input": [
+        [
+          1,
+          2,
+          3,
+          1
+        ]
+      ],
+      "expected": 4
+    },
+    {
+      "input": [
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "expected": 3
+    },
+    {
+      "input": [
+        [
+          5
+        ]
+      ],
+      "expected": 5
+    },
+    {
+      "input": [
+        [
+          200,
+          3,
+          140,
+          20,
+          10
+        ]
+      ],
+      "expected": 340
+    }
+  ]
+}

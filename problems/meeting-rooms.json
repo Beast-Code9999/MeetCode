@@ -1,0 +1,69 @@
+{
+  "id": "meeting-rooms",
+  "title": "Meeting Rooms",
+  "difficulty": "Easy",
+  "topic": "intervals",
+  "description": "Given meeting times `[start, end]`, can one croc attend them all (a meeting may start exactly when another ends)?\n\n```\n[[0,30],[5,10],[15,20]]  →  false\n```",
+  "functionName": "can_attend_meetings",
+  "starterCode": {
+    "python": "def can_attend_meetings(intervals):\n    pass\n",
+    "javascript": "function canAttendMeetings(intervals) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        [
+          [
+            0,
+            30
+          ],
+          [
+            5,
+            10
+          ],
+          [
+            15,
+            20
+          ]
+        ]
+      ],
+      "expected": false
+    },
+    {
+      "input": [
+        [
+          [
+            7,
+            10
+          ],
+          [
+            2,
+            4
+          ]
+        ]
+      ],
+      "expected": true
+    },
+    {
+      "input": [
+        []
+      ],
+      "expected": true
+    },
+    {
+      "input": [
+        [
+          [
+            1,
+            5
+          ],
+          [
+            5,
+            10
+          ]
+        ]
+      ],
+      "expected": true
+    }
+  ]
+}

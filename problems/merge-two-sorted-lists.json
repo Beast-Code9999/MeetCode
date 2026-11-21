@@ -1,0 +1,108 @@
+{
+  "id": "merge-two-sorted-lists",
+  "title": "Merge Two Sorted Lists",
+  "difficulty": "Easy",
+  "topic": "linked-list",
+  "description": "Merge two sorted linked lists into one sorted list and return its head.\n\nLinked lists are plain objects: `{\"val\": 1, \"next\": <node or null>}` (a `dict` in Python). An empty list is `null`/`None`.\n\n```\n1→2→4  +  1→3→4   =   1→1→2→3→4→4\n```",
+  "functionName": "merge_two_lists",
+  "starterCode": {
+    "python": "def merge_two_lists(list1, list2):\n    pass\n",
+    "javascript": "function mergeTwoLists(list1, list2) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        {
+          "val": 1,
+          "next": {
+            "val": 2,
+            "next": {
+              "val": 4,
+              "next": null
+            }
+          }
+        },
+        {
+          "val": 1,
+          "next": {
+            "val": 3,
+            "next": {
+              "val": 4,
+              "next": null
+            }
+          }
+        }
+      ],
+      "expected": {
+        "val": 1,
+        "next": {
+          "val": 1,
+          "next": {
+            "val": 2,
+            "next": {
+              "val": 3,
+              "next": {
+                "val": 4,
+                "next": {
+                  "val": 4,
+                  "next": null
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "input": [
+        null,
+        null
+      ],
+      "expected": null
+    },
+    {
+      "input": [
+        null,
+        {
+          "val": 0,
+          "next": null
+        }
+      ],
+      "expected": {
+        "val": 0,
+        "next": null
+      }
+    },
+    {
+      "input": [
+        {
+          "val": 5,
+          "next": null
+        },
+        {
+          "val": 1,
+          "next": {
+            "val": 2,
+            "next": {
+              "val": 4,
+              "next": null
+            }
+          }
+        }
+      ],
+      "expected": {
+        "val": 1,
+        "next": {
+          "val": 2,
+          "next": {
+            "val": 4,
+            "next": {
+              "val": 5,
+              "next": null
+            }
+          }
+        }
+      }
+    }
+  ]
+}

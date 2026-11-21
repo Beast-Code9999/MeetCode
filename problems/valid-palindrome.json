@@ -1,0 +1,44 @@
+{
+  "id": "valid-palindrome",
+  "title": "Valid Palindrome",
+  "difficulty": "Easy",
+  "topic": "two-pointers",
+  "description": "Ignoring case and non-alphanumeric characters, is `s` a palindrome?\n\n```\n\"A man, a plan, a canal: Panama\"  →  true\n```",
+  "functionName": "is_valid_palindrome",
+  "starterCode": {
+    "python": "def is_valid_palindrome(s):\n    pass\n",
+    "javascript": "function isValidPalindrome(s) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        "A man, a plan, a canal: Panama"
+      ],
+      "expected": true
+    },
+    {
+      "input": [
+        "race a car"
+      ],
+      "expected": false
+    },
+    {
+      "input": [
+        " "
+      ],
+      "expected": true
+    },
+    {
+      "input": [
+        "0P"
+      ],
+      "expected": false
+    },
+    {
+      "input": [
+        "No lemon, no melon"
+      ],
+      "expected": true
+    }
+  ]
+}

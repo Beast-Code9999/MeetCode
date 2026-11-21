@@ -1,0 +1,76 @@
+{
+  "id": "task-scheduler",
+  "title": "Task Scheduler",
+  "difficulty": "Medium",
+  "topic": "heap",
+  "description": "A CPU runs one task per interval (or idles). Identical tasks must be at least `n` intervals apart. What's the minimum number of intervals to finish everything?\n\n```\n[\"A\",\"A\",\"A\",\"B\",\"B\",\"B\"], n = 2  →  8   (A B _ A B _ A B)\n```",
+  "functionName": "least_interval",
+  "starterCode": {
+    "python": "def least_interval(tasks, n):\n    pass\n",
+    "javascript": "function leastInterval(tasks, n) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        [
+          "A",
+          "A",
+          "A",
+          "B",
+          "B",
+          "B"
+        ],
+        2
+      ],
+      "expected": 8
+    },
+    {
+      "input": [
+        [
+          "A",
+          "A",
+          "A",
+          "B",
+          "B",
+          "B"
+        ],
+        0
+      ],
+      "expected": 6
+    },
+    {
+      "input": [
+        [
+          "A",
+          "A",
+          "A",
+          "A",
+          "A",
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G"
+        ],
+        2
+      ],
+      "expected": 16
+    },
+    {
+      "input": [
+        [
+          "A",
+          "C",
+          "A",
+          "B",
+          "D",
+          "B"
+        ],
+        1
+      ],
+      "expected": 6
+    }
+  ]
+}

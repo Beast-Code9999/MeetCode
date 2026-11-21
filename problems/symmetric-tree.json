@@ -1,0 +1,108 @@
+{
+  "id": "symmetric-tree",
+  "title": "Symmetric Tree",
+  "difficulty": "Easy",
+  "topic": "trees",
+  "description": "Is the tree a mirror image of itself around its centre?\n\nTrees are plain objects: `{\"val\": 1, \"left\": <node or null>, \"right\": <node or null>}` (a `dict` in Python). An empty tree is `null`/`None`.",
+  "functionName": "is_symmetric",
+  "starterCode": {
+    "python": "def is_symmetric(root):\n    pass\n",
+    "javascript": "function isSymmetric(root) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        {
+          "val": 1,
+          "left": {
+            "val": 2,
+            "left": {
+              "val": 3,
+              "left": null,
+              "right": null
+            },
+            "right": {
+              "val": 4,
+              "left": null,
+              "right": null
+            }
+          },
+          "right": {
+            "val": 2,
+            "left": {
+              "val": 4,
+              "left": null,
+              "right": null
+            },
+            "right": {
+              "val": 3,
+              "left": null,
+              "right": null
+            }
+          }
+        }
+      ],
+      "expected": true
+    },
+    {
+      "input": [
+        {
+          "val": 1,
+          "left": {
+            "val": 2,
+            "left": null,
+            "right": {
+              "val": 3,
+              "left": null,
+              "right": null
+            }
+          },
+          "right": {
+            "val": 2,
+            "left": null,
+            "right": {
+              "val": 3,
+              "left": null,
+              "right": null
+            }
+          }
+        }
+      ],
+      "expected": false
+    },
+    {
+      "input": [
+        {
+          "val": 1,
+          "left": null,
+          "right": null
+        }
+      ],
+      "expected": true
+    },
+    {
+      "input": [
+        null
+      ],
+      "expected": true
+    },
+    {
+      "input": [
+        {
+          "val": 1,
+          "left": {
+            "val": 2,
+            "left": null,
+            "right": null
+          },
+          "right": {
+            "val": 3,
+            "left": null,
+            "right": null
+          }
+        }
+      ],
+      "expected": false
+    }
+  ]
+}

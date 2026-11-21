@@ -1,0 +1,63 @@
+{
+  "id": "edit-distance",
+  "title": "Edit Distance",
+  "difficulty": "Hard",
+  "topic": "dp",
+  "functionName": "min_distance",
+  "description": "Return the minimum number of operations (insert, delete or replace one character) needed to turn `word1` into `word2`.\n\n**Example**\n```\n\"horse\", \"ros\"  →  3\n```",
+  "starterCode": {
+    "python": "def min_distance(word1, word2):\n    pass\n",
+    "javascript": "function minDistance(word1, word2) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        "horse",
+        "ros"
+      ],
+      "expected": 3
+    },
+    {
+      "input": [
+        "intention",
+        "execution"
+      ],
+      "expected": 5
+    },
+    {
+      "input": [
+        "",
+        ""
+      ],
+      "expected": 0
+    },
+    {
+      "input": [
+        "abc",
+        ""
+      ],
+      "expected": 3
+    },
+    {
+      "input": [
+        "",
+        "abc"
+      ],
+      "expected": 3
+    },
+    {
+      "input": [
+        "same",
+        "same"
+      ],
+      "expected": 0
+    },
+    {
+      "input": [
+        "kitten",
+        "sitting"
+      ],
+      "expected": 3
+    }
+  ]
+}

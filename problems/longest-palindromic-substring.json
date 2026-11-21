@@ -1,0 +1,50 @@
+{
+  "id": "longest-palindromic-substring",
+  "title": "Longest Palindromic Substring",
+  "difficulty": "Medium",
+  "topic": "strings",
+  "description": "Return the longest palindromic substring of `s`. If several tie, return the one that starts **first**.\n\n```\n\"babad\"  →  \"bab\"\n\"cbbd\"   →  \"bb\"\n```",
+  "functionName": "longest_palindrome",
+  "starterCode": {
+    "python": "def longest_palindrome(s):\n    pass\n",
+    "javascript": "function longestPalindrome(s) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        "babad"
+      ],
+      "expected": "bab"
+    },
+    {
+      "input": [
+        "cbbd"
+      ],
+      "expected": "bb"
+    },
+    {
+      "input": [
+        "a"
+      ],
+      "expected": "a"
+    },
+    {
+      "input": [
+        "racecar"
+      ],
+      "expected": "racecar"
+    },
+    {
+      "input": [
+        "forgeeksskeegfor"
+      ],
+      "expected": "geeksskeeg"
+    },
+    {
+      "input": [
+        "abacdfgdcaba"
+      ],
+      "expected": "aba"
+    }
+  ]
+}

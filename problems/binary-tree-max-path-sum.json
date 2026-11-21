@@ -1,0 +1,124 @@
+{
+  "id": "binary-tree-max-path-sum",
+  "title": "Binary Tree Max Path Sum",
+  "difficulty": "Hard",
+  "topic": "trees",
+  "description": "🐉 **Boss of the Tree Temple.** A path is any sequence of connected nodes (no repeats, needn't pass the root). Return the maximum path sum. The tree is non-empty.\n\nTrees are plain objects: `{\"val\": 1, \"left\": <node or null>, \"right\": <node or null>}` (a `dict` in Python), and an empty tree is `null`/`None`.",
+  "functionName": "max_path_sum",
+  "starterCode": {
+    "python": "def max_path_sum(root):\n    pass\n",
+    "javascript": "function maxPathSum(root) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        {
+          "val": 1,
+          "left": {
+            "val": 2,
+            "left": null,
+            "right": null
+          },
+          "right": {
+            "val": 3,
+            "left": null,
+            "right": null
+          }
+        }
+      ],
+      "expected": 6
+    },
+    {
+      "input": [
+        {
+          "val": -10,
+          "left": {
+            "val": 9,
+            "left": null,
+            "right": null
+          },
+          "right": {
+            "val": 20,
+            "left": {
+              "val": 15,
+              "left": null,
+              "right": null
+            },
+            "right": {
+              "val": 7,
+              "left": null,
+              "right": null
+            }
+          }
+        }
+      ],
+      "expected": 42
+    },
+    {
+      "input": [
+        {
+          "val": -3,
+          "left": null,
+          "right": null
+        }
+      ],
+      "expected": -3
+    },
+    {
+      "input": [
+        {
+          "val": 2,
+          "left": {
+            "val": -1,
+            "left": null,
+            "right": null
+          },
+          "right": null
+        }
+      ],
+      "expected": 2
+    },
+    {
+      "input": [
+        {
+          "val": 5,
+          "left": {
+            "val": 4,
+            "left": {
+              "val": 11,
+              "left": {
+                "val": 7,
+                "left": null,
+                "right": null
+              },
+              "right": {
+                "val": 2,
+                "left": null,
+                "right": null
+              }
+            },
+            "right": null
+          },
+          "right": {
+            "val": 8,
+            "left": {
+              "val": 13,
+              "left": null,
+              "right": null
+            },
+            "right": {
+              "val": 4,
+              "left": null,
+              "right": {
+                "val": 1,
+                "left": null,
+                "right": null
+              }
+            }
+          }
+        }
+      ],
+      "expected": 48
+    }
+  ]
+}

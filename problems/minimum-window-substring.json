@@ -1,0 +1,56 @@
+{
+  "id": "minimum-window-substring",
+  "title": "Minimum Window Substring",
+  "difficulty": "Hard",
+  "topic": "hash-map",
+  "description": "🐉 **Boss of Hash Map Harbour.** Return the shortest substring of `s` containing every character of `t` (with multiplicity). If several are equally short, return the **leftmost**. Return `\"\"` if none.\n\n```\n\"ADOBECODEBANC\", \"ABC\"  →  \"BANC\"\n```",
+  "functionName": "min_window",
+  "starterCode": {
+    "python": "def min_window(s, t):\n    pass\n",
+    "javascript": "function minWindow(s, t) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        "ADOBECODEBANC",
+        "ABC"
+      ],
+      "expected": "BANC"
+    },
+    {
+      "input": [
+        "a",
+        "a"
+      ],
+      "expected": "a"
+    },
+    {
+      "input": [
+        "a",
+        "aa"
+      ],
+      "expected": ""
+    },
+    {
+      "input": [
+        "ab",
+        "b"
+      ],
+      "expected": "b"
+    },
+    {
+      "input": [
+        "aaflslflsldkalskaaa",
+        "aaa"
+      ],
+      "expected": "aaa"
+    },
+    {
+      "input": [
+        "xyzyx",
+        "yx"
+      ],
+      "expected": "xy"
+    }
+  ]
+}

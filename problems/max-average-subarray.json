@@ -1,0 +1,73 @@
+{
+  "id": "max-average-subarray",
+  "title": "Maximum Average Subarray",
+  "difficulty": "Easy",
+  "topic": "sliding-window",
+  "description": "Find the contiguous subarray of length `k` with the largest average and return that average.\n\n```\n[1, 12, -5, -6, 50, 3], k = 4  →  12.75\n```",
+  "functionName": "find_max_average",
+  "starterCode": {
+    "python": "def find_max_average(nums, k):\n    pass\n",
+    "javascript": "function findMaxAverage(nums, k) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        [
+          1,
+          12,
+          -5,
+          -6,
+          50,
+          3
+        ],
+        4
+      ],
+      "expected": 12.75
+    },
+    {
+      "input": [
+        [
+          5
+        ],
+        1
+      ],
+      "expected": 5
+    },
+    {
+      "input": [
+        [
+          0,
+          4,
+          0,
+          3,
+          2
+        ],
+        1
+      ],
+      "expected": 4
+    },
+    {
+      "input": [
+        [
+          -1,
+          -2,
+          -3
+        ],
+        2
+      ],
+      "expected": -1.5
+    },
+    {
+      "input": [
+        [
+          7,
+          7,
+          7,
+          7
+        ],
+        4
+      ],
+      "expected": 7
+    }
+  ]
+}

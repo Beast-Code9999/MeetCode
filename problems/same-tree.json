@@ -1,0 +1,117 @@
+{
+  "id": "same-tree",
+  "title": "Same Tree",
+  "difficulty": "Easy",
+  "topic": "trees",
+  "description": "Return `true` if the two binary trees have identical shape and values.\n\nTrees are plain objects: `{\"val\": 1, \"left\": <node or null>, \"right\": <node or null>}` (a `dict` in Python). An empty tree is `null`/`None`.",
+  "functionName": "is_same_tree",
+  "starterCode": {
+    "python": "def is_same_tree(p, q):\n    pass\n",
+    "javascript": "function isSameTree(p, q) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        {
+          "val": 1,
+          "left": {
+            "val": 2,
+            "left": null,
+            "right": null
+          },
+          "right": {
+            "val": 3,
+            "left": null,
+            "right": null
+          }
+        },
+        {
+          "val": 1,
+          "left": {
+            "val": 2,
+            "left": null,
+            "right": null
+          },
+          "right": {
+            "val": 3,
+            "left": null,
+            "right": null
+          }
+        }
+      ],
+      "expected": true
+    },
+    {
+      "input": [
+        {
+          "val": 1,
+          "left": {
+            "val": 2,
+            "left": null,
+            "right": null
+          },
+          "right": null
+        },
+        {
+          "val": 1,
+          "left": null,
+          "right": {
+            "val": 2,
+            "left": null,
+            "right": null
+          }
+        }
+      ],
+      "expected": false
+    },
+    {
+      "input": [
+        {
+          "val": 1,
+          "left": {
+            "val": 2,
+            "left": null,
+            "right": null
+          },
+          "right": {
+            "val": 1,
+            "left": null,
+            "right": null
+          }
+        },
+        {
+          "val": 1,
+          "left": {
+            "val": 1,
+            "left": null,
+            "right": null
+          },
+          "right": {
+            "val": 2,
+            "left": null,
+            "right": null
+          }
+        }
+      ],
+      "expected": false
+    },
+    {
+      "input": [
+        null,
+        null
+      ],
+      "expected": true
+    },
+    {
+      "input": [
+        {
+          "val": 5,
+          "left": null,
+          "right": null
+        },
+        null
+      ],
+      "expected": false
+    }
+  ]
+}

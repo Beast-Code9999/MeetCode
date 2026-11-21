@@ -1,0 +1,59 @@
+{
+  "id": "min-cost-climbing-stairs",
+  "title": "Min Cost Climbing Stairs",
+  "difficulty": "Easy",
+  "topic": "dp",
+  "description": "Stepping on stair `i` costs `cost[i]`; after paying you may climb 1 or 2 steps. You can start on stair 0 or 1. What's the cheapest way past the top?\n\n```\n[10, 15, 20]  →  15\n```",
+  "functionName": "min_cost_climbing_stairs",
+  "starterCode": {
+    "python": "def min_cost_climbing_stairs(cost):\n    pass\n",
+    "javascript": "function minCostClimbingStairs(cost) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        [
+          10,
+          15,
+          20
+        ]
+      ],
+      "expected": 15
+    },
+    {
+      "input": [
+        [
+          1,
+          100,
+          1,
+          1,
+          1,
+          100,
+          1,
+          1,
+          100,
+          1
+        ]
+      ],
+      "expected": 6
+    },
+    {
+      "input": [
+        [
+          0,
+          0
+        ]
+      ],
+      "expected": 0
+    },
+    {
+      "input": [
+        [
+          5,
+          10
+        ]
+      ],
+      "expected": 5
+    }
+  ]
+}

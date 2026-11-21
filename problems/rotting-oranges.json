@@ -1,0 +1,102 @@
+{
+  "id": "rotting-oranges",
+  "title": "Rotting Oranges",
+  "difficulty": "Medium",
+  "topic": "graphs",
+  "description": "`0` empty, `1` fresh, `2` rotten. Each minute rotten oranges rot their 4-directional fresh neighbours. Return the minutes until no fresh orange remains, or `-1` if impossible.\n\n```\n[[2,1,1],[1,1,0],[0,1,1]]  →  4\n```",
+  "functionName": "oranges_rotting",
+  "starterCode": {
+    "python": "def oranges_rotting(grid):\n    pass\n",
+    "javascript": "function orangesRotting(grid) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        [
+          [
+            2,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1
+          ]
+        ]
+      ],
+      "expected": 4
+    },
+    {
+      "input": [
+        [
+          [
+            2,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ]
+        ]
+      ],
+      "expected": -1
+    },
+    {
+      "input": [
+        [
+          [
+            0,
+            2
+          ]
+        ]
+      ],
+      "expected": 0
+    },
+    {
+      "input": [
+        [
+          [
+            1
+          ]
+        ]
+      ],
+      "expected": -1
+    },
+    {
+      "input": [
+        [
+          [
+            2,
+            2
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      ],
+      "expected": 1
+    }
+  ]
+}

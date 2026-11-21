@@ -1,0 +1,66 @@
+{
+  "id": "stock-with-cooldown",
+  "title": "Best Time to Trade with Cooldown",
+  "difficulty": "Medium",
+  "topic": "dp",
+  "description": "Trade as many times as you like (one share at a time), but after selling you must skip the next day. Return the maximum profit.\n\n```\n[1, 2, 3, 0, 2]  →  3   (buy, sell, cooldown, buy, sell)\n```",
+  "functionName": "max_profit_cooldown",
+  "starterCode": {
+    "python": "def max_profit_cooldown(prices):\n    pass\n",
+    "javascript": "function maxProfitCooldown(prices) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        [
+          1,
+          2,
+          3,
+          0,
+          2
+        ]
+      ],
+      "expected": 3
+    },
+    {
+      "input": [
+        [
+          1
+        ]
+      ],
+      "expected": 0
+    },
+    {
+      "input": [
+        [
+          6,
+          1,
+          3,
+          2,
+          4,
+          7
+        ]
+      ],
+      "expected": 6
+    },
+    {
+      "input": [
+        [
+          2,
+          1
+        ]
+      ],
+      "expected": 0
+    },
+    {
+      "input": [
+        [
+          1,
+          2,
+          4
+        ]
+      ],
+      "expected": 3
+    }
+  ]
+}

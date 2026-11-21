@@ -1,0 +1,79 @@
+{
+  "id": "asteroid-collision",
+  "title": "Asteroid Collision",
+  "difficulty": "Medium",
+  "topic": "stack",
+  "description": "Each asteroid moves right (positive) or left (negative) at the same speed; its size is the absolute value. When two meet, the smaller explodes (both if equal). Return the asteroids left afterwards.\n\n```\n[5, 10, -5]  →  [5, 10]\n[8, -8]      →  []\n```",
+  "functionName": "asteroid_collision",
+  "starterCode": {
+    "python": "def asteroid_collision(asteroids):\n    pass\n",
+    "javascript": "function asteroidCollision(asteroids) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        [
+          5,
+          10,
+          -5
+        ]
+      ],
+      "expected": [
+        5,
+        10
+      ]
+    },
+    {
+      "input": [
+        [
+          8,
+          -8
+        ]
+      ],
+      "expected": []
+    },
+    {
+      "input": [
+        [
+          10,
+          2,
+          -5
+        ]
+      ],
+      "expected": [
+        10
+      ]
+    },
+    {
+      "input": [
+        [
+          -2,
+          -1,
+          1,
+          2
+        ]
+      ],
+      "expected": [
+        -2,
+        -1,
+        1,
+        2
+      ]
+    },
+    {
+      "input": [
+        [
+          1,
+          -2,
+          -2,
+          -2
+        ]
+      ],
+      "expected": [
+        -2,
+        -2,
+        -2
+      ]
+    }
+  ]
+}

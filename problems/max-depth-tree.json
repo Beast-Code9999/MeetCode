@@ -1,0 +1,90 @@
+{
+  "id": "max-depth-tree",
+  "title": "Maximum Depth of Binary Tree",
+  "difficulty": "Easy",
+  "topic": "trees",
+  "description": "Return the number of nodes on the longest root-to-leaf path.\n\nTrees are plain objects: `{\"val\": 1, \"left\": <node or null>, \"right\": <node or null>}` (a `dict` in Python), and an empty tree is `null`/`None`.",
+  "functionName": "max_depth",
+  "starterCode": {
+    "python": "def max_depth(root):\n    pass\n",
+    "javascript": "function maxDepth(root) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        {
+          "val": 3,
+          "left": {
+            "val": 9,
+            "left": null,
+            "right": null
+          },
+          "right": {
+            "val": 20,
+            "left": {
+              "val": 15,
+              "left": null,
+              "right": null
+            },
+            "right": {
+              "val": 7,
+              "left": null,
+              "right": null
+            }
+          }
+        }
+      ],
+      "expected": 3
+    },
+    {
+      "input": [
+        {
+          "val": 1,
+          "left": null,
+          "right": {
+            "val": 2,
+            "left": null,
+            "right": null
+          }
+        }
+      ],
+      "expected": 2
+    },
+    {
+      "input": [
+        null
+      ],
+      "expected": 0
+    },
+    {
+      "input": [
+        {
+          "val": 1,
+          "left": {
+            "val": 2,
+            "left": {
+              "val": 4,
+              "left": {
+                "val": 6,
+                "left": null,
+                "right": null
+              },
+              "right": null
+            },
+            "right": null
+          },
+          "right": {
+            "val": 3,
+            "left": null,
+            "right": {
+              "val": 5,
+              "left": null,
+              "right": null
+            }
+          }
+        }
+      ],
+      "expected": 4
+    }
+  ]
+}

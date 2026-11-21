@@ -1,0 +1,81 @@
+{
+  "id": "first-missing-positive",
+  "title": "First Missing Positive",
+  "difficulty": "Hard",
+  "topic": "arrays",
+  "description": "🐉 **Boss of the Arrays Cave.** Return the smallest positive integer not in `nums`. Aim for O(n) time and O(1) extra space.\n\n```\n[3, 4, -1, 1]  →  2\n[7, 8, 9]      →  1\n```",
+  "functionName": "first_missing_positive",
+  "starterCode": {
+    "python": "def first_missing_positive(nums):\n    pass\n",
+    "javascript": "function firstMissingPositive(nums) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        [
+          1,
+          2,
+          0
+        ]
+      ],
+      "expected": 3
+    },
+    {
+      "input": [
+        [
+          3,
+          4,
+          -1,
+          1
+        ]
+      ],
+      "expected": 2
+    },
+    {
+      "input": [
+        [
+          7,
+          8,
+          9,
+          11,
+          12
+        ]
+      ],
+      "expected": 1
+    },
+    {
+      "input": [
+        [
+          1
+        ]
+      ],
+      "expected": 2
+    },
+    {
+      "input": [
+        [
+          2,
+          1
+        ]
+      ],
+      "expected": 3
+    },
+    {
+      "input": [
+        [
+          1,
+          1,
+          2,
+          2
+        ]
+      ],
+      "expected": 3
+    },
+    {
+      "input": [
+        []
+      ],
+      "expected": 1
+    }
+  ]
+}

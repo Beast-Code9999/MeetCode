@@ -1,0 +1,114 @@
+{
+  "id": "sliding-window-maximum",
+  "title": "Sliding Window Maximum",
+  "difficulty": "Hard",
+  "topic": "sliding-window",
+  "description": "🐉 **Boss of the Sliding Window Shallows.** A window of size `k` slides from left to right over `nums`. Return the maximum of each window. Target O(n).\n\n```\n[1, 3, -1, -3, 5, 3, 6, 7], k = 3  →  [3, 3, 5, 5, 6, 7]\n```",
+  "functionName": "max_sliding_window",
+  "starterCode": {
+    "python": "def max_sliding_window(nums, k):\n    pass\n",
+    "javascript": "function maxSlidingWindow(nums, k) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        [
+          1,
+          3,
+          -1,
+          -3,
+          5,
+          3,
+          6,
+          7
+        ],
+        3
+      ],
+      "expected": [
+        3,
+        3,
+        5,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "input": [
+        [
+          1
+        ],
+        1
+      ],
+      "expected": [
+        1
+      ]
+    },
+    {
+      "input": [
+        [
+          9,
+          8,
+          7,
+          6
+        ],
+        2
+      ],
+      "expected": [
+        9,
+        8,
+        7
+      ]
+    },
+    {
+      "input": [
+        [
+          1,
+          -1
+        ],
+        1
+      ],
+      "expected": [
+        1,
+        -1
+      ]
+    },
+    {
+      "input": [
+        [
+          4,
+          2,
+          12,
+          11,
+          -5
+        ],
+        2
+      ],
+      "expected": [
+        4,
+        12,
+        12,
+        11
+      ]
+    },
+    {
+      "input": [
+        [
+          1,
+          3,
+          1,
+          2,
+          0,
+          5
+        ],
+        3
+      ],
+      "expected": [
+        3,
+        3,
+        2,
+        5
+      ]
+    }
+  ]
+}

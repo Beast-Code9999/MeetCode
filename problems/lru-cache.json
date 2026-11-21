@@ -1,0 +1,151 @@
+{
+  "id": "lru-cache",
+  "title": "LRU Cache",
+  "difficulty": "Medium",
+  "topic": "linked-list",
+  "description": "Implement a Least-Recently-Used cache holding at most `capacity` keys: `get(key)` returns the value or `-1`; `put(key, value)` inserts/updates and, when over capacity, evicts the least recently used key. Both O(1).\n\nYou get two lists: `ops` (method names) and `args` (each call's arguments). Run them in order and **return a list with each call's result** (`null`/`None` for calls that return nothing).\n\n```\ncapacity = 2\nops  = [\"put\", \"put\", \"get\", \"put\", \"get\", \"put\", \"get\", \"get\", \"get\"]\nargs = [[1,1], [2,2], [1], [3,3], [2], [4,4], [1], [3], [4]]\n→ [null, null, 1, null, -1, null, -1, 3, 4]\n```",
+  "functionName": "lru_cache",
+  "starterCode": {
+    "python": "def lru_cache(capacity, ops, args):\n    pass\n",
+    "javascript": "function lruCache(capacity, ops, args) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        2,
+        [
+          "put",
+          "put",
+          "get",
+          "put",
+          "get",
+          "put",
+          "get",
+          "get",
+          "get"
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            1
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            2
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            1
+          ],
+          [
+            3
+          ],
+          [
+            4
+          ]
+        ]
+      ],
+      "expected": [
+        null,
+        null,
+        1,
+        null,
+        -1,
+        null,
+        -1,
+        3,
+        4
+      ]
+    },
+    {
+      "input": [
+        1,
+        [
+          "put",
+          "get",
+          "put",
+          "get",
+          "get"
+        ],
+        [
+          [
+            2,
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ]
+        ]
+      ],
+      "expected": [
+        null,
+        1,
+        null,
+        -1,
+        2
+      ]
+    },
+    {
+      "input": [
+        2,
+        [
+          "put",
+          "put",
+          "put",
+          "get",
+          "get"
+        ],
+        [
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2
+          ],
+          [
+            1
+          ]
+        ]
+      ],
+      "expected": [
+        null,
+        null,
+        null,
+        3,
+        -1
+      ]
+    }
+  ]
+}

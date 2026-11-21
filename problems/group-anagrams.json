@@ -1,0 +1,90 @@
+{
+  "id": "group-anagrams",
+  "title": "Group Anagrams",
+  "difficulty": "Medium",
+  "topic": "hash-map",
+  "description": "Group the words that are anagrams of each other. **Sort each group alphabetically, then sort the groups by their first word.**\n\n```\n[\"eat\",\"tea\",\"tan\",\"ate\",\"nat\",\"bat\"]\n→ [[\"ate\",\"eat\",\"tea\"],[\"bat\"],[\"nat\",\"tan\"]]\n```",
+  "functionName": "group_anagrams",
+  "starterCode": {
+    "python": "def group_anagrams(strs):\n    pass\n",
+    "javascript": "function groupAnagrams(strs) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        [
+          "eat",
+          "tea",
+          "tan",
+          "ate",
+          "nat",
+          "bat"
+        ]
+      ],
+      "expected": [
+        [
+          "ate",
+          "eat",
+          "tea"
+        ],
+        [
+          "bat"
+        ],
+        [
+          "nat",
+          "tan"
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          ""
+        ]
+      ],
+      "expected": [
+        [
+          ""
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          "a"
+        ]
+      ],
+      "expected": [
+        [
+          "a"
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          "abc",
+          "bca",
+          "cab",
+          "xyz",
+          "zyx",
+          "q"
+        ]
+      ],
+      "expected": [
+        [
+          "abc",
+          "bca",
+          "cab"
+        ],
+        [
+          "q"
+        ],
+        [
+          "xyz",
+          "zyx"
+        ]
+      ]
+    }
+  ]
+}

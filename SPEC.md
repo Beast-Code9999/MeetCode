@@ -1,0 +1,740 @@
+# MeetCode — Full Product & Gamification Spec
+
+> This is the source of truth for MeetCode's game systems. CLAUDE.md covers the stack and
+> conventions; this file covers WHAT to build and the exact rules. When this spec and code
+> disagree, the spec wins. If a rule is ambiguous, ask instead of guessing.
+
+---
+
+## 0. Product vision
+
+MeetCode is a LeetCode-style practice site for one friend group (≈5–30 people). It is not
+meant to be a quieter LeetCode. It is meant to be a **competitive game where the moves are
+solving coding problems**. People should open it to check where they rank, to defend a crown,
+to answer a duel challenge or to roast a friend's terrible solution. Getting better at
+algorithms is the side effect.
+
+Design pillars, used to settle any design decision:
+1. **Always visible standing.** Your rank, tier, streak and rival are on screen everywhere.
+2. **Something to do in 5 minutes.** Daily problem, mystery box, bounties.
+3. **Social pressure, playful not toxic.** Banter features are opt-in and never punish
+   anyone in a way that actually hurts (no MP below 0, joke titles only last a week).
+4. **Catch-up mechanics.** New or casual players can still win something (weekly
+   seasons, group goals, comeback bonuses).
+5. **Celebrate loudly.** Every achievement gets animation, sound and a feed post.
+
+Timezone for ALL day/week boundaries: **Australia/Darwin (UTC+09:30, no DST)**.
+
+---
+
+## 1. Glossary
+
+| Term | Meaning |
+|------|---------|
+| MP | Meet Points: the main competitive rating. Starts at 1000, never below 0. |
+| XP | Experience: progression currency for the Season Pass. Only goes up, resets monthly. |
+| Coins | 🪙 soft currency for power-ups and bounties' house contribution. Never purchasable with money. |
+| Accepted / AC | A submission that passes all tests. |
+| First solve | A user's first AC on a given problem. |
+| First Blood | The first AC on a problem by anyone in the group. |
+| Season | One calendar week (Mon 00:00 → Sun 23:59:59 Darwin). |
+| Pass Season | One calendar month (Season Pass track). |
+
+---
+
+## 2. Core loop
+
+```
+Open app → Leaderboard home (see rank, streak, feed, active duels/bounties)
+        → Pick: Daily Problem | Bounty | Duel | Quest | Free practice
+        → Solve in editor → Submit → Tests run in browser
+        → Server validates & awards: MP, XP, Coins, badges, crowns, streak
+        → Celebration (toast/confetti/rank-up overlay) + feed post + Discord post
+        → Back to leaderboard to see your arrow go ▲
+```
+
+---
+
+## 3. MP: the competitive rating
+
+### 3.1 Base award (first solve only)
+| Difficulty | Base MP |
+|-----------|---------|
+| Easy | 20 |
+| Medium | 40 |
+| Hard | 80 |
+
+Re-solving a problem you've already solved: **0 MP**, but it still gives XP (25%) and keeps
+your streak alive.
+
+### 3.2 Bonus multipliers (applied to base, additive, total bonus capped at +100%)
+| Bonus | Condition | Bonus |
+|-------|-----------|-------|
+| First Blood 🩸 | First AC by anyone on this problem | +50% |
+| Speed ⚡ | AC within 15 min of `opened_at` (first open of the problem) | +25% |
+| Clean ✨ | AC on the first submit for this problem | +25% |
+| Daily 📅 | Problem is today's Daily Problem, solved today | +50% |
+| Modifier 🎲 | Daily modifier respected (see §8.2) | +25% |
+| Comeback 💪 | User is in the bottom 25% of all-time MP | +20% |
+
+### 3.3 Streak multiplier (applied AFTER bonuses)
+| Current streak | Multiplier |
+|---------------|-----------|
+| 0–2 days | ×1.0 |
+| 3–6 | ×1.1 |
+| 7–29 | ×1.2 |
+| 30+ | ×1.3 |
+
+**Formula:**
+```
+mp = round( base × (1 + min(sum(bonuses), 1.0)) × streak_mult )
+```
+Example: a Medium solved as First Blood, Clean, on a 7-day streak = 40 × 1.75 × 1.2 = **84 MP**.
+
+### 3.4 Rules
+- MP changes ONLY through Postgres security-definer functions. The client never writes `mp`.
+- Every change inserts a row into `mp_events(user_id, delta, reason, ref_type, ref_id, meta jsonb)`.
+- `reason` enum: `solve`, `duel_win`, `duel_loss`, `bounty_win`, `bounty_stake`, `bounty_refund`,
+  `crown_steal`, `battle_royale`, `group_goal`, `admin_adjust`, `prestige_reset`.
+- MP floor is 0. If a loss would go below 0, clamp it (and log the clamped delta).
+
+---
+
+## 4. Tiers
+
+| Min MP | Tier | Emoji | Colour (Tailwind) |
+|-------|------|-------|-------------------|
+| 0 | Hatchling | 🥚 | stone-400 |
+| 1100 | Junior Dev | 🐣 | yellow-400 |
+| 1250 | Code Monkey | 🐒 | amber-500 |
+| 1450 | Bug Hunter | 🐛 | lime-500 |
+| 1700 | Algorithm Wizard | 🧙 | violet-500 |
+| 2000 | 10x Engineer | 🚀 | sky-500 |
+| 2400 | MeetCode Legend | 👑 | gradient amber→rose (animated shimmer) |
+
+- `tier` is derived from `mp`. Compute it in a single SQL function `tier_for(mp int)` and a
+  matching TS helper `tierFor(mp)` in `src/lib/ranking.ts`. Keep both in sync and add a unit test.
+- **Rank-up:** full-screen `RankUpOverlay` (Framer Motion scale/rotate on emoji, confetti burst,
+  sound `rankup.mp3`), realtime toast to everyone online, feed post, Discord post.
+- **Rank-down:** quiet. Small toast to the user only. Never broadcast demotions.
+
+### 4.1 Prestige
+- Available at MeetCode Legend. Optional, and confirmed through a dialog.
+- Resets MP to 1000, increments `prestige` (shown as ⭐ ×N before the username), grants an
+  exclusive profile frame per prestige level, and logs `prestige_reset`.
+- Badges, crowns, trophies and history are kept.
+
+---
+
+## 5. Streaks
+
+- A day counts if the user has ≥1 AC (any problem, re-solves included) that Darwin day.
+- `streak` increments on the first AC of a new day if the last active day was yesterday;
+  otherwise resets to 1.
+- **Streak Freeze 🧊:** earned automatically every 7 consecutive days (max 2 held). A nightly job
+  at 00:05 Darwin checks everyone who missed yesterday: if they hold a freeze, consume one and
+  keep the streak; otherwise set streak to 0.
+- UI: `StreakFlame` component. Flame size and colour scale with the streak (orange <7, red 7–29,
+  blue 30+). Show "🔥 12 · 🧊 1".
+- Losing a 7+ day streak triggers a sad trombone toast for the user only, never broadcast.
+- Milestones at 7, 30 and 100 days give a badge and a feed post.
+
+---
+
+## 6. Weekly Seasons
+
+- Weekly leaderboard = sum of positive MP `delta` from `mp_events` this week (losses don't
+  subtract, so it rewards activity).
+- At Sunday 23:59:59 Darwin, a `pg_cron` job runs `close_season()`:
+  1. Writes `season_results(week_start, user_id, mp_gained, place)` for everyone with >0 gain.
+  2. 1st: 🏆 trophy (permanent), title **"Champion of Week N"** until next close, +200 Coins.
+  3. 2nd/3rd: 🥈/🥉 medal counts on profile, +100/+50 Coins.
+  4. Lowest non-zero gainer: joke title **"Professional Debugger 🪲"** for the week (opt-out in
+     settings → they're simply skipped).
+  5. Posts a season summary to the feed and Discord.
+- Titles are stored in `profiles.title` with `title_expires_at`.
+
+---
+
+## 7. Duels ⚔️
+
+### 7.1 Flow
+1. Challenger opens a friend's profile → "Duel" → picks difficulty (Easy/Medium/Hard/Random) and
+   an optional wager text (§11.3).
+2. Opponent gets a realtime notification and has **10 minutes** to accept/decline. If neither,
+   the duel expires.
+3. On accept, the server picks a random problem **neither player has solved**, falling back to
+   least recently solved. Both clients navigate to `/duel/:id`, with a 3-2-1 countdown.
+4. Time limit: Easy 15 min, Medium 25, Hard 40.
+5. Each submit broadcasts `{ user_id, tests_passed, tests_total }` over a Realtime channel
+   `duel:{id}`. Opponent code is NEVER sent.
+6. First AC wins. If time runs out, the player with the most tests passed wins, ties go to
+   whoever reached that count first, and 0–0 is a draw.
+
+### 7.2 MP transfer (Elo)
+```
+expected_w = 1 / (1 + 10^((mp_loser - mp_winner)/400))
+delta = round(32 × (1 - expected_w))   -- clamp to [5, 40]
+winner += delta ; loser -= delta
+```
+Draw: no MP change. Duel solves also count as normal first solves (base MP etc. still apply).
+
+### 7.3 Power-ups in duels (§10). Max 2 used per duel per player.
+
+### 7.4 UI
+Split view: your editor on the left; on the right, opponent's avatar, a tier badge, a live
+progress bar of tests passed, the power-up tray and the timer. On the result screen: confetti for
+the winner, the MP delta animating, "Rematch?" button, and both solutions revealed side by side.
+
+---
+
+## 8. Daily Problem
+
+### 8.1 Selection
+`pg_cron` at 00:00 Darwin picks a problem: Mon/Tue Easy, Wed/Thu/Fri Medium, Sat Hard, Sun
+Random. Prefer problems solved by the fewest group members.
+
+### 8.2 Daily Modifier 🎲 (one per day, random)
+| Modifier | Rule | Checked by |
+|----------|------|------------|
+| No Loops | No `for`/`while` (recursion, map, etc. are fine) | regex/AST on submitted code |
+| Short King | ≤ 10 non-empty lines | line count |
+| JS Day | Must be JavaScript | language field |
+| Snake Day | Must be Python | language field |
+| One Shot | Only 1 submit allowed for the bonus | submission count |
+| Speedrun | Must AC within 10 min of opening | timestamps |
+| No Comments | Zero comments in code | regex |
+
+Respecting the modifier = +25% bonus (§3.2). Not respecting it = still a valid solve, just no
+modifier bonus. Show the modifier as a big card on the home page and the problem page.
+
+---
+
+## 9. Bounties 💰
+
+- Any user can post a bounty on any problem: stake **10–200 MP** from their own MP (deducted
+  immediately, logged `bounty_stake`), plus an optional message.
+- The house adds 20% of the stake (as MP, from no one).
+- Duration: 24h or 72h. The poster can't claim their own bounty, and nor can anyone who already
+  solved that problem before the bounty was posted.
+- First eligible AC wins `stake × 1.2` MP (`bounty_win`).
+- If nobody solves it before expiry, the stake is refunded (`bounty_refund`).
+- Max 2 active bounties per user. Bounty board on the home page shows the pot size, countdown
+  and poster.
+- Feed + Discord post on post and on claim: "💰 Kevin claimed Jason's 120 MP bounty on Word Ladder".
+
+---
+
+## 10. Coins 🪙 & Power-ups
+
+### 10.1 Earning coins
+| Action | Coins |
+|--------|-------|
+| First solve | Easy 5 / Medium 10 / Hard 20 |
+| Daily problem | +10 |
+| Duel win | +15 |
+| Mystery box | random (§12) |
+| Season placings | §6 |
+
+### 10.2 Shop (power-ups, consumable, held max 3 each)
+| Power-up | Cost | Effect (duels only unless noted) |
+|----------|------|-------|
+| 🌫️ Fog | 40 | Opponent's editor blurs for 10s |
+| 🔀 Shuffle | 60 | Opponent's test-case panel is hidden for 60s |
+| 🧊 Freeze Ray | 50 | Opponent can't submit for 20s |
+| 🛡️ Shield | 30 | Blocks the next power-up used on you (auto-triggers) |
+| 💡 Hint | 25 | Reveals a hint for the current problem (also works outside duels; doesn't block bonuses) |
+| 🧊 Streak Freeze | 80 | +1 streak freeze (still max 2 held) |
+
+Power-up effects are sent as Realtime events and enforced client-side (friends-trust model), but
+use is validated and logged server-side (`powerup_uses`) so coins and inventory can't be faked.
+Play a distinct sound and screen effect when hit.
+
+---
+
+## 11. Social & banter
+
+### 11.1 Live Feed (home page, right column)
+Realtime list of `feed_events` (type, actor, payload, created_at): rank-ups, first bloods, crown
+steals, duel results, bounty posts/claims, streak milestones, badges, season results, and the
+**Hall of Shame** items below. Users can react with 🔥 🤡 🧠 💀 😂 (one reaction per user per event).
+
+### 11.2 Hall of Shame 💀 (opt-in in settings, default ON, can turn off)
+Generated automatically:
+- Timeout after ≥4.5s: "Jason's solution took the scenic route 🐢 (timed out)"
+- ≥5 failed submits on one problem in a day: "Pedro is in a fight with Two Sum and losing (5 WA)"
+- Longest accepted solution of the week (by chars) earns a "📜 Novelist" weekly title
+- Opted-out users never appear here.
+
+### 11.3 Wagers 🤝
+Free-text real-life stake attached to a duel ("loser buys Maccas"). Both must accept the duel
+with the wager visible. Stored in `duels.wager`. Profile has a **Debt Ledger**: unpaid wagers
+owed/owing with a "Mark paid ✅" button (both parties must confirm).
+
+### 11.4 Solution Reveal & Reactions
+After you AC a problem you can view everyone else's accepted solutions for it (not before).
+React with 🔥 🧠 🤡. The most-🔥'd solution each week earns the **"Clean Coder 🧼"** badge and a
+feed post. Solutions can be voted "Most Cursed 😈" for fun.
+
+### 11.5 Rivals
+- Pick one rival in the profile (changeable once per week).
+- Profile shows the head-to-head: duel record, MP gap, and problems where each solved first.
+- Notification + feed post when your rival overtakes you in all-time MP.
+- "Rival Week" bonus: beating your rival in a duel gives +25% duel delta.
+
+### 11.6 Discord Integration
+- A Supabase Edge Function `discord-notify` posts to one webhook URL (secret
+  `DISCORD_WEBHOOK_URL`). Triggered by DB trigger/queue on `feed_events` of type: rank_up,
+  first_blood, crown_steal, duel_result, bounty_posted, bounty_claimed, season_closed,
+  streak_milestone, battle_royale_result.
+- Use rich embeds with the tier colour, an emoji and a link back to the app.
+- Rate-limit: batch events in 1 message if >5 within 60s.
+
+---
+
+## 12. Mystery Box 🎁 (daily)
+
+First AC of each Darwin day unlocks one box. Open animation (shake → burst). Weighted loot:
+| Reward | Weight |
+|--------|--------|
+| 10–30 Coins | 40 |
+| 50 XP | 25 |
+| Random power-up | 15 |
+| Streak Freeze | 8 |
+| Cosmetic (random unowned) | 7 |
+| 💎 Jackpot: 150 Coins | 5 |
+Roll happens server-side (`open_mystery_box()`), never on the client.
+
+---
+
+## 13. King of the Hill 👑 (problem crowns)
+
+- Each problem has a **crown holder** = the user with the best accepted solution by
+  `(runtime_ms asc, code_length asc, created_at asc)` measured in the browser runner.
+- Runtime is noisy in the browser, so run tests 3× and take the median; record `runtime_ms`.
+- To steal a crown, you must beat the holder's runtime by ≥10% OR tie runtime with shorter code.
+- Steal = +15 MP from holder to thief (`crown_steal`) + feed post: "👑 Ricky stole the crown on
+  Valid Parentheses from Jason".
+- Problem list shows the crown holder's avatar on each problem. Profile shows "Crowns held: N".
+- Badge **"Monarch"** for holding 10 crowns at once.
+
+---
+
+## 14. Quests / Dungeons 🗺️ (topic packs)
+
+- A quest = a themed pack of 4 problems + 1 "Boss" (Hard). Unlock in order.
+- Starter quests: Arrays Cave, Hash Map Harbour, Two Pointers Pass, Stack Swamp, Tree Temple,
+  Graph Jungle, DP Volcano.
+- Completing a quest gives a topic badge, 200 XP and 50 Coins, and lights up that node on the
+  profile **Skill Map** (a hex grid of topics, grey → coloured).
+- Boss problems give ×1.5 base MP.
+- Quests defined in `problems/quests.json`: `{ id, name, emoji, problemIds[], bossId }`.
+
+---
+
+## 15. Season Pass 🎟️ (monthly, free)
+
+- 30 levels per month. 100 XP per level (flat).
+- XP sources: first solve (Easy 30 / Med 60 / Hard 120), re-solve 25% of that, duel played 20,
+  duel won +30, daily 40, quest complete 200, mystery box.
+- Every level gives a reward; levels 10/20/30 give big ones:
+  - Cosmetics: editor themes (Neon, Synthwave, Terminal Green, Darwin Sunset), username colours,
+    profile frames, avatar borders, custom rank-up sounds, confetti styles (emoji confetti 🦐🐊).
+  - Coins and power-ups for the other levels.
+- Level 30 cosmetic is unique to that month and never returns (FOMO, on purpose).
+- Resets on the 1st of the month (Darwin). Unclaimed rewards auto-claim.
+- `cosmetics(id, type, name, data jsonb, source)`, `user_cosmetics(user_id, cosmetic_id)`,
+  `profiles.equipped jsonb`.
+
+---
+
+## 16. Battle Royale 🏟️ (scheduled event)
+
+- Any user can schedule an event (date/time, min 3 players). Lobby opens 10 min before.
+- 3 rounds, problems revealed per round: Easy (10 min) → Medium (15 min) → Hard (20 min).
+- After each round, everyone who didn't AC is eliminated. If everyone solved it, the slowest
+  25% (min 1) are eliminated. If nobody solved it, nobody is eliminated.
+- Survivors after round 3 split the pot: each player's entry = 25 MP; the house adds 50%.
+  If one winner: they take all. If several: split equally, rounded.
+- Live arena view: avatars of all players, eliminated ones greyed and marked "💀 OUT",
+  spectators can watch progress bars and spam reactions.
+- Results to feed + Discord.
+
+---
+
+## 17. Group Goal 🤝 (co-op, weekly)
+
+- Each week the group gets a shared target: `max(10, active_players × 3)` total ACs.
+- Progress bar on home page. If hit by Sunday, everyone who contributed ≥1 AC gets +30 MP and
+  100 XP (`group_goal`).
+- Shows "MVP of the goal" (most contributions).
+
+---
+
+## 18. Badges 🏅 (full list v1)
+
+| Badge | Condition |
+|-------|-----------|
+| 🩸 First Blood | 1 first blood |
+| 🧛 Vampire | 10 first bloods |
+| 🦉 Night Owl | AC between 00:00–04:00 Darwin |
+| 🐓 Early Bird | AC between 05:00–07:00 Darwin |
+| 🌐 Polyglot | Same problem solved in both Python and JS |
+| 💪 Comeback Kid | Win a duel while ≥200 MP below opponent |
+| ✨ Perfectionist | 10 clean (first-submit) ACs in a row |
+| ⚔️ Gladiator | 10 duel wins |
+| 🗡️ Undefeated | 5 duel wins in a row |
+| 💰 Bounty Hunter | Claim 5 bounties |
+| 🎰 High Roller | Post a 200 MP bounty |
+| 👑 Monarch | Hold 10 crowns at once |
+| 🔥 On Fire / 🔥🔥 Inferno / 🔥🔥🔥 Eternal Flame | 7 / 30 / 100-day streak |
+| 🏟️ Last One Standing | Win a Battle Royale solo |
+| 🧼 Clean Coder | Most-🔥'd solution of the week |
+| 🗺️ Explorer | Complete 3 quests |
+| 🎖️ Completionist | Solve every problem on the site |
+
+Badges are evaluated in `evaluate_badges(user_id)` after every relevant event. Badge unlock gets
+a toast with a shine animation, a feed post, and a showcase on the profile (pin up to 3).
+
+---
+
+## 19. Pages & UI
+
+### 19.1 Home / Leaderboard (`/`)
+Three-column desktop, stacked on mobile:
+- **Left:** your card (avatar, tier badge, MP, ▲▼ since yesterday, streak, coins, XP bar,
+  rival mini-card "You're 42 MP behind Kevin").
+- **Center:** Leaderboard with tabs **All-time · This Week · Streaks · Duels · Crowns**. Top-3 podium
+  (gold/silver/bronze, animated). Rows animate with Framer Motion `layout` when positions change.
+  Your row is pinned at the bottom if off-screen. Live updates via Realtime.
+- **Right:** Today card (Daily Problem + modifier + mystery box status), Bounty board, Group goal
+  bar, Live feed.
+
+### 19.2 Other pages
+- `/problems`: filter by difficulty/topic/solved/crown; show crown avatar + solve count + your status.
+- `/problem/:id`: editor, description, tests, console, submit; shows bounty pot, crown holder
+  runtime to beat, and the daily modifier if relevant.
+- `/duel/:id`, `/arena/:id` (Battle Royale), `/quests`, `/pass`, `/shop`, `/profile/:username`
+  (stats, badges showcase, trophies, skill map, rival H2H, debt ledger, MP history chart),
+  `/settings` (opt-outs, sounds on/off, equipped cosmetics).
+
+### 19.3 Juice (feel)
+- Sounds (toggle in settings): submit, pass, fail, rank-up, duel start, power-up hit, coin.
+  Put them in `public/sfx/`. Use tiny free sounds (or generate with jsfxr).
+- Failed tests: subtle editor shake (Framer Motion x: [0,-6,6,-4,4,0]).
+- AC: green flash + MP counter ticking up (+84) with breakdown chips
+  ("Base 40 · 🩸 +50% · ✨ +25% · 🔥 ×1.2").
+- Respect `prefers-reduced-motion`.
+
+---
+
+## 20. Data model (Supabase / Postgres)
+
+```sql
+profiles(id uuid pk references auth.users, username text unique, avatar_url text,
+  mp int default 1000, prestige int default 0, coins int default 0,
+  xp int default 0, pass_level int default 0,
+  streak int default 0, best_streak int default 0, last_active_day date, freezes int default 0,
+  rival_id uuid, rival_changed_at timestamptz, title text, title_expires_at timestamptz,
+  shame_opt_out bool default false, equipped jsonb default '{}', created_at timestamptz)
+
+problems_meta(id text pk, difficulty text, topic text, quest_id text, is_boss bool)
+  -- problem content lives in /problems JSON; this table mirrors ids/difficulty for SQL logic
+
+problem_opens(user_id, problem_id, opened_at, primary key(user_id, problem_id))
+submissions(id, user_id, problem_id, language, code, passed bool, tests_passed int,
+  tests_total int, runtime_ms int, code_length int, context text /* practice|duel|daily|bounty|arena */,
+  context_id uuid, created_at)
+solves(user_id, problem_id, first_ac_at, best_runtime_ms, primary key(user_id, problem_id))
+
+mp_events(id, user_id, delta int, reason text, ref_type text, ref_id text, meta jsonb, created_at)
+xp_events(id, user_id, delta, reason, created_at)
+coin_events(id, user_id, delta, reason, created_at)
+
+daily_problems(day date pk, problem_id text, modifier text)
+mystery_boxes(user_id, day date, reward jsonb, opened_at, primary key(user_id, day))
+
+duels(id uuid, challenger uuid, opponent uuid, difficulty text, problem_id text, wager text,
+  wager_paid_by_winner_confirmed bool, wager_paid_by_loser_confirmed bool,
+  status text /* pending|active|finished|declined|expired */, winner uuid, mp_delta int,
+  started_at, ends_at, ended_at, created_at)
+
+bounties(id uuid, poster uuid, problem_id text, stake int, house_bonus int, message text,
+  status text /* open|claimed|expired */, claimed_by uuid, expires_at, created_at)
+
+crowns(problem_id text pk, holder uuid, runtime_ms int, code_length int, submission_id uuid, since timestamptz)
+
+powerup_inventory(user_id, powerup text, qty int, primary key(user_id, powerup))
+powerup_uses(id, user_id, target uuid, powerup text, duel_id uuid, created_at)
+
+badges(user_id, badge text, earned_at, pinned bool, primary key(user_id, badge))
+season_results(week_start date, user_id, mp_gained int, place int, primary key(week_start, user_id))
+
+feed_events(id, type text, actor uuid, target uuid, payload jsonb, created_at)
+feed_reactions(event_id, user_id, emoji text, primary key(event_id, user_id))
+solution_reactions(submission_id, user_id, emoji text, primary key(submission_id, user_id))
+
+quests_progress(user_id, quest_id, completed_at, primary key(user_id, quest_id))
+cosmetics(id text pk, type text, name text, data jsonb, source text)
+user_cosmetics(user_id, cosmetic_id, acquired_at, primary key(user_id, cosmetic_id))
+
+arenas(id uuid, host uuid, scheduled_at, status, round int, pot int, created_at)
+arena_players(arena_id, user_id, eliminated_round int, primary key(arena_id, user_id))
+
+group_goals(week_start date pk, target int, progress int, completed bool)
+```
+
+### 20.1 Key server functions (security definer, all in `supabase/functions.sql`)
+- `submit_result(problem_id, language, code, passed, tests_passed, tests_total, runtime_ms, context, context_id)`
+  is the ONLY entry point after a run. It inserts the submission and, if AC: upserts solves,
+  updates streak, computes MP (§3), XP, coins, checks first blood, crown, bounty claim,
+  duel/arena progress, daily/modifier, group goal and badges, then writes feed events. It
+  returns a JSON breakdown for the celebration UI:
+  `{ mp_delta, breakdown:[...], xp_delta, coins_delta, new_tier?, badges:[...], crown_stolen?, bounty_claimed?, mystery_box_available }`
+- `open_problem(problem_id)` inserts into problem_opens if it isn't there yet
+- `tier_for(mp)`, `award_mp(user, delta, reason, ref_type, ref_id, meta)`
+- `create_duel`, `accept_duel`, `resolve_duel`, `use_powerup`
+- `post_bounty`, `expire_bounties()` (cron)
+- `open_mystery_box()`, `buy_powerup(powerup)`
+- `close_season()` (cron Sun 23:59:59), `pick_daily()` (cron 00:00), `nightly_streaks()` (cron 00:05),
+  `close_group_goal()` (cron Sun 23:59), `reset_pass()` (cron 1st of month 00:00)
+- `evaluate_badges(user_id)`
+- Remember: pg_cron schedules are in UTC. Darwin 00:00 = 14:30 UTC the previous day.
+
+### 20.2 RLS
+- Everyone (authenticated) can read profiles, leaderboard views, feed, crowns, bounties,
+  duels they're in, solves (counts) and season results.
+- Users can read others' submission code ONLY for problems they themselves have solved.
+- No direct writes to profiles.mp/coins/xp/streak, mp_events, crowns, badges, etc. Only through functions.
+- Users may update their own `username, avatar_url, rival_id (weekly limit enforced in fn),
+  shame_opt_out, equipped (only owned cosmetics, validated in fn)`.
+
+### 20.3 Realtime channels
+- `leaderboard` (postgres_changes on profiles mp), `feed` (feed_events inserts),
+  `duel:{id}` (broadcast progress and powerups), `arena:{id}`, `presence:online` (who's
+  coding now and on which problem; the sidebar shows "🟢 Kevin is on Two Sum").
+
+---
+
+## 21. Anti-cheat stance (friends-trust)
+
+Tests run in the browser, so a determined friend can fake an AC. We accept that, but make
+cheating visible and the economy hard to break:
+- All currency/MP math is server-side; the client only reports results.
+- Store submitted code. Anyone who solved the problem can see it, and cheaters get roasted.
+- Rate-limit `submit_result` (max 1 per 3s per user).
+- Admin (Jason) gets `/admin`: adjust MP with a reason, delete a submission, recompute stats.
+
+---
+
+## 22. Build phases (do them in order; stop after each for me to test & commit)
+
+**Phase 1: Core (MVP)**
+Editor, Pyodide + JS runners with timeout, 10 problems, auth + username, `submit_result` with
+base MP + first blood/speed/clean, tiers + rank-up overlay, leaderboard home (All-time + This
+Week) with podium and animations, AC breakdown animation.
+✅ Done when: two accounts can solve problems, see MP change correctly, and see each other move
+on the leaderboard live.
+
+**Phase 2: Daily habits**
+Streaks + freezes + nightly job, daily problem + modifiers, mystery box, coins, live feed with
+reactions, sounds, Discord webhook.
+✅ Done when: cron jobs run (test by calling the functions manually), Discord gets a rank-up post.
+
+**Phase 3: Head-to-head**
+Duels (flow, Realtime progress, Elo, result screen, rematch), wagers + debt ledger, rivals,
+presence sidebar.
+✅ Done when: two browsers can duel end-to-end and MP transfers correctly.
+
+**Phase 4: Economy & territory**
+Bounties, King of the Hill crowns, shop + power-ups in duels, Hall of Shame, solution reveal +
+reactions, badges (full list).
+
+**Phase 5: Long-term progression**
+Weekly seasons + titles, quests + skill map, Season Pass + cosmetics + equipping, prestige,
+group goal.
+
+**Phase 6: Events & polish**
+Battle Royale, profile MP history chart, admin page, mobile polish, reduced motion,
+empty/loading/error states, 40+ problems.
+
+---
+
+## 23. Testing
+
+- Vitest unit tests for: `tierFor`, the MP formula (all bonus combos and cap), Elo delta, streak
+  day math across Darwin midnight, modifier checks, crown-steal comparison.
+- SQL: a `supabase/tests/` folder with scripts that create 3 fake users and simulate a solve,
+  a duel and a bounty, then assert the balances.
+- Seed script `npm run seed` that creates demo users with varied MP/streaks so the leaderboard
+  looks alive in dev.
+
+---
+
+## 24. Croc & Social layer (added 2026-11-18)
+
+> Added on request ("make it way more quirky, personalised, gamified and social — Duolingo has an owl,
+> MeetCode is a croc"). Everything above still applies; this section adds to it.
+
+### 24.1 Chomp & your critter
+- **Chomp** is the mascot: a saltwater croc from the Darwin billabong (pixel art, drawn procedurally in
+  `src/lib/croc.ts`). He greets you (Darwin-time-aware lines), runs the shop, reports for the Bugle and
+  fronts loaders, empty states and the 404.
+- **Every player is a critter.** Avatars are critter heads, not photos. `profiles.croc = {species, skin, name}`
+  (historic column name). Nine Top End species, **all free**: Saltwater Croc 🐊 (Chomp's kind, the default),
+  Agile Wallaby 🦘, Kookaburra 🐦, Frill-necked Lizard 🦎, Green Tree Frog 🐸, Barramundi 🐟, Mud Crab 🦀,
+  Carpet Python 🐍, Cockatoo 🦜. Each has its own default name (Chomp, Skip, Kooky, Frilly, Ribbit, Barry,
+  Snips, Pip, Cheeky), its own full-body sprite (perched birds, a running frill-neck, a coiled python…) and hat
+  anchors so every hat fits. Species live in `src/lib/critters.ts`; `critter_default_name()` mirrors the list
+  on the server (a unit test checks they match).
+- **Skins** recolour any species' body; signature features (the frill, the cockatoo's crest, beaks, eyes) keep
+  their natural colours. Free skins: Natural, Olive, Harbour Blue, Hibiscus Pink. Premium skins
+  (Albino, Golden, Midnight, Neon Mindil, Darwin Sunset) come from the Pass, mystery boxes or the Wardrobe.
+- **Server:** `set_critter(species, skin, name)` validates the species, skin ownership and the name (≤16 chars;
+  blank → that species' default). `set_croc(skin, name)` still works and keeps your species. Switching species
+  in Settings keeps MP, hats and skins; a default name follows the species, a custom one is kept.
+- **Evolution:** each tier (§4) has a hat: 🥚 Egg Shell → 🐣 Propeller Beanie → 🐒 Headphones → 🐛 Akubra →
+  🧙 Wizard Hat → 🚀 Cyber Visor → 👑 Golden Crown. Rank-up (§4) is shown as an **evolution sequence**.
+  An equipped cosmetic hat (`croc_hat`) overrides the tier hat on avatars.
+- **Croc mood** (UI only): fed & happy if you solved today; hungry if not; STARVING after 19:00 Darwin with a
+  streak at risk; snoozing with no streak.
+- **Onboarding** = hatching: crack the egg (it hatches into a random critter), keep it or pick another,
+  pick colours, name it, pick a handle.
+- New cosmetic types `croc_skin`, `croc_hat`; frames/borders carry a `color` for pixel frames.
+
+### 24.2 Swamp Chat
+- Rooms: `swamp` (everyone), `meet:<code>`, `duel:<id>` (the two duellists only), `arena:<id>`.
+- Text (≤500 chars) or a **sticker** (a pose of the *sender's own* critter: species + skin). Replies, one reaction per
+  player per message (🔥 😂 💀 🐊 👏 ❤️), delete your own (admins: any).
+- `@username` mentions → private `mention` notification (max 5 per message).
+- Rate limit: 5 messages per 10 s per player.
+
+### 24.3 Comments
+- Threads on feed posts, accepted solutions and profile **guestbooks** (1–500 chars, 6/min).
+- Solution comments follow §11.4: you can only see/comment on solutions to problems you've solved.
+- The target's owner gets a `comment` / `guestbook` notification; @mentions notify too.
+- Delete: your own; guestbook owners can delete entries on their wall; admins anything.
+
+### 24.4 Hype, nudge, cheer
+- **Hype** 🙌: kudos to a friend. Once per friend per Darwin day, max 10/day. The first 5 hypes a player
+  receives each day give them **+5 XP**. Not posted to the feed (no spam), but counted on profiles and the Bugle.
+- **Nudge** 👉: only for a friend who hasn't solved anything today; once per friend per day. If they
+  solve something later that day, **both** of you get **+10 XP** (`nudge_bonus`, paid on their first AC).
+- **Cheer** 📣: a live floating emoji sent to someone who's online right now (Realtime broadcast on
+  `presence:online`, nothing stored).
+
+### 24.5 Daily missions
+- 3 per player per Darwin day: one solo, one social, one wildcard (deterministic from day + player).
+- Pool: solve 2 · clean solve · Medium/Hard · today's daily · solve in JS · solve in Python · quest node ·
+  react ×3 · hype ×2 · chat ×3 · comment · nudge · play a duel. Rewards 10–25 🪙 or 20–40 XP each.
+- Claim all three → open the **Croc Chest**: +40 🪙, +40 XP and a 30% chance of an unowned cosmetic.
+
+### 24.6 Meet rooms
+- Ephemeral group sessions (`/meet/<code>`, code like `salty-barra-42`) on Realtime presence + broadcast.
+- Host = earliest joiner (hands over automatically). Host picks a problem (or random by difficulty)
+  and starts a round with a 3-2-1; crocs race down swim lanes as their tests pass; medals by finish time.
+- Room chat persists in `chat_messages`. Solves are normal `practice` submissions (§3 rewards apply).
+
+### 24.7 Wardrobe & shop
+- Cosmetics with `source = 'shop'` and `data.price` can be bought with coins (`buy_cosmetic`).
+  Never real money. Some cosmetics stay Pass/mystery-box only.
+
+### 24.8 The Billabong Bugle
+- A weekly pixel newspaper (`/bugle`, `get_bugle(week)`): headline from the week's biggest story
+  (upset → crown heist → bounty → top solver), top chompers, MP movers, crown watch, first blood, duel
+  desk, social pages, Hall of Shame corner (opt-outs never appear), classifieds; browsable by week.
+
+### 24.9 Content
+- **154 problems** (the original 42 + 112 new, NeetCode-150-style coverage): arrays & hashing, two pointers,
+  sliding window, stack, binary search, linked lists (`{val, next}` objects), trees, tries, heaps,
+  backtracking, graphs, advanced graphs, 1-D/2-D DP, greedy, intervals, maths & bits. Design problems
+  (LRU Cache, Min Stack, Trie, Median Finder) take `(ops, args)` and return each call's result.
+- **18 quests**: the 7 from §14 plus Sliding Window Shallows, Binary Search Billabong, Linked List Lagoon,
+  Termite Mound Heaps, Bush Track Backtracking, Katherine Gorge Greedy, Tiwi Interval Islands, Cattle
+  Station Strings, Arnhem Advanced Graphs, Kakadu Grid DP, Mangrove Maths. The quest page is a
+  Duolingo-style path.
+
+### 24.10 Look & feel: modern pixel (added 2026-11-18)
+- **Pixel art** for everything that is a *thing*: critters, hats, icons, the swamp scene, the logo, page titles
+  and big numbers (Tiny5 display face; Press Start 2P only for arcade moments: CHOMPED!, VS, K.O., countdowns).
+- **Modern, readable UI** for everything you *read*: Nunito for labels, buttons, chat and body copy; text tones
+  tuned for ≥ 4.5:1 contrast on the dark surfaces.
+- **Surfaces** (`frame()` in `src/lib/frame.ts`): rounded cards with a 2px edge, soft top highlight and a solid
+  3D lip; buttons are Duolingo-style (lip underneath, sink by exactly the lip when pressed); pill chips, pill
+  tabs, rounded progress bars, rounded avatar tiles (an equipped frame colour glows).
+- **Retro frames** (`retroFrame()`, notched 9-slice pixel borders) only for in-world props: the Billabong Bugle
+  and WANTED posters.
+
+### 24.11 Data model & functions (additions)
+```sql
+profiles.croc jsonb {species, skin, name}, profiles.status text (≤80)
+chat_messages(id, room, user_id, body, sticker, reply_to, deleted, created_at)
+chat_reactions(message_id, user_id, emoji, created_at)
+comments(id, target_type feed|solution|profile, target_id, user_id, body, created_at)
+social_actions(id, kind hype|nudge, from_user, to_user, payload, paid, created_at)
+mission_claims(user_id, day, mission, reward, claimed_at)
+feed_reactions.created_at
+```
+Functions: `set_critter, critter_default_name, set_croc, set_status, send_chat, delete_chat, post_comment, delete_comment, hype, nudge,
+pay_nudges, mission_defs, missions_for, mission_progress, get_missions, claim_mission, claim_chest,
+buy_cosmetic, get_profile_extras, get_bugle, notify_mentions`. Realtime adds `chat_messages`,
+`chat_reactions`, `comments`.
+
+**Phase 7: Croc & social layer** — everything in §24. ✅ Done when: two players can hatch crocs, chat
+with mentions/stickers, hype/nudge (with the nudge payout), clear missions, race in a Meet room and read
+the Bugle.
+
+---
+
+## 25. Guest mode 👻 (added 2026-11-19)
+
+> Added on request: "a continue as guest mode … saved in their browser … won't be visible to the other
+> players … if they want to save their progress they must sign up, and be on the leaderboard."
+
+### 25.1 Playing as a guest
+- The login screen offers **👻 Just let me play (guest)**: a Supabase *anonymous sign-in*. It's a real but
+  hidden account whose session lives in this browser's storage (localStorage, not a cookie). Same browser =
+  same guest; clearing site data, closing a private window or switching device loses it.
+- Guests hatch a critter like everyone else (egg, species, colours, name) but **skip the handle**. They get a
+  private placeholder `guest_<14 hex>` that the app never shows.
+- **The solo game is real**: MP (Base, Speed, Clean, Daily, Modifier, Comeback, streak multiplier), XP, coins,
+  streaks and freezes, quests, daily missions (three *solo* ones), mystery boxes, the Season Pass, the shop
+  and wardrobe, badges, evolution and rank-up celebrations.
+- **Invisible**: never on the leaderboard (a guest sees a see-through "you'd be #N, tap to claim it" row
+  instead), the feed, Discord, the online list, the Bugle, the weekly season or anyone else's profile. RLS
+  hides their rows (profiles, solves, mp_events, badges, quests_progress, user_cosmetics, submissions) from
+  everyone else, admins included.
+- **Takes nothing shared**: no First Blood (and a guest's solve doesn't stop a member getting one), no crowns,
+  no bounty claims, no Mega Croc progress or group-goal reward, no season placing or titles.
+- **Members only** (the server refuses with hint `guest`; the app opens the sign-up sheet instead): chat
+  (guests can read along), comments, reactions, hype, nudge, cheers, duels, rivals, bounties, Battle Royale,
+  Meet rooms and handles. Members can't hype, nudge, duel, mention or rival a guest either.
+
+### 25.2 Signing up keeps everything
+- **Save my progress** (navbar, home banner, account menu, Settings, any locked feature) opens the sheet:
+  **Save with GitHub** (`linkIdentity`) or **Email me** (`updateUser({ email })`, then tap the confirmation
+  link). Both keep the same user id, so every row carries over.
+- When `auth.users.is_anonymous` flips to false, a trigger sets `profiles.is_guest = false`. The app then asks
+  the new member to **claim a handle** (the `guest_` prefix is reserved) and they land on the leaderboard with
+  all their MP.
+- If that GitHub account or email already has its own critter, the sheet says so in plain words; the guest
+  stays a guest in this browser.
+
+### 25.3 Leaving & housekeeping
+- A guest can't log back in, so **Leave guest mode** warns first, then deletes the guest (`discard_guest`).
+- Daily cron `purge_stale_guests(30)` deletes guests nobody has seen for 30 days (no sign-in, session refresh
+  or submission). Admin job `purge_guests` runs it by hand.
+
+### 25.4 Data model, functions & settings
+```sql
+profiles.is_guest bool        -- synced from auth.users.is_anonymous (insert + upgrade triggers)
+leaderboard.is_guest           -- the view returns members, plus your own row while you're a guest
+```
+Functions: `is_guest, assert_member, hatch_guest, discard_guest, purge_stale_guests`; `submit_result` also
+returns `guest`. Supabase settings: **Allow anonymous sign-ins** and **Allow manual linking**
+(Authentication → Sign In / Providers). If strangers ever abuse guest sign-ins, add CAPTCHA (Turnstile) to
+anonymous sign-ins; the per-IP rate limit is 30 an hour by default.
+
+**Phase 8: Guest mode**, everything in §25. ✅ Done when: a guest can hatch, solve and see where they'd rank
+without anyone else seeing them; every shared feature asks them to sign up; signing up with GitHub or email
+keeps every point and, after claiming a handle, puts them on the leaderboard.

@@ -1,0 +1,62 @@
+{
+  "id": "longest-substring-no-repeat",
+  "title": "Longest Substring Without Repeats",
+  "difficulty": "Medium",
+  "topic": "sliding-window",
+  "functionName": "length_of_longest_substring",
+  "description": "Given a string `s`, return the length of the longest substring with no repeated characters.\n\n**Example**\n```\n\"abcabcbb\"  →  3   (\"abc\")\n\"bbbbb\"     →  1\n```",
+  "starterCode": {
+    "python": "def length_of_longest_substring(s):\n    pass\n",
+    "javascript": "function lengthOfLongestSubstring(s) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        "abcabcbb"
+      ],
+      "expected": 3
+    },
+    {
+      "input": [
+        "bbbbb"
+      ],
+      "expected": 1
+    },
+    {
+      "input": [
+        "pwwkew"
+      ],
+      "expected": 3
+    },
+    {
+      "input": [
+        ""
+      ],
+      "expected": 0
+    },
+    {
+      "input": [
+        " "
+      ],
+      "expected": 1
+    },
+    {
+      "input": [
+        "dvdf"
+      ],
+      "expected": 3
+    },
+    {
+      "input": [
+        "abba"
+      ],
+      "expected": 2
+    },
+    {
+      "input": [
+        "abcdefghijklmnopqrstuvwxyz"
+      ],
+      "expected": 26
+    }
+  ]
+}

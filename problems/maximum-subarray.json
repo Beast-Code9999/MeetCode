@@ -1,0 +1,60 @@
+{
+  "id": "maximum-subarray",
+  "title": "Maximum Subarray",
+  "difficulty": "Medium",
+  "topic": "dp",
+  "description": "Return the largest sum of any contiguous non-empty subarray.\n\n```\n[-2, 1, -3, 4, -1, 2, 1, -5, 4]  →  6   ([4, -1, 2, 1])\n```",
+  "functionName": "max_sub_array",
+  "starterCode": {
+    "python": "def max_sub_array(nums):\n    pass\n",
+    "javascript": "function maxSubArray(nums) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        [
+          -2,
+          1,
+          -3,
+          4,
+          -1,
+          2,
+          1,
+          -5,
+          4
+        ]
+      ],
+      "expected": 6
+    },
+    {
+      "input": [
+        [
+          1
+        ]
+      ],
+      "expected": 1
+    },
+    {
+      "input": [
+        [
+          5,
+          4,
+          -1,
+          7,
+          8
+        ]
+      ],
+      "expected": 23
+    },
+    {
+      "input": [
+        [
+          -3,
+          -1,
+          -2
+        ]
+      ],
+      "expected": -1
+    }
+  ]
+}

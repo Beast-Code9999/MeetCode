@@ -1,0 +1,75 @@
+{
+  "id": "longest-increasing-subsequence",
+  "title": "Longest Increasing Subsequence",
+  "difficulty": "Medium",
+  "topic": "dp",
+  "description": "Length of the longest strictly increasing subsequence.\n\n```\n[10,9,2,5,3,7,101,18]  →  4\n```",
+  "functionName": "length_of_lis",
+  "starterCode": {
+    "python": "def length_of_lis(nums):\n    pass\n",
+    "javascript": "function lengthOfLis(nums) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        [
+          10,
+          9,
+          2,
+          5,
+          3,
+          7,
+          101,
+          18
+        ]
+      ],
+      "expected": 4
+    },
+    {
+      "input": [
+        [
+          0,
+          1,
+          0,
+          3,
+          2,
+          3
+        ]
+      ],
+      "expected": 4
+    },
+    {
+      "input": [
+        [
+          7,
+          7,
+          7,
+          7
+        ]
+      ],
+      "expected": 1
+    },
+    {
+      "input": [
+        []
+      ],
+      "expected": 0
+    },
+    {
+      "input": [
+        [
+          1,
+          3,
+          6,
+          7,
+          9,
+          4,
+          10,
+          5,
+          6
+        ]
+      ],
+      "expected": 6
+    }
+  ]
+}

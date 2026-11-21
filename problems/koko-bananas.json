@@ -1,0 +1,73 @@
+{
+  "id": "koko-bananas",
+  "title": "Koko Eating Bananas",
+  "difficulty": "Medium",
+  "topic": "binary-search",
+  "description": "A hungry croc eats bananas from `piles`. Each hour it picks one pile and eats up to `k` bananas from it. Return the minimum integer `k` that finishes everything within `h` hours.\n\n```\npiles = [3, 6, 7, 11], h = 8  →  4\n```",
+  "functionName": "min_eating_speed",
+  "starterCode": {
+    "python": "def min_eating_speed(piles, h):\n    pass\n",
+    "javascript": "function minEatingSpeed(piles, h) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        [
+          3,
+          6,
+          7,
+          11
+        ],
+        8
+      ],
+      "expected": 4
+    },
+    {
+      "input": [
+        [
+          30,
+          11,
+          23,
+          4,
+          20
+        ],
+        5
+      ],
+      "expected": 30
+    },
+    {
+      "input": [
+        [
+          30,
+          11,
+          23,
+          4,
+          20
+        ],
+        6
+      ],
+      "expected": 23
+    },
+    {
+      "input": [
+        [
+          1,
+          1,
+          1,
+          999999999
+        ],
+        10
+      ],
+      "expected": 142857143
+    },
+    {
+      "input": [
+        [
+          312884470
+        ],
+        968709470
+      ],
+      "expected": 1
+    }
+  ]
+}

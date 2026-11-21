@@ -1,0 +1,134 @@
+{
+  "id": "validate-bst",
+  "title": "Validate BST",
+  "difficulty": "Medium",
+  "topic": "trees",
+  "description": "Is this a valid binary search tree (left subtree < node < right subtree, recursively, strictly)?\n\nTrees are plain objects: `{\"val\": 1, \"left\": <node or null>, \"right\": <node or null>}` (a `dict` in Python), and an empty tree is `null`/`None`.",
+  "functionName": "is_valid_bst",
+  "starterCode": {
+    "python": "def is_valid_bst(root):\n    pass\n",
+    "javascript": "function isValidBst(root) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        {
+          "val": 2,
+          "left": {
+            "val": 1,
+            "left": null,
+            "right": null
+          },
+          "right": {
+            "val": 3,
+            "left": null,
+            "right": null
+          }
+        }
+      ],
+      "expected": true
+    },
+    {
+      "input": [
+        {
+          "val": 5,
+          "left": {
+            "val": 1,
+            "left": null,
+            "right": null
+          },
+          "right": {
+            "val": 4,
+            "left": {
+              "val": 3,
+              "left": null,
+              "right": null
+            },
+            "right": {
+              "val": 6,
+              "left": null,
+              "right": null
+            }
+          }
+        }
+      ],
+      "expected": false
+    },
+    {
+      "input": [
+        null
+      ],
+      "expected": true
+    },
+    {
+      "input": [
+        {
+          "val": 5,
+          "left": {
+            "val": 4,
+            "left": null,
+            "right": null
+          },
+          "right": {
+            "val": 6,
+            "left": {
+              "val": 3,
+              "left": null,
+              "right": null
+            },
+            "right": {
+              "val": 7,
+              "left": null,
+              "right": null
+            }
+          }
+        }
+      ],
+      "expected": false
+    },
+    {
+      "input": [
+        {
+          "val": 2,
+          "left": {
+            "val": 2,
+            "left": null,
+            "right": null
+          },
+          "right": {
+            "val": 2,
+            "left": null,
+            "right": null
+          }
+        }
+      ],
+      "expected": false
+    },
+    {
+      "input": [
+        {
+          "val": 10,
+          "left": {
+            "val": 5,
+            "left": null,
+            "right": null
+          },
+          "right": {
+            "val": 15,
+            "left": {
+              "val": 11,
+              "left": null,
+              "right": null
+            },
+            "right": {
+              "val": 20,
+              "left": null,
+              "right": null
+            }
+          }
+        }
+      ],
+      "expected": true
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "id": "insert-interval",
+  "title": "Insert Interval",
+  "difficulty": "Medium",
+  "topic": "intervals",
+  "description": "`intervals` is sorted and non-overlapping. Insert `new_interval`, merging where needed, and return the result.\n\n```\n[[1,3],[6,9]], [2,5]  →  [[1,5],[6,9]]\n```",
+  "functionName": "insert",
+  "starterCode": {
+    "python": "def insert(intervals, new_interval):\n    pass\n",
+    "javascript": "function insert(intervals, newInterval) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        [
+          [
+            1,
+            3
+          ],
+          [
+            6,
+            9
+          ]
+        ],
+        [
+          2,
+          5
+        ]
+      ],
+      "expected": [
+        [
+          1,
+          5
+        ],
+        [
+          6,
+          9
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            12,
+            16
+          ]
+        ],
+        [
+          4,
+          8
+        ]
+      ],
+      "expected": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          12,
+          16
+        ]
+      ]
+    },
+    {
+      "input": [
+        [],
+        [
+          5,
+          7
+        ]
+      ],
+      "expected": [
+        [
+          5,
+          7
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          [
+            1,
+            5
+          ]
+        ],
+        [
+          6,
+          8
+        ]
+      ],
+      "expected": [
+        [
+          1,
+          5
+        ],
+        [
+          6,
+          8
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          [
+            3,
+            5
+          ],
+          [
+            12,
+            15
+          ]
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "expected": [
+        [
+          3,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          12,
+          15
+        ]
+      ]
+    }
+  ]
+}

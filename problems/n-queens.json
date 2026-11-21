@@ -1,0 +1,44 @@
+{
+  "id": "n-queens",
+  "title": "N-Queens",
+  "difficulty": "Hard",
+  "topic": "backtracking",
+  "description": "🐉 **Boss of the Bush Track.** In how many ways can `n` queens be placed on an n×n board so that no two attack each other?\n\n```\n4  →  2\n8  →  92\n```",
+  "functionName": "total_n_queens",
+  "starterCode": {
+    "python": "def total_n_queens(n):\n    pass\n",
+    "javascript": "function totalNQueens(n) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        1
+      ],
+      "expected": 1
+    },
+    {
+      "input": [
+        4
+      ],
+      "expected": 2
+    },
+    {
+      "input": [
+        5
+      ],
+      "expected": 10
+    },
+    {
+      "input": [
+        6
+      ],
+      "expected": 4
+    },
+    {
+      "input": [
+        8
+      ],
+      "expected": 92
+    }
+  ]
+}

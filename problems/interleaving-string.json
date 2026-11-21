@@ -1,0 +1,54 @@
+{
+  "id": "interleaving-string",
+  "title": "Interleaving String",
+  "difficulty": "Medium",
+  "topic": "dp",
+  "description": "Is `s3` formed by interleaving `s1` and `s2` (keeping the order of characters within each)?\n\n```\n\"aabcc\", \"dbbca\", \"aadbbcbcac\"  →  true\n```",
+  "functionName": "is_interleave",
+  "starterCode": {
+    "python": "def is_interleave(s1, s2, s3):\n    pass\n",
+    "javascript": "function isInterleave(s1, s2, s3) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        "aabcc",
+        "dbbca",
+        "aadbbcbcac"
+      ],
+      "expected": true
+    },
+    {
+      "input": [
+        "aabcc",
+        "dbbca",
+        "aadbbbaccc"
+      ],
+      "expected": false
+    },
+    {
+      "input": [
+        "",
+        "",
+        ""
+      ],
+      "expected": true
+    },
+    {
+      "input": [
+        "a",
+        "",
+        "a"
+      ],
+      "expected": true
+    },
+    {
+      "input": [
+        "ab",
+        "cd",
+        "acdb"
+      ],
+      "expected": true
+    }
+  ]
+}

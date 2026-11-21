@@ -1,0 +1,54 @@
+{
+  "id": "partition-labels",
+  "title": "Partition Labels",
+  "difficulty": "Medium",
+  "topic": "greedy",
+  "description": "Cut `s` into as many parts as possible so each letter appears in only one part. Return the part sizes.\n\n```\n\"ababcbacadefegdehijhklij\"  →  [9, 7, 8]\n```",
+  "functionName": "partition_labels",
+  "starterCode": {
+    "python": "def partition_labels(s):\n    pass\n",
+    "javascript": "function partitionLabels(s) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        "ababcbacadefegdehijhklij"
+      ],
+      "expected": [
+        9,
+        7,
+        8
+      ]
+    },
+    {
+      "input": [
+        "eccbbbbdec"
+      ],
+      "expected": [
+        10
+      ]
+    },
+    {
+      "input": [
+        "abc"
+      ],
+      "expected": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "input": [
+        "crocodile"
+      ],
+      "expected": [
+        5,
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  ]
+}

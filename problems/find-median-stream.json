@@ -1,0 +1,120 @@
+{
+  "id": "find-median-stream",
+  "title": "Find Median from Data Stream",
+  "difficulty": "Hard",
+  "topic": "heap",
+  "description": "🐉 **Boss of the Termite Mound Heaps.** Support `addNum(x)` and `findMedian()` (the middle value, or the mean of the two middles) on a growing stream of numbers.\n\nYou get two lists: `ops` (method names) and `args` (each call's arguments). Run them in order and **return a list with each call's result** (`null`/`None` for calls that return nothing).\n\n```\nops  = [\"addNum\", \"addNum\", \"findMedian\", \"addNum\", \"findMedian\"]\nargs = [[1], [2], [], [3], []]\n→ [null, null, 1.5, null, 2]\n```",
+  "functionName": "median_finder",
+  "starterCode": {
+    "python": "def median_finder(ops, args):\n    pass\n",
+    "javascript": "function medianFinder(ops, args) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        [
+          "addNum",
+          "addNum",
+          "findMedian",
+          "addNum",
+          "findMedian"
+        ],
+        [
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [],
+          [
+            3
+          ],
+          []
+        ]
+      ],
+      "expected": [
+        null,
+        null,
+        1.5,
+        null,
+        2
+      ]
+    },
+    {
+      "input": [
+        [
+          "addNum",
+          "findMedian",
+          "addNum",
+          "findMedian",
+          "addNum",
+          "findMedian",
+          "addNum",
+          "findMedian"
+        ],
+        [
+          [
+            6
+          ],
+          [],
+          [
+            10
+          ],
+          [],
+          [
+            2
+          ],
+          [],
+          [
+            6
+          ],
+          []
+        ]
+      ],
+      "expected": [
+        null,
+        6,
+        null,
+        8,
+        null,
+        6,
+        null,
+        6
+      ]
+    },
+    {
+      "input": [
+        [
+          "addNum",
+          "addNum",
+          "addNum",
+          "addNum",
+          "findMedian"
+        ],
+        [
+          [
+            -1
+          ],
+          [
+            -2
+          ],
+          [
+            -3
+          ],
+          [
+            -4
+          ],
+          []
+        ]
+      ],
+      "expected": [
+        null,
+        null,
+        null,
+        null,
+        -2.5
+      ]
+    }
+  ]
+}

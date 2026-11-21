@@ -1,0 +1,74 @@
+{
+  "id": "gas-station",
+  "title": "Gas Station",
+  "difficulty": "Medium",
+  "topic": "greedy",
+  "description": "Stations on a circular road: station `i` gives `gas[i]`, and driving to the next costs `cost[i]`. Return the index to start from to drive all the way round once (unique if it exists), or `-1`.\n\n```\ngas [1,2,3,4,5], cost [3,4,5,1,2]  →  3\n```",
+  "functionName": "can_complete_circuit",
+  "starterCode": {
+    "python": "def can_complete_circuit(gas, cost):\n    pass\n",
+    "javascript": "function canCompleteCircuit(gas, cost) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          3,
+          4,
+          5,
+          1,
+          2
+        ]
+      ],
+      "expected": 3
+    },
+    {
+      "input": [
+        [
+          2,
+          3,
+          4
+        ],
+        [
+          3,
+          4,
+          3
+        ]
+      ],
+      "expected": -1
+    },
+    {
+      "input": [
+        [
+          5
+        ],
+        [
+          4
+        ]
+      ],
+      "expected": 0
+    },
+    {
+      "input": [
+        [
+          3,
+          1,
+          1
+        ],
+        [
+          1,
+          2,
+          2
+        ]
+      ],
+      "expected": 0
+    }
+  ]
+}

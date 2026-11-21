@@ -1,0 +1,44 @@
+{
+  "id": "palindromic-substrings",
+  "title": "Palindromic Substrings",
+  "difficulty": "Medium",
+  "topic": "strings",
+  "description": "Count the substrings of `s` that are palindromes (substrings at different positions count separately).\n\n```\n\"aaa\"  →  6\n```",
+  "functionName": "count_substrings",
+  "starterCode": {
+    "python": "def count_substrings(s):\n    pass\n",
+    "javascript": "function countSubstrings(s) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        "abc"
+      ],
+      "expected": 3
+    },
+    {
+      "input": [
+        "aaa"
+      ],
+      "expected": 6
+    },
+    {
+      "input": [
+        "abba"
+      ],
+      "expected": 6
+    },
+    {
+      "input": [
+        "a"
+      ],
+      "expected": 1
+    },
+    {
+      "input": [
+        "racecar"
+      ],
+      "expected": 10
+    }
+  ]
+}

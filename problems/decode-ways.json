@@ -1,0 +1,50 @@
+{
+  "id": "decode-ways",
+  "title": "Decode Ways",
+  "difficulty": "Medium",
+  "topic": "dp",
+  "description": "Letters map to numbers: A → \"1\", B → \"2\", …, Z → \"26\". In how many ways can the digit string `s` be decoded? (`\"06\"` is not valid.)\n\n```\n\"226\"  →  3   (BZ, VF, BBF)\n```",
+  "functionName": "num_decodings",
+  "starterCode": {
+    "python": "def num_decodings(s):\n    pass\n",
+    "javascript": "function numDecodings(s) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        "12"
+      ],
+      "expected": 2
+    },
+    {
+      "input": [
+        "226"
+      ],
+      "expected": 3
+    },
+    {
+      "input": [
+        "06"
+      ],
+      "expected": 0
+    },
+    {
+      "input": [
+        "11106"
+      ],
+      "expected": 2
+    },
+    {
+      "input": [
+        "10"
+      ],
+      "expected": 1
+    },
+    {
+      "input": [
+        "2611055971756562"
+      ],
+      "expected": 4
+    }
+  ]
+}

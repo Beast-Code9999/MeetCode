@@ -1,0 +1,83 @@
+{
+  "id": "word-ladder",
+  "title": "Word Ladder",
+  "difficulty": "Hard",
+  "topic": "graphs",
+  "description": "🐉 **Boss of the Graph Jungle.** Transform `begin_word` into `end_word` changing one letter at a time; every intermediate word must be in `word_list`. Return the number of words in the shortest sequence (including both ends), or 0.\n\n```\n\"hit\", \"cog\", [\"hot\",\"dot\",\"dog\",\"lot\",\"log\",\"cog\"]  →  5\n```",
+  "functionName": "ladder_length",
+  "starterCode": {
+    "python": "def ladder_length(begin_word, end_word, word_list):\n    pass\n",
+    "javascript": "function ladderLength(beginWord, endWord, wordList) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        "hit",
+        "cog",
+        [
+          "hot",
+          "dot",
+          "dog",
+          "lot",
+          "log",
+          "cog"
+        ]
+      ],
+      "expected": 5
+    },
+    {
+      "input": [
+        "hit",
+        "cog",
+        [
+          "hot",
+          "dot",
+          "dog",
+          "lot",
+          "log"
+        ]
+      ],
+      "expected": 0
+    },
+    {
+      "input": [
+        "a",
+        "c",
+        [
+          "a",
+          "b",
+          "c"
+        ]
+      ],
+      "expected": 2
+    },
+    {
+      "input": [
+        "hot",
+        "dog",
+        [
+          "hot",
+          "dog"
+        ]
+      ],
+      "expected": 0
+    },
+    {
+      "input": [
+        "red",
+        "tax",
+        [
+          "ted",
+          "tex",
+          "red",
+          "tax",
+          "tad",
+          "den",
+          "rex",
+          "pee"
+        ]
+      ],
+      "expected": 4
+    }
+  ]
+}

@@ -1,0 +1,218 @@
+[
+  {
+    "id": "arrays-cave",
+    "name": "Arrays Cave",
+    "emoji": "🪨",
+    "problemIds": [
+      "running-sum",
+      "best-time-stock",
+      "product-except-self",
+      "merge-intervals"
+    ],
+    "bossId": "first-missing-positive"
+  },
+  {
+    "id": "hash-map-harbour",
+    "name": "Hash Map Harbour",
+    "emoji": "⚓",
+    "problemIds": [
+      "two-sum",
+      "valid-anagram",
+      "group-anagrams",
+      "top-k-frequent"
+    ],
+    "bossId": "minimum-window-substring"
+  },
+  {
+    "id": "two-pointers-pass",
+    "name": "Two Pointers Pass",
+    "emoji": "⛰️",
+    "problemIds": [
+      "valid-palindrome",
+      "move-zeroes",
+      "container-most-water",
+      "three-sum"
+    ],
+    "bossId": "trapping-rain-water"
+  },
+  {
+    "id": "stack-swamp",
+    "name": "Stack Swamp",
+    "emoji": "🐸",
+    "problemIds": [
+      "valid-parentheses",
+      "baseball-game",
+      "daily-temperatures",
+      "evaluate-rpn"
+    ],
+    "bossId": "largest-rectangle-histogram"
+  },
+  {
+    "id": "tree-temple",
+    "name": "Tree Temple",
+    "emoji": "🌳",
+    "problemIds": [
+      "max-depth-tree",
+      "invert-tree",
+      "level-order",
+      "validate-bst"
+    ],
+    "bossId": "binary-tree-max-path-sum"
+  },
+  {
+    "id": "graph-jungle",
+    "name": "Graph Jungle",
+    "emoji": "🌿",
+    "problemIds": [
+      "flood-fill",
+      "number-of-islands",
+      "course-schedule",
+      "rotting-oranges"
+    ],
+    "bossId": "word-ladder"
+  },
+  {
+    "id": "dp-volcano",
+    "name": "DP Volcano",
+    "emoji": "🌋",
+    "problemIds": [
+      "climbing-stairs",
+      "house-robber",
+      "coin-change",
+      "longest-increasing-subsequence"
+    ],
+    "bossId": "edit-distance"
+  },
+  {
+    "id": "sliding-window-shallows",
+    "name": "Sliding Window Shallows",
+    "emoji": "🪟",
+    "problemIds": [
+      "max-average-subarray",
+      "longest-repeating-replacement",
+      "permutation-in-string",
+      "min-size-subarray-sum"
+    ],
+    "bossId": "sliding-window-maximum"
+  },
+  {
+    "id": "binary-search-billabong",
+    "name": "Binary Search Billabong",
+    "emoji": "🔍",
+    "problemIds": [
+      "binary-search",
+      "search-2d-matrix",
+      "koko-bananas",
+      "search-rotated"
+    ],
+    "bossId": "median-two-sorted"
+  },
+  {
+    "id": "linked-list-lagoon",
+    "name": "Linked List Lagoon",
+    "emoji": "🔗",
+    "problemIds": [
+      "reverse-linked-list",
+      "merge-two-sorted-lists",
+      "remove-nth-from-end",
+      "add-two-numbers"
+    ],
+    "bossId": "merge-k-sorted-lists"
+  },
+  {
+    "id": "termite-mound-heaps",
+    "name": "Termite Mound Heaps",
+    "emoji": "🐜",
+    "problemIds": [
+      "last-stone-weight",
+      "kth-largest-element",
+      "k-closest-points",
+      "task-scheduler"
+    ],
+    "bossId": "find-median-stream"
+  },
+  {
+    "id": "bush-track-backtracking",
+    "name": "Bush Track Backtracking",
+    "emoji": "🥾",
+    "problemIds": [
+      "subsets",
+      "permutations",
+      "combination-sum",
+      "letter-combinations"
+    ],
+    "bossId": "n-queens"
+  },
+  {
+    "id": "katherine-gorge-greedy",
+    "name": "Katherine Gorge Greedy",
+    "emoji": "🏞️",
+    "problemIds": [
+      "jump-game",
+      "gas-station",
+      "partition-labels",
+      "jump-game-ii"
+    ],
+    "bossId": "candy"
+  },
+  {
+    "id": "tiwi-interval-islands",
+    "name": "Tiwi Interval Islands",
+    "emoji": "🏝️",
+    "problemIds": [
+      "meeting-rooms",
+      "insert-interval",
+      "non-overlapping-intervals",
+      "meeting-rooms-ii"
+    ],
+    "bossId": "min-interval-each-query"
+  },
+  {
+    "id": "cattle-station-strings",
+    "name": "Cattle Station Strings",
+    "emoji": "🐄",
+    "problemIds": [
+      "longest-common-prefix",
+      "reverse-words",
+      "implement-trie",
+      "word-search"
+    ],
+    "bossId": "word-search-ii"
+  },
+  {
+    "id": "arnhem-advanced-graphs",
+    "name": "Arnhem Advanced Graphs",
+    "emoji": "🗺️",
+    "problemIds": [
+      "network-delay-time",
+      "cheapest-flights",
+      "min-cost-connect-points",
+      "course-schedule-ii"
+    ],
+    "bossId": "swim-in-rising-water"
+  },
+  {
+    "id": "kakadu-grid-dp",
+    "name": "Kakadu Grid DP",
+    "emoji": "🦘",
+    "problemIds": [
+      "unique-paths",
+      "longest-common-subsequence",
+      "coin-change-ii",
+      "target-sum"
+    ],
+    "bossId": "burst-balloons"
+  },
+  {
+    "id": "mangrove-maths",
+    "name": "Mangrove Maths",
+    "emoji": "🌿",
+    "problemIds": [
+      "happy-number",
+      "counting-bits",
+      "rotate-image",
+      "multiply-strings"
+    ],
+    "bossId": "max-points-on-a-line"
+  }
+]

@@ -1,0 +1,65 @@
+{
+  "id": "partition-equal-subset-sum",
+  "title": "Partition Equal Subset Sum",
+  "difficulty": "Medium",
+  "topic": "dp",
+  "description": "Can `nums` be split into two groups with equal sums?\n\n```\n[1, 5, 11, 5]  →  true   ([1,5,5] and [11])\n```",
+  "functionName": "can_partition",
+  "starterCode": {
+    "python": "def can_partition(nums):\n    pass\n",
+    "javascript": "function canPartition(nums) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        [
+          1,
+          5,
+          11,
+          5
+        ]
+      ],
+      "expected": true
+    },
+    {
+      "input": [
+        [
+          1,
+          2,
+          3,
+          5
+        ]
+      ],
+      "expected": false
+    },
+    {
+      "input": [
+        [
+          2,
+          2
+        ]
+      ],
+      "expected": true
+    },
+    {
+      "input": [
+        [
+          1
+        ]
+      ],
+      "expected": false
+    },
+    {
+      "input": [
+        [
+          3,
+          3,
+          3,
+          4,
+          5
+        ]
+      ],
+      "expected": true
+    }
+  ]
+}

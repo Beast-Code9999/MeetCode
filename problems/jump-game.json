@@ -1,0 +1,66 @@
+{
+  "id": "jump-game",
+  "title": "Jump Game",
+  "difficulty": "Medium",
+  "topic": "greedy",
+  "description": "From index `i` you can jump up to `nums[i]` steps forward. Starting at index 0, can you reach the last index?\n\n```\n[2, 3, 1, 1, 4]  →  true\n[3, 2, 1, 0, 4]  →  false\n```",
+  "functionName": "can_jump",
+  "starterCode": {
+    "python": "def can_jump(nums):\n    pass\n",
+    "javascript": "function canJump(nums) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        [
+          2,
+          3,
+          1,
+          1,
+          4
+        ]
+      ],
+      "expected": true
+    },
+    {
+      "input": [
+        [
+          3,
+          2,
+          1,
+          0,
+          4
+        ]
+      ],
+      "expected": false
+    },
+    {
+      "input": [
+        [
+          0
+        ]
+      ],
+      "expected": true
+    },
+    {
+      "input": [
+        [
+          2,
+          0,
+          0
+        ]
+      ],
+      "expected": true
+    },
+    {
+      "input": [
+        [
+          1,
+          0,
+          1
+        ]
+      ],
+      "expected": false
+    }
+  ]
+}

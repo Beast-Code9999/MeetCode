@@ -1,0 +1,49 @@
+{
+  "id": "valid-anagram",
+  "title": "Valid Anagram",
+  "difficulty": "Easy",
+  "topic": "hash-map",
+  "description": "Return `true` if `t` is an anagram of `s`.\n\n```\n\"anagram\", \"nagaram\"  →  true\n\"rat\", \"car\"          →  false\n```",
+  "functionName": "is_anagram",
+  "starterCode": {
+    "python": "def is_anagram(s, t):\n    pass\n",
+    "javascript": "function isAnagram(s, t) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        "anagram",
+        "nagaram"
+      ],
+      "expected": true
+    },
+    {
+      "input": [
+        "rat",
+        "car"
+      ],
+      "expected": false
+    },
+    {
+      "input": [
+        "",
+        ""
+      ],
+      "expected": true
+    },
+    {
+      "input": [
+        "a",
+        "ab"
+      ],
+      "expected": false
+    },
+    {
+      "input": [
+        "aacc",
+        "ccac"
+      ],
+      "expected": false
+    }
+  ]
+}

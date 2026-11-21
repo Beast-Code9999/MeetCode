@@ -1,0 +1,56 @@
+{
+  "id": "climbing-stairs",
+  "title": "Climbing Stairs",
+  "difficulty": "Easy",
+  "topic": "dp",
+  "functionName": "climb_stairs",
+  "description": "You are climbing a staircase with `n` steps. Each time you can climb 1 or 2 steps. In how many distinct ways can you reach the top?\n\n**Example**\n```\nn = 3  →  3   (1+1+1, 1+2, 2+1)\n```",
+  "starterCode": {
+    "python": "def climb_stairs(n):\n    pass\n",
+    "javascript": "function climbStairs(n) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        1
+      ],
+      "expected": 1
+    },
+    {
+      "input": [
+        2
+      ],
+      "expected": 2
+    },
+    {
+      "input": [
+        3
+      ],
+      "expected": 3
+    },
+    {
+      "input": [
+        5
+      ],
+      "expected": 8
+    },
+    {
+      "input": [
+        10
+      ],
+      "expected": 89
+    },
+    {
+      "input": [
+        30
+      ],
+      "expected": 1346269
+    },
+    {
+      "input": [
+        45
+      ],
+      "expected": 1836311903
+    }
+  ]
+}

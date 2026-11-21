@@ -1,0 +1,90 @@
+{
+  "id": "median-two-sorted",
+  "title": "Median of Two Sorted Arrays",
+  "difficulty": "Hard",
+  "topic": "binary-search",
+  "description": "🐉 **Boss of Binary Search Billabong.** Return the median of the two sorted arrays combined. Target O(log(m+n)).\n\n```\n[1, 3], [2]     →  2\n[1, 2], [3, 4]  →  2.5\n```",
+  "functionName": "find_median_sorted_arrays",
+  "starterCode": {
+    "python": "def find_median_sorted_arrays(nums1, nums2):\n    pass\n",
+    "javascript": "function findMedianSortedArrays(nums1, nums2) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        [
+          1,
+          3
+        ],
+        [
+          2
+        ]
+      ],
+      "expected": 2
+    },
+    {
+      "input": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "expected": 2.5
+    },
+    {
+      "input": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "expected": 0
+    },
+    {
+      "input": [
+        [],
+        [
+          1
+        ]
+      ],
+      "expected": 1
+    },
+    {
+      "input": [
+        [
+          2
+        ],
+        []
+      ],
+      "expected": 2
+    },
+    {
+      "input": [
+        [
+          1,
+          3,
+          8,
+          9,
+          15
+        ],
+        [
+          7,
+          11,
+          18,
+          19,
+          21,
+          25
+        ]
+      ],
+      "expected": 11
+    }
+  ]
+}

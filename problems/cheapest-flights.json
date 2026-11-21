@@ -1,0 +1,118 @@
+{
+  "id": "cheapest-flights",
+  "title": "Cheapest Flights Within K Stops",
+  "difficulty": "Medium",
+  "topic": "graphs",
+  "description": "Flights are `[from, to, price]`. Find the cheapest price from `src` to `dst` using **at most `k` stops** (k+1 flights), or `-1`.\n\n```\nn=3, [[0,1,100],[1,2,100],[0,2,500]], 0 → 2, k = 1  →  200\n```",
+  "functionName": "find_cheapest_price",
+  "starterCode": {
+    "python": "def find_cheapest_price(n, flights, src, dst, k):\n    pass\n",
+    "javascript": "function findCheapestPrice(n, flights, src, dst, k) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        4,
+        [
+          [
+            0,
+            1,
+            100
+          ],
+          [
+            1,
+            2,
+            100
+          ],
+          [
+            2,
+            0,
+            100
+          ],
+          [
+            1,
+            3,
+            600
+          ],
+          [
+            2,
+            3,
+            200
+          ]
+        ],
+        0,
+        3,
+        1
+      ],
+      "expected": 700
+    },
+    {
+      "input": [
+        3,
+        [
+          [
+            0,
+            1,
+            100
+          ],
+          [
+            1,
+            2,
+            100
+          ],
+          [
+            0,
+            2,
+            500
+          ]
+        ],
+        0,
+        2,
+        1
+      ],
+      "expected": 200
+    },
+    {
+      "input": [
+        3,
+        [
+          [
+            0,
+            1,
+            100
+          ],
+          [
+            1,
+            2,
+            100
+          ],
+          [
+            0,
+            2,
+            500
+          ]
+        ],
+        0,
+        2,
+        0
+      ],
+      "expected": 500
+    },
+    {
+      "input": [
+        3,
+        [
+          [
+            0,
+            1,
+            1
+          ]
+        ],
+        0,
+        2,
+        5
+      ],
+      "expected": -1
+    }
+  ]
+}

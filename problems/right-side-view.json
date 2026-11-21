@@ -1,0 +1,93 @@
+{
+  "id": "right-side-view",
+  "title": "Binary Tree Right Side View",
+  "difficulty": "Medium",
+  "topic": "trees",
+  "description": "Standing to the right of the tree, which values can you see from top to bottom?\n\nTrees are plain objects: `{\"val\": 1, \"left\": <node or null>, \"right\": <node or null>}` (a `dict` in Python). An empty tree is `null`/`None`.\n\n```\n1 / (2 → 5) (3 → 4)  →  [1, 3, 4]\n```",
+  "functionName": "right_side_view",
+  "starterCode": {
+    "python": "def right_side_view(root):\n    pass\n",
+    "javascript": "function rightSideView(root) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        {
+          "val": 1,
+          "left": {
+            "val": 2,
+            "left": null,
+            "right": {
+              "val": 5,
+              "left": null,
+              "right": null
+            }
+          },
+          "right": {
+            "val": 3,
+            "left": null,
+            "right": {
+              "val": 4,
+              "left": null,
+              "right": null
+            }
+          }
+        }
+      ],
+      "expected": [
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "input": [
+        {
+          "val": 1,
+          "left": null,
+          "right": {
+            "val": 3,
+            "left": null,
+            "right": null
+          }
+        }
+      ],
+      "expected": [
+        1,
+        3
+      ]
+    },
+    {
+      "input": [
+        null
+      ],
+      "expected": []
+    },
+    {
+      "input": [
+        {
+          "val": 1,
+          "left": {
+            "val": 2,
+            "left": {
+              "val": 4,
+              "left": null,
+              "right": null
+            },
+            "right": null
+          },
+          "right": {
+            "val": 3,
+            "left": null,
+            "right": null
+          }
+        }
+      ],
+      "expected": [
+        1,
+        3,
+        4
+      ]
+    }
+  ]
+}

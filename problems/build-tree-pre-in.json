@@ -1,0 +1,116 @@
+{
+  "id": "build-tree-pre-in",
+  "title": "Build Tree from Preorder & Inorder",
+  "difficulty": "Medium",
+  "topic": "trees",
+  "description": "Rebuild the binary tree from its preorder and inorder traversals (all values distinct) and return the root.\n\nTrees are plain objects: `{\"val\": 1, \"left\": <node or null>, \"right\": <node or null>}` (a `dict` in Python). An empty tree is `null`/`None`.",
+  "functionName": "build_tree",
+  "starterCode": {
+    "python": "def build_tree(preorder, inorder):\n    pass\n",
+    "javascript": "function buildTree(preorder, inorder) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        [
+          3,
+          9,
+          20,
+          15,
+          7
+        ],
+        [
+          9,
+          3,
+          15,
+          20,
+          7
+        ]
+      ],
+      "expected": {
+        "val": 3,
+        "left": {
+          "val": 9,
+          "left": null,
+          "right": null
+        },
+        "right": {
+          "val": 20,
+          "left": {
+            "val": 15,
+            "left": null,
+            "right": null
+          },
+          "right": {
+            "val": 7,
+            "left": null,
+            "right": null
+          }
+        }
+      }
+    },
+    {
+      "input": [
+        [
+          -1
+        ],
+        [
+          -1
+        ]
+      ],
+      "expected": {
+        "val": -1,
+        "left": null,
+        "right": null
+      }
+    },
+    {
+      "input": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "expected": {
+        "val": 1,
+        "left": {
+          "val": 2,
+          "left": null,
+          "right": null
+        },
+        "right": null
+      }
+    },
+    {
+      "input": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "expected": {
+        "val": 1,
+        "left": null,
+        "right": {
+          "val": 2,
+          "left": null,
+          "right": {
+            "val": 3,
+            "left": null,
+            "right": null
+          }
+        }
+      }
+    }
+  ]
+}

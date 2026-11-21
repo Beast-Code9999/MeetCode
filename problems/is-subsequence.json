@@ -1,0 +1,49 @@
+{
+  "id": "is-subsequence",
+  "title": "Is Subsequence",
+  "difficulty": "Easy",
+  "topic": "two-pointers",
+  "description": "Return `true` if `s` can be formed by deleting some (or no) characters of `t` without reordering.\n\n```\n\"abc\", \"ahbgdc\"  →  true\n\"axc\", \"ahbgdc\"  →  false\n```",
+  "functionName": "is_subsequence",
+  "starterCode": {
+    "python": "def is_subsequence(s, t):\n    pass\n",
+    "javascript": "function isSubsequence(s, t) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        "abc",
+        "ahbgdc"
+      ],
+      "expected": true
+    },
+    {
+      "input": [
+        "axc",
+        "ahbgdc"
+      ],
+      "expected": false
+    },
+    {
+      "input": [
+        "",
+        "abc"
+      ],
+      "expected": true
+    },
+    {
+      "input": [
+        "abc",
+        ""
+      ],
+      "expected": false
+    },
+    {
+      "input": [
+        "aaa",
+        "aabaa"
+      ],
+      "expected": true
+    }
+  ]
+}

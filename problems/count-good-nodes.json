@@ -1,0 +1,102 @@
+{
+  "id": "count-good-nodes",
+  "title": "Count Good Nodes",
+  "difficulty": "Medium",
+  "topic": "trees",
+  "description": "A node is **good** if no node on the path from the root to it has a greater value. Count the good nodes.\n\nTrees are plain objects: `{\"val\": 1, \"left\": <node or null>, \"right\": <node or null>}` (a `dict` in Python). An empty tree is `null`/`None`.",
+  "functionName": "good_nodes",
+  "starterCode": {
+    "python": "def good_nodes(root):\n    pass\n",
+    "javascript": "function goodNodes(root) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        {
+          "val": 3,
+          "left": {
+            "val": 1,
+            "left": {
+              "val": 3,
+              "left": null,
+              "right": null
+            },
+            "right": null
+          },
+          "right": {
+            "val": 4,
+            "left": {
+              "val": 1,
+              "left": null,
+              "right": null
+            },
+            "right": {
+              "val": 5,
+              "left": null,
+              "right": null
+            }
+          }
+        }
+      ],
+      "expected": 4
+    },
+    {
+      "input": [
+        {
+          "val": 3,
+          "left": {
+            "val": 3,
+            "left": {
+              "val": 4,
+              "left": null,
+              "right": null
+            },
+            "right": {
+              "val": 2,
+              "left": null,
+              "right": null
+            }
+          },
+          "right": null
+        }
+      ],
+      "expected": 3
+    },
+    {
+      "input": [
+        {
+          "val": 1,
+          "left": null,
+          "right": null
+        }
+      ],
+      "expected": 1
+    },
+    {
+      "input": [
+        {
+          "val": 2,
+          "left": null,
+          "right": {
+            "val": 4,
+            "left": {
+              "val": 10,
+              "left": null,
+              "right": null
+            },
+            "right": {
+              "val": 8,
+              "left": {
+                "val": 4,
+                "left": null,
+                "right": null
+              },
+              "right": null
+            }
+          }
+        }
+      ],
+      "expected": 4
+    }
+  ]
+}

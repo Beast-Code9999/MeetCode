@@ -1,0 +1,68 @@
+{
+  "id": "find-min-rotated",
+  "title": "Minimum in Rotated Sorted Array",
+  "difficulty": "Medium",
+  "topic": "binary-search",
+  "description": "Return the smallest value of a rotated sorted array of distinct numbers in O(log n).\n\n```\n[3, 4, 5, 1, 2]  →  1\n```",
+  "functionName": "find_min",
+  "starterCode": {
+    "python": "def find_min(nums):\n    pass\n",
+    "javascript": "function findMin(nums) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        [
+          3,
+          4,
+          5,
+          1,
+          2
+        ]
+      ],
+      "expected": 1
+    },
+    {
+      "input": [
+        [
+          4,
+          5,
+          6,
+          7,
+          0,
+          1,
+          2
+        ]
+      ],
+      "expected": 0
+    },
+    {
+      "input": [
+        [
+          11,
+          13,
+          15,
+          17
+        ]
+      ],
+      "expected": 11
+    },
+    {
+      "input": [
+        [
+          2,
+          1
+        ]
+      ],
+      "expected": 1
+    },
+    {
+      "input": [
+        [
+          1
+        ]
+      ],
+      "expected": 1
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "id": "majority-element",
+  "title": "Majority Element",
+  "difficulty": "Easy",
+  "topic": "arrays",
+  "description": "One value in `nums` appears **more than n/2 times**. Return it. Can you do it in O(1) extra space?\n\n```\n[2, 2, 1, 1, 1, 2, 2]  →  2\n```",
+  "functionName": "majority_element",
+  "starterCode": {
+    "python": "def majority_element(nums):\n    pass\n",
+    "javascript": "function majorityElement(nums) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        [
+          3,
+          2,
+          3
+        ]
+      ],
+      "expected": 3
+    },
+    {
+      "input": [
+        [
+          2,
+          2,
+          1,
+          1,
+          1,
+          2,
+          2
+        ]
+      ],
+      "expected": 2
+    },
+    {
+      "input": [
+        [
+          1
+        ]
+      ],
+      "expected": 1
+    },
+    {
+      "input": [
+        [
+          5,
+          5,
+          5,
+          1,
+          2
+        ]
+      ],
+      "expected": 5
+    },
+    {
+      "input": [
+        [
+          -1,
+          -1,
+          2
+        ]
+      ],
+      "expected": -1
+    }
+  ]
+}

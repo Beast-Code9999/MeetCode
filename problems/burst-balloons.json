@@ -1,0 +1,59 @@
+{
+  "id": "burst-balloons",
+  "title": "Burst Balloons",
+  "difficulty": "Hard",
+  "topic": "dp",
+  "description": "🐉 **Boss of the Kakadu Grid.** Bursting balloon `i` earns `nums[left] × nums[i] × nums[right]` (its current neighbours; outside the ends counts as 1). Burst them all — maximise the coins.\n\n```\n[3, 1, 5, 8]  →  167\n```",
+  "functionName": "max_coins",
+  "starterCode": {
+    "python": "def max_coins(nums):\n    pass\n",
+    "javascript": "function maxCoins(nums) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        [
+          3,
+          1,
+          5,
+          8
+        ]
+      ],
+      "expected": 167
+    },
+    {
+      "input": [
+        [
+          1,
+          5
+        ]
+      ],
+      "expected": 10
+    },
+    {
+      "input": [
+        [
+          7
+        ]
+      ],
+      "expected": 7
+    },
+    {
+      "input": [
+        [
+          2,
+          4,
+          8,
+          4,
+          0,
+          7,
+          8,
+          9,
+          1,
+          2
+        ]
+      ],
+      "expected": 1671
+    }
+  ]
+}

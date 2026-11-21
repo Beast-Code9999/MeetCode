@@ -1,0 +1,58 @@
+{
+  "id": "baseball-game",
+  "title": "Baseball Game",
+  "difficulty": "Easy",
+  "topic": "stack",
+  "description": "Process `ops`: an integer string records that score; `\"+\"` records the sum of the previous two; `\"D\"` doubles the previous; `\"C\"` removes the previous. Return the total.\n\n```\n[\"5\",\"2\",\"C\",\"D\",\"+\"]  →  30\n```",
+  "functionName": "cal_points",
+  "starterCode": {
+    "python": "def cal_points(ops):\n    pass\n",
+    "javascript": "function calPoints(ops) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        [
+          "5",
+          "2",
+          "C",
+          "D",
+          "+"
+        ]
+      ],
+      "expected": 30
+    },
+    {
+      "input": [
+        [
+          "5",
+          "-2",
+          "4",
+          "C",
+          "D",
+          "9",
+          "+",
+          "+"
+        ]
+      ],
+      "expected": 27
+    },
+    {
+      "input": [
+        [
+          "1",
+          "C"
+        ]
+      ],
+      "expected": 0
+    },
+    {
+      "input": [
+        [
+          "10"
+        ]
+      ],
+      "expected": 10
+    }
+  ]
+}

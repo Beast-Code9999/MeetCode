@@ -1,0 +1,44 @@
+{
+  "id": "roman-to-integer",
+  "title": "Roman to Integer",
+  "difficulty": "Easy",
+  "topic": "math",
+  "description": "Convert a Roman numeral (I V X L C D M) to an integer.\n\n```\n\"MCMXCIV\"  →  1994\n```",
+  "functionName": "roman_to_int",
+  "starterCode": {
+    "python": "def roman_to_int(s):\n    pass\n",
+    "javascript": "function romanToInt(s) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        "III"
+      ],
+      "expected": 3
+    },
+    {
+      "input": [
+        "LVIII"
+      ],
+      "expected": 58
+    },
+    {
+      "input": [
+        "MCMXCIV"
+      ],
+      "expected": 1994
+    },
+    {
+      "input": [
+        "IV"
+      ],
+      "expected": 4
+    },
+    {
+      "input": [
+        "MMXXVI"
+      ],
+      "expected": 2026
+    }
+  ]
+}

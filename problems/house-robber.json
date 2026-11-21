@@ -1,0 +1,76 @@
+{
+  "id": "house-robber",
+  "title": "House Robber",
+  "difficulty": "Medium",
+  "topic": "dp",
+  "description": "Rob houses in a row for max money, but never two adjacent houses.\n\n```\n[2,7,9,3,1]  →  12\n```",
+  "functionName": "rob",
+  "starterCode": {
+    "python": "def rob(nums):\n    pass\n",
+    "javascript": "function rob(nums) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        [
+          1,
+          2,
+          3,
+          1
+        ]
+      ],
+      "expected": 4
+    },
+    {
+      "input": [
+        [
+          2,
+          7,
+          9,
+          3,
+          1
+        ]
+      ],
+      "expected": 12
+    },
+    {
+      "input": [
+        []
+      ],
+      "expected": 0
+    },
+    {
+      "input": [
+        [
+          5
+        ]
+      ],
+      "expected": 5
+    },
+    {
+      "input": [
+        [
+          2,
+          1,
+          1,
+          2
+        ]
+      ],
+      "expected": 4
+    },
+    {
+      "input": [
+        [
+          10,
+          1,
+          1,
+          10,
+          1,
+          1,
+          10
+        ]
+      ],
+      "expected": 30
+    }
+  ]
+}

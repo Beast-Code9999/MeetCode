@@ -1,0 +1,120 @@
+{
+  "id": "level-order",
+  "title": "Level Order Traversal",
+  "difficulty": "Medium",
+  "topic": "trees",
+  "description": "Return the node values level by level, left to right, as a list of lists.\n\nTrees are plain objects: `{\"val\": 1, \"left\": <node or null>, \"right\": <node or null>}` (a `dict` in Python), and an empty tree is `null`/`None`.\n\n```\n3 / (9, 20 / (15, 7))  →  [[3],[9,20],[15,7]]\n```",
+  "functionName": "level_order",
+  "starterCode": {
+    "python": "def level_order(root):\n    pass\n",
+    "javascript": "function levelOrder(root) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        {
+          "val": 3,
+          "left": {
+            "val": 9,
+            "left": null,
+            "right": null
+          },
+          "right": {
+            "val": 20,
+            "left": {
+              "val": 15,
+              "left": null,
+              "right": null
+            },
+            "right": {
+              "val": 7,
+              "left": null,
+              "right": null
+            }
+          }
+        }
+      ],
+      "expected": [
+        [
+          3
+        ],
+        [
+          9,
+          20
+        ],
+        [
+          15,
+          7
+        ]
+      ]
+    },
+    {
+      "input": [
+        {
+          "val": 1,
+          "left": null,
+          "right": null
+        }
+      ],
+      "expected": [
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "input": [
+        null
+      ],
+      "expected": []
+    },
+    {
+      "input": [
+        {
+          "val": 1,
+          "left": {
+            "val": 2,
+            "left": {
+              "val": 4,
+              "left": null,
+              "right": null
+            },
+            "right": {
+              "val": 5,
+              "left": null,
+              "right": null
+            }
+          },
+          "right": {
+            "val": 3,
+            "left": {
+              "val": 6,
+              "left": null,
+              "right": null
+            },
+            "right": {
+              "val": 7,
+              "left": null,
+              "right": null
+            }
+          }
+        }
+      ],
+      "expected": [
+        [
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5,
+          6,
+          7
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "id": "top-k-frequent",
+  "title": "Top K Frequent",
+  "difficulty": "Medium",
+  "topic": "hash-map",
+  "description": "Return the `k` most frequent numbers, ordered by **frequency descending, ties broken by smaller value first**.\n\n```\nnums = [1,1,1,2,2,3], k = 2  →  [1, 2]\n```",
+  "functionName": "top_k_frequent",
+  "starterCode": {
+    "python": "def top_k_frequent(nums, k):\n    pass\n",
+    "javascript": "function topKFrequent(nums, k) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        [
+          1,
+          1,
+          1,
+          2,
+          2,
+          3
+        ],
+        2
+      ],
+      "expected": [
+        1,
+        2
+      ]
+    },
+    {
+      "input": [
+        [
+          1
+        ],
+        1
+      ],
+      "expected": [
+        1
+      ]
+    },
+    {
+      "input": [
+        [
+          4,
+          4,
+          5,
+          5,
+          6
+        ],
+        2
+      ],
+      "expected": [
+        4,
+        5
+      ]
+    },
+    {
+      "input": [
+        [
+          -1,
+          -1,
+          2,
+          2,
+          2,
+          3
+        ],
+        3
+      ],
+      "expected": [
+        2,
+        -1,
+        3
+      ]
+    },
+    {
+      "input": [
+        [
+          5,
+          3,
+          5,
+          3,
+          1,
+          1
+        ],
+        1
+      ],
+      "expected": [
+        1
+      ]
+    }
+  ]
+}

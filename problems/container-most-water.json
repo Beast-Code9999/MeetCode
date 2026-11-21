@@ -1,0 +1,75 @@
+{
+  "id": "container-most-water",
+  "title": "Container With Most Water",
+  "difficulty": "Medium",
+  "topic": "two-pointers",
+  "description": "Pick two lines from `height` that, with the x-axis, hold the most water. Return that area.\n\n```\n[1,8,6,2,5,4,8,3,7]  →  49\n```",
+  "functionName": "max_area",
+  "starterCode": {
+    "python": "def max_area(height):\n    pass\n",
+    "javascript": "function maxArea(height) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        [
+          1,
+          8,
+          6,
+          2,
+          5,
+          4,
+          8,
+          3,
+          7
+        ]
+      ],
+      "expected": 49
+    },
+    {
+      "input": [
+        [
+          1,
+          1
+        ]
+      ],
+      "expected": 1
+    },
+    {
+      "input": [
+        [
+          4,
+          3,
+          2,
+          1,
+          4
+        ]
+      ],
+      "expected": 16
+    },
+    {
+      "input": [
+        [
+          1,
+          2,
+          1
+        ]
+      ],
+      "expected": 2
+    },
+    {
+      "input": [
+        [
+          2,
+          3,
+          10,
+          5,
+          7,
+          8,
+          9
+        ]
+      ],
+      "expected": 36
+    }
+  ]
+}

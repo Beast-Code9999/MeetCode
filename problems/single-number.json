@@ -1,0 +1,54 @@
+{
+  "id": "single-number",
+  "title": "Single Number",
+  "difficulty": "Easy",
+  "topic": "bits",
+  "description": "Every element appears twice except one. Find it (O(1) extra space if you can).\n\n```\n[4,1,2,1,2]  →  4\n```",
+  "functionName": "single_number",
+  "starterCode": {
+    "python": "def single_number(nums):\n    pass\n",
+    "javascript": "function singleNumber(nums) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        [
+          2,
+          2,
+          1
+        ]
+      ],
+      "expected": 1
+    },
+    {
+      "input": [
+        [
+          4,
+          1,
+          2,
+          1,
+          2
+        ]
+      ],
+      "expected": 4
+    },
+    {
+      "input": [
+        [
+          1
+        ]
+      ],
+      "expected": 1
+    },
+    {
+      "input": [
+        [
+          -3,
+          7,
+          7
+        ]
+      ],
+      "expected": -3
+    }
+  ]
+}

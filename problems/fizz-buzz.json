@@ -1,0 +1,89 @@
+{
+  "id": "fizz-buzz",
+  "title": "Fizz Buzz",
+  "difficulty": "Easy",
+  "topic": "math",
+  "functionName": "fizz_buzz",
+  "description": "Return a list of strings for `1..n`: `\"FizzBuzz\"` if divisible by 3 and 5, `\"Fizz\"` if by 3, `\"Buzz\"` if by 5, otherwise the number as a string.\n\n**Example**\n```\nn = 5  →  [\"1\",\"2\",\"Fizz\",\"4\",\"Buzz\"]\n```",
+  "starterCode": {
+    "python": "def fizz_buzz(n):\n    pass\n",
+    "javascript": "function fizzBuzz(n) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        1
+      ],
+      "expected": [
+        "1"
+      ]
+    },
+    {
+      "input": [
+        3
+      ],
+      "expected": [
+        "1",
+        "2",
+        "Fizz"
+      ]
+    },
+    {
+      "input": [
+        5
+      ],
+      "expected": [
+        "1",
+        "2",
+        "Fizz",
+        "4",
+        "Buzz"
+      ]
+    },
+    {
+      "input": [
+        15
+      ],
+      "expected": [
+        "1",
+        "2",
+        "Fizz",
+        "4",
+        "Buzz",
+        "Fizz",
+        "7",
+        "8",
+        "Fizz",
+        "Buzz",
+        "11",
+        "Fizz",
+        "13",
+        "14",
+        "FizzBuzz"
+      ]
+    },
+    {
+      "input": [
+        16
+      ],
+      "expected": [
+        "1",
+        "2",
+        "Fizz",
+        "4",
+        "Buzz",
+        "Fizz",
+        "7",
+        "8",
+        "Fizz",
+        "Buzz",
+        "11",
+        "Fizz",
+        "13",
+        "14",
+        "FizzBuzz",
+        "16"
+      ]
+    }
+  ]
+}

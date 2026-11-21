@@ -1,0 +1,98 @@
+{
+  "id": "balanced-binary-tree",
+  "title": "Balanced Binary Tree",
+  "difficulty": "Easy",
+  "topic": "trees",
+  "description": "A tree is height-balanced if, at **every** node, the heights of the two subtrees differ by at most 1. Is this one?\n\nTrees are plain objects: `{\"val\": 1, \"left\": <node or null>, \"right\": <node or null>}` (a `dict` in Python). An empty tree is `null`/`None`.",
+  "functionName": "is_balanced",
+  "starterCode": {
+    "python": "def is_balanced(root):\n    pass\n",
+    "javascript": "function isBalanced(root) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        {
+          "val": 3,
+          "left": {
+            "val": 9,
+            "left": null,
+            "right": null
+          },
+          "right": {
+            "val": 20,
+            "left": {
+              "val": 15,
+              "left": null,
+              "right": null
+            },
+            "right": {
+              "val": 7,
+              "left": null,
+              "right": null
+            }
+          }
+        }
+      ],
+      "expected": true
+    },
+    {
+      "input": [
+        {
+          "val": 1,
+          "left": {
+            "val": 2,
+            "left": {
+              "val": 3,
+              "left": {
+                "val": 4,
+                "left": null,
+                "right": null
+              },
+              "right": {
+                "val": 4,
+                "left": null,
+                "right": null
+              }
+            },
+            "right": {
+              "val": 3,
+              "left": null,
+              "right": null
+            }
+          },
+          "right": {
+            "val": 2,
+            "left": null,
+            "right": null
+          }
+        }
+      ],
+      "expected": false
+    },
+    {
+      "input": [
+        null
+      ],
+      "expected": true
+    },
+    {
+      "input": [
+        {
+          "val": 1,
+          "left": null,
+          "right": {
+            "val": 2,
+            "left": null,
+            "right": {
+              "val": 3,
+              "left": null,
+              "right": null
+            }
+          }
+        }
+      ],
+      "expected": false
+    }
+  ]
+}

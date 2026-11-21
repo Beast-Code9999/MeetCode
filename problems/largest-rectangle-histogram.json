@@ -1,0 +1,75 @@
+{
+  "id": "largest-rectangle-histogram",
+  "title": "Largest Rectangle in Histogram",
+  "difficulty": "Hard",
+  "topic": "stack",
+  "description": "🐉 **Boss of the Stack Swamp.** Bars of width 1 have heights `heights`. Return the area of the largest rectangle.\n\n```\n[2,1,5,6,2,3]  →  10\n```",
+  "functionName": "largest_rectangle_area",
+  "starterCode": {
+    "python": "def largest_rectangle_area(heights):\n    pass\n",
+    "javascript": "function largestRectangleArea(heights) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        [
+          2,
+          1,
+          5,
+          6,
+          2,
+          3
+        ]
+      ],
+      "expected": 10
+    },
+    {
+      "input": [
+        [
+          2,
+          4
+        ]
+      ],
+      "expected": 4
+    },
+    {
+      "input": [
+        [
+          1
+        ]
+      ],
+      "expected": 1
+    },
+    {
+      "input": [
+        [
+          6,
+          2,
+          5,
+          4,
+          5,
+          1,
+          6
+        ]
+      ],
+      "expected": 12
+    },
+    {
+      "input": [
+        [
+          2,
+          2,
+          2,
+          2
+        ]
+      ],
+      "expected": 8
+    },
+    {
+      "input": [
+        []
+      ],
+      "expected": 0
+    }
+  ]
+}

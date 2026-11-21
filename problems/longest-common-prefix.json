@@ -1,0 +1,61 @@
+{
+  "id": "longest-common-prefix",
+  "title": "Longest Common Prefix",
+  "difficulty": "Easy",
+  "topic": "strings",
+  "description": "Return the longest prefix shared by every string in `strs` (`\"\"` if there isn't one).\n\n```\n[\"flower\", \"flow\", \"flight\"]  →  \"fl\"\n```",
+  "functionName": "longest_common_prefix",
+  "starterCode": {
+    "python": "def longest_common_prefix(strs):\n    pass\n",
+    "javascript": "function longestCommonPrefix(strs) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        [
+          "flower",
+          "flow",
+          "flight"
+        ]
+      ],
+      "expected": "fl"
+    },
+    {
+      "input": [
+        [
+          "dog",
+          "racecar",
+          "car"
+        ]
+      ],
+      "expected": ""
+    },
+    {
+      "input": [
+        [
+          "a"
+        ]
+      ],
+      "expected": "a"
+    },
+    {
+      "input": [
+        [
+          "",
+          ""
+        ]
+      ],
+      "expected": ""
+    },
+    {
+      "input": [
+        [
+          "interview",
+          "internet",
+          "interval"
+        ]
+      ],
+      "expected": "inter"
+    }
+  ]
+}

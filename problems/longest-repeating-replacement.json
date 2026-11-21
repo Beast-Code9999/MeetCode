@@ -1,0 +1,56 @@
+{
+  "id": "longest-repeating-replacement",
+  "title": "Longest Repeating Character Replacement",
+  "difficulty": "Medium",
+  "topic": "sliding-window",
+  "description": "`s` is uppercase letters. You may change up to `k` characters to any letter. Return the length of the longest block of identical letters you can get.\n\n```\n\"AABABBA\", k = 1  →  4\n```",
+  "functionName": "character_replacement",
+  "starterCode": {
+    "python": "def character_replacement(s, k):\n    pass\n",
+    "javascript": "function characterReplacement(s, k) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        "ABAB",
+        2
+      ],
+      "expected": 4
+    },
+    {
+      "input": [
+        "AABABBA",
+        1
+      ],
+      "expected": 4
+    },
+    {
+      "input": [
+        "A",
+        0
+      ],
+      "expected": 1
+    },
+    {
+      "input": [
+        "ABCDE",
+        1
+      ],
+      "expected": 2
+    },
+    {
+      "input": [
+        "AAAA",
+        2
+      ],
+      "expected": 4
+    },
+    {
+      "input": [
+        "ABBB",
+        0
+      ],
+      "expected": 3
+    }
+  ]
+}

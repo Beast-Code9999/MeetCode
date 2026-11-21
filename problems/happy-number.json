@@ -1,0 +1,44 @@
+{
+  "id": "happy-number",
+  "title": "Happy Number",
+  "difficulty": "Easy",
+  "topic": "math",
+  "description": "Replace a number by the sum of the squares of its digits, repeatedly. It's **happy** if this reaches 1 (otherwise it loops forever). Is `n` happy?\n\n```\n19  →  true   (1+81=82 → 68 → 100 → 1)\n```",
+  "functionName": "is_happy",
+  "starterCode": {
+    "python": "def is_happy(n):\n    pass\n",
+    "javascript": "function isHappy(n) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        19
+      ],
+      "expected": true
+    },
+    {
+      "input": [
+        2
+      ],
+      "expected": false
+    },
+    {
+      "input": [
+        1
+      ],
+      "expected": true
+    },
+    {
+      "input": [
+        7
+      ],
+      "expected": true
+    },
+    {
+      "input": [
+        4
+      ],
+      "expected": false
+    }
+  ]
+}
