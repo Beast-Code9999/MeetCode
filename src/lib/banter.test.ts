@@ -66,8 +66,12 @@ describe("Chomp's banter", () => {
     expect(t).toMatch(/First time|Fresh egg/)
     expect(all({ solved: 0, idleDays: null, mp: 1000, rank: 3, total: 3, above: { username: 'kev', mp: 1000 } })).not.toMatch(/dead level|Last place|Bottom of the board/)
   })
-  it('never says someone is "0 MP ahead"', () => {
-    for (const solved of [0, 4]) for (const mp of [1000, 1240]) expect(all({ solved, mp, above: { username: 'kev', mp } })).not.toMatch(/\b0 MP/)
+  it('never says someone is "0 MP ahead" or "0 MP behind"', () => {
+    for (const solved of [0, 4]) for (const mp of [1000, 1240]) {
+      expect(all({ solved, mp, above: { username: 'kev', mp } })).not.toMatch(/\b0 MP/)
+      expect(all({ solved, mp, rank: 1, below: { username: 'kev', mp } })).not.toMatch(/\b0 MP/)
+    }
+    expect(all({ solved: 4, mp: 1240, rank: 1, below: { username: 'kev', mp: 1240 } })).toMatch(/tied for first with kev/)
   })
   it('works out Darwin dates', () => {
     expect(darwinDate(new Date('2026-12-01T15:00:00Z'))).toBe('2026-12-02') // 00:30 in Darwin

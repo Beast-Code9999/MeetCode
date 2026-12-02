@@ -40,12 +40,37 @@ export interface Problem {
   compare?: CompareMode
 }
 
+/** A quest world (SPEC §28): one roadmap topic. Clear the levels, beat the boss, open the next worlds. */
 export interface Quest {
   id: string
   name: string
   emoji: string
+  /** roadmap topic this world teaches */
+  topic: string
+  /** scenery for the world map */
+  biome: string
+  tagline: string
+  bossName: string
+  /** levels in order (NeetCode 150 core problems) */
   problemIds: string[]
+  /** the hardest problem: the boss battle */
   bossId: string
+  /** optional ? blocks: warm-ups and extra practice */
+  bonusIds: string[]
+  /** optional challenges along the way, paid in coins + XP (§28.4) */
+  sideQuests: SideQuest[]
+}
+
+export interface SideQuest {
+  id: string
+  kind: 'bonus' | 'clean' | 'polyglot' | 'speed'
+  title: string
+  emoji: string
+  text: string
+  need: number
+  problemIds: string[]
+  coins: number
+  xp: number
 }
 
 // hints.json is deliberately excluded: hints are unlocked server-side (💡 power-up).

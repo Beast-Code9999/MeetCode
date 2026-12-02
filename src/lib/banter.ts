@@ -76,8 +76,11 @@ export function banterLines(c: BanterCtx): Line[] {
   // ── rank + the people around you
   if (c.rank === 1 && c.total > 1) {
     out.push(...L(4, `#1 on the board, ${n}. Heavy is the head that wears the croc crown.`, `Top of the billabong, ${n}. Everyone's looking at you. Mostly to overtake you.`))
-    if (c.below && c.mp - c.below.mp <= 40) out.push(...L(5, `${c.below.username} is ${c.mp - c.below.mp} MP behind you, ${n}. I can hear them breathing.`))
-    else if (c.below) out.push(...L(3, `${c.mp - c.below.mp} MP clear of ${c.below.username}. Comfy. Too comfy?`))
+    const lead = c.below ? c.mp - c.below.mp : 0
+    if (c.below && lead === 0) {
+      if (c.solved > 0 && c.mp !== 1000) out.push(...L(4, `You're tied for first with ${c.below.username}, ${n}. One solve and the crown is yours alone.`))
+    } else if (c.below && lead <= 40) out.push(...L(5, `${c.below.username} is ${lead} MP behind you, ${n}. I can hear them breathing.`))
+    else if (c.below) out.push(...L(3, `${lead} MP clear of ${c.below.username}. Comfy. Too comfy?`))
   } else if (c.above) {
     const gap = c.above.mp - c.mp
     if (gap === 0) {

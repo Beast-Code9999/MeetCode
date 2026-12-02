@@ -1,218 +1,1710 @@
 [
   {
-    "id": "arrays-cave",
-    "name": "Arrays Cave",
-    "emoji": "🪨",
-    "problemIds": [
-      "running-sum",
-      "best-time-stock",
-      "product-except-self",
-      "merge-intervals"
-    ],
-    "bossId": "first-missing-positive"
-  },
-  {
-    "id": "hash-map-harbour",
-    "name": "Hash Map Harbour",
+    "id": "hash-harbour",
+    "name": "Hash Harbour",
     "emoji": "⚓",
+    "topic": "arrays-hashing",
+    "biome": "billabong",
+    "tagline": "Where every value finds its bucket.",
+    "bossName": "The Collision King",
     "problemIds": [
-      "two-sum",
+      "contains-duplicate",
       "valid-anagram",
+      "two-sum",
       "group-anagrams",
-      "top-k-frequent"
+      "top-k-frequent",
+      "encode-decode-strings",
+      "product-except-self",
+      "valid-sudoku"
     ],
-    "bossId": "minimum-window-substring"
+    "bossId": "longest-consecutive-sequence",
+    "bonusIds": [
+      "running-sum",
+      "majority-element",
+      "pascals-triangle",
+      "subarray-sum-equals-k",
+      "first-missing-positive",
+      "longest-common-prefix"
+    ],
+    "sideQuests": [
+      {
+        "id": "hash-harbour:bonus",
+        "kind": "bonus",
+        "title": "Treasure Hunt",
+        "emoji": "❓",
+        "need": 2,
+        "problemIds": [
+          "running-sum",
+          "majority-element",
+          "pascals-triangle",
+          "subarray-sum-equals-k",
+          "first-missing-positive",
+          "longest-common-prefix"
+        ],
+        "text": "Crack 2 ? blocks in Hash Harbour.",
+        "coins": 25,
+        "xp": 40
+      },
+      {
+        "id": "hash-harbour:clean",
+        "kind": "clean",
+        "title": "First-Try Hero",
+        "emoji": "✨",
+        "need": 2,
+        "problemIds": [
+          "contains-duplicate",
+          "valid-anagram",
+          "two-sum",
+          "group-anagrams",
+          "top-k-frequent",
+          "encode-decode-strings",
+          "product-except-self",
+          "valid-sudoku",
+          "longest-consecutive-sequence"
+        ],
+        "text": "Clear 2 levels here on your very first submit.",
+        "coins": 30,
+        "xp": 40
+      },
+      {
+        "id": "hash-harbour:polyglot",
+        "kind": "polyglot",
+        "title": "Bilingual Bandit",
+        "emoji": "🗣️",
+        "need": 2,
+        "problemIds": [
+          "contains-duplicate",
+          "valid-anagram",
+          "two-sum",
+          "group-anagrams",
+          "top-k-frequent",
+          "encode-decode-strings",
+          "product-except-self",
+          "valid-sudoku",
+          "longest-consecutive-sequence"
+        ],
+        "text": "Clear 2 levels here in both Python and JavaScript.",
+        "coins": 35,
+        "xp": 50
+      },
+      {
+        "id": "hash-harbour:flawless",
+        "kind": "clean",
+        "title": "Flawless Boss",
+        "emoji": "👑",
+        "need": 1,
+        "problemIds": [
+          "longest-consecutive-sequence"
+        ],
+        "text": "Beat The Collision King on your first submit.",
+        "coins": 60,
+        "xp": 80
+      }
+    ]
   },
   {
-    "id": "two-pointers-pass",
-    "name": "Two Pointers Pass",
-    "emoji": "⛰️",
+    "id": "twin-rivers",
+    "name": "Twin Rivers",
+    "emoji": "🌊",
+    "topic": "two-pointers",
+    "biome": "estuary",
+    "tagline": "Two currents, closing in from either bank.",
+    "bossName": "The Pincer Phantom",
     "problemIds": [
       "valid-palindrome",
-      "move-zeroes",
-      "container-most-water",
-      "three-sum"
+      "two-sum-sorted",
+      "three-sum",
+      "container-most-water"
     ],
-    "bossId": "trapping-rain-water"
+    "bossId": "trapping-rain-water",
+    "bonusIds": [
+      "is-subsequence",
+      "squares-sorted-array",
+      "move-zeroes",
+      "sort-colors",
+      "reverse-words"
+    ],
+    "sideQuests": [
+      {
+        "id": "twin-rivers:bonus",
+        "kind": "bonus",
+        "title": "Treasure Hunt",
+        "emoji": "❓",
+        "need": 2,
+        "problemIds": [
+          "is-subsequence",
+          "squares-sorted-array",
+          "move-zeroes",
+          "sort-colors",
+          "reverse-words"
+        ],
+        "text": "Crack 2 ? blocks in Twin Rivers.",
+        "coins": 27,
+        "xp": 40
+      },
+      {
+        "id": "twin-rivers:clean",
+        "kind": "clean",
+        "title": "First-Try Hero",
+        "emoji": "✨",
+        "need": 2,
+        "problemIds": [
+          "valid-palindrome",
+          "two-sum-sorted",
+          "three-sum",
+          "container-most-water",
+          "trapping-rain-water"
+        ],
+        "text": "Clear 2 levels here on your very first submit.",
+        "coins": 32,
+        "xp": 40
+      },
+      {
+        "id": "twin-rivers:polyglot",
+        "kind": "polyglot",
+        "title": "Bilingual Bandit",
+        "emoji": "🗣️",
+        "need": 2,
+        "problemIds": [
+          "valid-palindrome",
+          "two-sum-sorted",
+          "three-sum",
+          "container-most-water",
+          "trapping-rain-water"
+        ],
+        "text": "Clear 2 levels here in both Python and JavaScript.",
+        "coins": 37,
+        "xp": 50
+      },
+      {
+        "id": "twin-rivers:flawless",
+        "kind": "clean",
+        "title": "Flawless Boss",
+        "emoji": "👑",
+        "need": 1,
+        "problemIds": [
+          "trapping-rain-water"
+        ],
+        "text": "Beat The Pincer Phantom on your first submit.",
+        "coins": 64,
+        "xp": 80
+      }
+    ]
   },
   {
     "id": "stack-swamp",
     "name": "Stack Swamp",
-    "emoji": "🐸",
+    "emoji": "🥞",
+    "topic": "stack",
+    "biome": "mudflat",
+    "tagline": "Last in, first out of the mud.",
+    "bossName": "Stack Overflow Titan",
     "problemIds": [
       "valid-parentheses",
-      "baseball-game",
+      "min-stack",
+      "evaluate-rpn",
       "daily-temperatures",
-      "evaluate-rpn"
+      "car-fleet"
     ],
-    "bossId": "largest-rectangle-histogram"
+    "bossId": "largest-rectangle-histogram",
+    "bonusIds": [
+      "baseball-game",
+      "asteroid-collision",
+      "decode-string"
+    ],
+    "sideQuests": [
+      {
+        "id": "stack-swamp:bonus",
+        "kind": "bonus",
+        "title": "Treasure Hunt",
+        "emoji": "❓",
+        "need": 2,
+        "problemIds": [
+          "baseball-game",
+          "asteroid-collision",
+          "decode-string"
+        ],
+        "text": "Crack 2 ? blocks in Stack Swamp.",
+        "coins": 29,
+        "xp": 40
+      },
+      {
+        "id": "stack-swamp:clean",
+        "kind": "clean",
+        "title": "First-Try Hero",
+        "emoji": "✨",
+        "need": 2,
+        "problemIds": [
+          "valid-parentheses",
+          "min-stack",
+          "evaluate-rpn",
+          "daily-temperatures",
+          "car-fleet",
+          "largest-rectangle-histogram"
+        ],
+        "text": "Clear 2 levels here on your very first submit.",
+        "coins": 34,
+        "xp": 40
+      },
+      {
+        "id": "stack-swamp:polyglot",
+        "kind": "polyglot",
+        "title": "Bilingual Bandit",
+        "emoji": "🗣️",
+        "need": 2,
+        "problemIds": [
+          "valid-parentheses",
+          "min-stack",
+          "evaluate-rpn",
+          "daily-temperatures",
+          "car-fleet",
+          "largest-rectangle-histogram"
+        ],
+        "text": "Clear 2 levels here in both Python and JavaScript.",
+        "coins": 39,
+        "xp": 50
+      },
+      {
+        "id": "stack-swamp:flawless",
+        "kind": "clean",
+        "title": "Flawless Boss",
+        "emoji": "👑",
+        "need": 1,
+        "problemIds": [
+          "largest-rectangle-histogram"
+        ],
+        "text": "Beat Stack Overflow Titan on your first submit.",
+        "coins": 68,
+        "xp": 80
+      }
+    ]
+  },
+  {
+    "id": "window-wetlands",
+    "name": "Window Wetlands",
+    "emoji": "🪟",
+    "topic": "sliding-window",
+    "biome": "outback",
+    "tagline": "Watch the window slide across the plains.",
+    "bossName": "The Window Warden",
+    "problemIds": [
+      "best-time-stock",
+      "longest-substring-no-repeat",
+      "longest-repeating-replacement",
+      "permutation-in-string",
+      "minimum-window-substring"
+    ],
+    "bossId": "sliding-window-maximum",
+    "bonusIds": [
+      "max-average-subarray",
+      "min-size-subarray-sum"
+    ],
+    "sideQuests": [
+      {
+        "id": "window-wetlands:bonus",
+        "kind": "bonus",
+        "title": "Treasure Hunt",
+        "emoji": "❓",
+        "need": 2,
+        "problemIds": [
+          "max-average-subarray",
+          "min-size-subarray-sum"
+        ],
+        "text": "Crack 2 ? blocks in Window Wetlands.",
+        "coins": 31,
+        "xp": 40
+      },
+      {
+        "id": "window-wetlands:clean",
+        "kind": "clean",
+        "title": "First-Try Hero",
+        "emoji": "✨",
+        "need": 2,
+        "problemIds": [
+          "best-time-stock",
+          "longest-substring-no-repeat",
+          "longest-repeating-replacement",
+          "permutation-in-string",
+          "minimum-window-substring",
+          "sliding-window-maximum"
+        ],
+        "text": "Clear 2 levels here on your very first submit.",
+        "coins": 36,
+        "xp": 40
+      },
+      {
+        "id": "window-wetlands:polyglot",
+        "kind": "polyglot",
+        "title": "Bilingual Bandit",
+        "emoji": "🗣️",
+        "need": 2,
+        "problemIds": [
+          "best-time-stock",
+          "longest-substring-no-repeat",
+          "longest-repeating-replacement",
+          "permutation-in-string",
+          "minimum-window-substring",
+          "sliding-window-maximum"
+        ],
+        "text": "Clear 2 levels here in both Python and JavaScript.",
+        "coins": 41,
+        "xp": 50
+      },
+      {
+        "id": "window-wetlands:flawless",
+        "kind": "clean",
+        "title": "Flawless Boss",
+        "emoji": "👑",
+        "need": 1,
+        "problemIds": [
+          "sliding-window-maximum"
+        ],
+        "text": "Beat The Window Warden on your first submit.",
+        "coins": 72,
+        "xp": 80
+      }
+    ]
+  },
+  {
+    "id": "binary-billabong",
+    "name": "Binary Billabong",
+    "emoji": "🔎",
+    "topic": "binary-search",
+    "biome": "billabong",
+    "tagline": "Halve the water, find the prize.",
+    "bossName": "The Midpoint Monolith",
+    "problemIds": [
+      "binary-search",
+      "search-2d-matrix",
+      "koko-bananas",
+      "find-min-rotated",
+      "search-rotated",
+      "time-based-kv"
+    ],
+    "bossId": "median-two-sorted",
+    "bonusIds": [
+      "sqrt-x"
+    ],
+    "sideQuests": [
+      {
+        "id": "binary-billabong:bonus",
+        "kind": "bonus",
+        "title": "Treasure Hunt",
+        "emoji": "❓",
+        "need": 1,
+        "problemIds": [
+          "sqrt-x"
+        ],
+        "text": "Crack 1 ? block in Binary Billabong.",
+        "coins": 33,
+        "xp": 40
+      },
+      {
+        "id": "binary-billabong:clean",
+        "kind": "clean",
+        "title": "First-Try Hero",
+        "emoji": "✨",
+        "need": 2,
+        "problemIds": [
+          "binary-search",
+          "search-2d-matrix",
+          "koko-bananas",
+          "find-min-rotated",
+          "search-rotated",
+          "time-based-kv",
+          "median-two-sorted"
+        ],
+        "text": "Clear 2 levels here on your very first submit.",
+        "coins": 38,
+        "xp": 40
+      },
+      {
+        "id": "binary-billabong:polyglot",
+        "kind": "polyglot",
+        "title": "Bilingual Bandit",
+        "emoji": "🗣️",
+        "need": 2,
+        "problemIds": [
+          "binary-search",
+          "search-2d-matrix",
+          "koko-bananas",
+          "find-min-rotated",
+          "search-rotated",
+          "time-based-kv",
+          "median-two-sorted"
+        ],
+        "text": "Clear 2 levels here in both Python and JavaScript.",
+        "coins": 43,
+        "xp": 50
+      },
+      {
+        "id": "binary-billabong:flawless",
+        "kind": "clean",
+        "title": "Flawless Boss",
+        "emoji": "👑",
+        "need": 1,
+        "problemIds": [
+          "median-two-sorted"
+        ],
+        "text": "Beat The Midpoint Monolith on your first submit.",
+        "coins": 76,
+        "xp": 80
+      }
+    ]
+  },
+  {
+    "id": "linked-lagoon",
+    "name": "Linked List Lagoon",
+    "emoji": "🔗",
+    "topic": "linked-list",
+    "biome": "estuary",
+    "tagline": "Follow the chain. Mind the dangling ends.",
+    "bossName": "Captain Null",
+    "problemIds": [
+      "reverse-linked-list",
+      "merge-two-sorted-lists",
+      "linked-list-cycle",
+      "reorder-list",
+      "remove-nth-from-end",
+      "copy-random-list",
+      "add-two-numbers",
+      "find-duplicate-number",
+      "lru-cache",
+      "merge-k-sorted-lists"
+    ],
+    "bossId": "reverse-k-group",
+    "bonusIds": [
+      "middle-of-linked-list"
+    ],
+    "sideQuests": [
+      {
+        "id": "linked-lagoon:bonus",
+        "kind": "bonus",
+        "title": "Treasure Hunt",
+        "emoji": "❓",
+        "need": 1,
+        "problemIds": [
+          "middle-of-linked-list"
+        ],
+        "text": "Crack 1 ? block in Linked List Lagoon.",
+        "coins": 35,
+        "xp": 40
+      },
+      {
+        "id": "linked-lagoon:clean",
+        "kind": "clean",
+        "title": "First-Try Hero",
+        "emoji": "✨",
+        "need": 2,
+        "problemIds": [
+          "reverse-linked-list",
+          "merge-two-sorted-lists",
+          "linked-list-cycle",
+          "reorder-list",
+          "remove-nth-from-end",
+          "copy-random-list",
+          "add-two-numbers",
+          "find-duplicate-number",
+          "lru-cache",
+          "merge-k-sorted-lists",
+          "reverse-k-group"
+        ],
+        "text": "Clear 2 levels here on your very first submit.",
+        "coins": 40,
+        "xp": 40
+      },
+      {
+        "id": "linked-lagoon:polyglot",
+        "kind": "polyglot",
+        "title": "Bilingual Bandit",
+        "emoji": "🗣️",
+        "need": 2,
+        "problemIds": [
+          "reverse-linked-list",
+          "merge-two-sorted-lists",
+          "linked-list-cycle",
+          "reorder-list",
+          "remove-nth-from-end",
+          "copy-random-list",
+          "add-two-numbers",
+          "find-duplicate-number",
+          "lru-cache",
+          "merge-k-sorted-lists",
+          "reverse-k-group"
+        ],
+        "text": "Clear 2 levels here in both Python and JavaScript.",
+        "coins": 45,
+        "xp": 50
+      },
+      {
+        "id": "linked-lagoon:flawless",
+        "kind": "clean",
+        "title": "Flawless Boss",
+        "emoji": "👑",
+        "need": 1,
+        "problemIds": [
+          "reverse-k-group"
+        ],
+        "text": "Beat Captain Null on your first submit.",
+        "coins": 80,
+        "xp": 80
+      }
+    ]
   },
   {
     "id": "tree-temple",
     "name": "Tree Temple",
     "emoji": "🌳",
+    "topic": "trees",
+    "biome": "gumwoods",
+    "tagline": "Climb the branches, root to leaf.",
+    "bossName": "Rootkit",
     "problemIds": [
-      "max-depth-tree",
       "invert-tree",
+      "max-depth-tree",
+      "diameter-of-binary-tree",
+      "balanced-binary-tree",
+      "same-tree",
+      "subtree-of-another-tree",
+      "lca-of-bst",
       "level-order",
-      "validate-bst"
+      "right-side-view",
+      "count-good-nodes",
+      "validate-bst",
+      "kth-smallest-bst",
+      "build-tree-pre-in",
+      "binary-tree-max-path-sum"
     ],
-    "bossId": "binary-tree-max-path-sum"
+    "bossId": "serialize-deserialize-tree",
+    "bonusIds": [
+      "symmetric-tree",
+      "path-sum"
+    ],
+    "sideQuests": [
+      {
+        "id": "tree-temple:bonus",
+        "kind": "bonus",
+        "title": "Treasure Hunt",
+        "emoji": "❓",
+        "need": 2,
+        "problemIds": [
+          "symmetric-tree",
+          "path-sum"
+        ],
+        "text": "Crack 2 ? blocks in Tree Temple.",
+        "coins": 37,
+        "xp": 40
+      },
+      {
+        "id": "tree-temple:clean",
+        "kind": "clean",
+        "title": "First-Try Hero",
+        "emoji": "✨",
+        "need": 2,
+        "problemIds": [
+          "invert-tree",
+          "max-depth-tree",
+          "diameter-of-binary-tree",
+          "balanced-binary-tree",
+          "same-tree",
+          "subtree-of-another-tree",
+          "lca-of-bst",
+          "level-order",
+          "right-side-view",
+          "count-good-nodes",
+          "validate-bst",
+          "kth-smallest-bst",
+          "build-tree-pre-in",
+          "binary-tree-max-path-sum",
+          "serialize-deserialize-tree"
+        ],
+        "text": "Clear 2 levels here on your very first submit.",
+        "coins": 42,
+        "xp": 40
+      },
+      {
+        "id": "tree-temple:polyglot",
+        "kind": "polyglot",
+        "title": "Bilingual Bandit",
+        "emoji": "🗣️",
+        "need": 2,
+        "problemIds": [
+          "invert-tree",
+          "max-depth-tree",
+          "diameter-of-binary-tree",
+          "balanced-binary-tree",
+          "same-tree",
+          "subtree-of-another-tree",
+          "lca-of-bst",
+          "level-order",
+          "right-side-view",
+          "count-good-nodes",
+          "validate-bst",
+          "kth-smallest-bst",
+          "build-tree-pre-in",
+          "binary-tree-max-path-sum",
+          "serialize-deserialize-tree"
+        ],
+        "text": "Clear 2 levels here in both Python and JavaScript.",
+        "coins": 47,
+        "xp": 50
+      },
+      {
+        "id": "tree-temple:flawless",
+        "kind": "clean",
+        "title": "Flawless Boss",
+        "emoji": "👑",
+        "need": 1,
+        "problemIds": [
+          "serialize-deserialize-tree"
+        ],
+        "text": "Beat Rootkit on your first submit.",
+        "coins": 84,
+        "xp": 80
+      }
+    ]
+  },
+  {
+    "id": "trie-treetops",
+    "name": "Trie Treetops",
+    "emoji": "🔤",
+    "topic": "tries",
+    "biome": "treetops",
+    "tagline": "Every word, one letter at a time.",
+    "bossName": "The Prefix Phantom",
+    "problemIds": [
+      "implement-trie",
+      "add-search-word"
+    ],
+    "bossId": "word-search-ii",
+    "bonusIds": [],
+    "sideQuests": [
+      {
+        "id": "trie-treetops:speed",
+        "kind": "speed",
+        "title": "Speedrunner",
+        "emoji": "⚡",
+        "need": 1,
+        "problemIds": [
+          "implement-trie",
+          "add-search-word",
+          "word-search-ii"
+        ],
+        "text": "Clear a level here within 10 minutes of opening it.",
+        "coins": 39,
+        "xp": 40
+      },
+      {
+        "id": "trie-treetops:clean",
+        "kind": "clean",
+        "title": "First-Try Hero",
+        "emoji": "✨",
+        "need": 1,
+        "problemIds": [
+          "implement-trie",
+          "add-search-word",
+          "word-search-ii"
+        ],
+        "text": "Clear 1 level here on your very first submit.",
+        "coins": 44,
+        "xp": 40
+      },
+      {
+        "id": "trie-treetops:polyglot",
+        "kind": "polyglot",
+        "title": "Bilingual Bandit",
+        "emoji": "🗣️",
+        "need": 1,
+        "problemIds": [
+          "implement-trie",
+          "add-search-word",
+          "word-search-ii"
+        ],
+        "text": "Clear 1 level here in both Python and JavaScript.",
+        "coins": 49,
+        "xp": 50
+      },
+      {
+        "id": "trie-treetops:flawless",
+        "kind": "clean",
+        "title": "Flawless Boss",
+        "emoji": "👑",
+        "need": 1,
+        "problemIds": [
+          "word-search-ii"
+        ],
+        "text": "Beat The Prefix Phantom on your first submit.",
+        "coins": 88,
+        "xp": 80
+      }
+    ]
+  },
+  {
+    "id": "heap-mounds",
+    "name": "Heap Mounds",
+    "emoji": "⛰️",
+    "topic": "heap",
+    "biome": "grassland",
+    "tagline": "The biggest always rises to the top.",
+    "bossName": "The Priority Tyrant",
+    "problemIds": [
+      "kth-largest-stream",
+      "last-stone-weight",
+      "k-closest-points",
+      "kth-largest-element",
+      "task-scheduler",
+      "design-twitter"
+    ],
+    "bossId": "find-median-stream",
+    "bonusIds": [],
+    "sideQuests": [
+      {
+        "id": "heap-mounds:speed",
+        "kind": "speed",
+        "title": "Speedrunner",
+        "emoji": "⚡",
+        "need": 1,
+        "problemIds": [
+          "kth-largest-stream",
+          "last-stone-weight",
+          "k-closest-points",
+          "kth-largest-element",
+          "task-scheduler",
+          "design-twitter",
+          "find-median-stream"
+        ],
+        "text": "Clear a level here within 10 minutes of opening it.",
+        "coins": 41,
+        "xp": 40
+      },
+      {
+        "id": "heap-mounds:clean",
+        "kind": "clean",
+        "title": "First-Try Hero",
+        "emoji": "✨",
+        "need": 2,
+        "problemIds": [
+          "kth-largest-stream",
+          "last-stone-weight",
+          "k-closest-points",
+          "kth-largest-element",
+          "task-scheduler",
+          "design-twitter",
+          "find-median-stream"
+        ],
+        "text": "Clear 2 levels here on your very first submit.",
+        "coins": 46,
+        "xp": 40
+      },
+      {
+        "id": "heap-mounds:polyglot",
+        "kind": "polyglot",
+        "title": "Bilingual Bandit",
+        "emoji": "🗣️",
+        "need": 2,
+        "problemIds": [
+          "kth-largest-stream",
+          "last-stone-weight",
+          "k-closest-points",
+          "kth-largest-element",
+          "task-scheduler",
+          "design-twitter",
+          "find-median-stream"
+        ],
+        "text": "Clear 2 levels here in both Python and JavaScript.",
+        "coins": 51,
+        "xp": 50
+      },
+      {
+        "id": "heap-mounds:flawless",
+        "kind": "clean",
+        "title": "Flawless Boss",
+        "emoji": "👑",
+        "need": 1,
+        "problemIds": [
+          "find-median-stream"
+        ],
+        "text": "Beat The Priority Tyrant on your first submit.",
+        "coins": 92,
+        "xp": 80
+      }
+    ]
+  },
+  {
+    "id": "backtrack-bush",
+    "name": "Backtrack Bush",
+    "emoji": "🧭",
+    "topic": "backtracking",
+    "biome": "gumwoods",
+    "tagline": "Try a path, turn back, try the next.",
+    "bossName": "The Labyrinth Lord",
+    "problemIds": [
+      "subsets",
+      "combination-sum",
+      "combination-sum-ii",
+      "permutations",
+      "subsets-ii",
+      "generate-parentheses",
+      "word-search",
+      "palindrome-partitioning",
+      "letter-combinations"
+    ],
+    "bossId": "n-queens",
+    "bonusIds": [],
+    "sideQuests": [
+      {
+        "id": "backtrack-bush:speed",
+        "kind": "speed",
+        "title": "Speedrunner",
+        "emoji": "⚡",
+        "need": 1,
+        "problemIds": [
+          "subsets",
+          "combination-sum",
+          "combination-sum-ii",
+          "permutations",
+          "subsets-ii",
+          "generate-parentheses",
+          "word-search",
+          "palindrome-partitioning",
+          "letter-combinations",
+          "n-queens"
+        ],
+        "text": "Clear a level here within 10 minutes of opening it.",
+        "coins": 43,
+        "xp": 40
+      },
+      {
+        "id": "backtrack-bush:clean",
+        "kind": "clean",
+        "title": "First-Try Hero",
+        "emoji": "✨",
+        "need": 2,
+        "problemIds": [
+          "subsets",
+          "combination-sum",
+          "combination-sum-ii",
+          "permutations",
+          "subsets-ii",
+          "generate-parentheses",
+          "word-search",
+          "palindrome-partitioning",
+          "letter-combinations",
+          "n-queens"
+        ],
+        "text": "Clear 2 levels here on your very first submit.",
+        "coins": 48,
+        "xp": 40
+      },
+      {
+        "id": "backtrack-bush:polyglot",
+        "kind": "polyglot",
+        "title": "Bilingual Bandit",
+        "emoji": "🗣️",
+        "need": 2,
+        "problemIds": [
+          "subsets",
+          "combination-sum",
+          "combination-sum-ii",
+          "permutations",
+          "subsets-ii",
+          "generate-parentheses",
+          "word-search",
+          "palindrome-partitioning",
+          "letter-combinations",
+          "n-queens"
+        ],
+        "text": "Clear 2 levels here in both Python and JavaScript.",
+        "coins": 53,
+        "xp": 50
+      },
+      {
+        "id": "backtrack-bush:flawless",
+        "kind": "clean",
+        "title": "Flawless Boss",
+        "emoji": "👑",
+        "need": 1,
+        "problemIds": [
+          "n-queens"
+        ],
+        "text": "Beat The Labyrinth Lord on your first submit.",
+        "coins": 96,
+        "xp": 80
+      }
+    ]
   },
   {
     "id": "graph-jungle",
     "name": "Graph Jungle",
-    "emoji": "🌿",
+    "emoji": "🕸️",
+    "topic": "graphs",
+    "biome": "rainforest",
+    "tagline": "Islands, courses and tangled vines.",
+    "bossName": "The Graph Gorgon",
     "problemIds": [
-      "flood-fill",
       "number-of-islands",
+      "max-area-of-island",
+      "clone-graph",
+      "walls-and-gates",
+      "rotting-oranges",
+      "pacific-atlantic",
+      "surrounded-regions",
       "course-schedule",
-      "rotting-oranges"
+      "course-schedule-ii",
+      "graph-valid-tree",
+      "count-components",
+      "redundant-connection"
     ],
-    "bossId": "word-ladder"
+    "bossId": "word-ladder",
+    "bonusIds": [
+      "flood-fill"
+    ],
+    "sideQuests": [
+      {
+        "id": "graph-jungle:bonus",
+        "kind": "bonus",
+        "title": "Treasure Hunt",
+        "emoji": "❓",
+        "need": 1,
+        "problemIds": [
+          "flood-fill"
+        ],
+        "text": "Crack 1 ? block in Graph Jungle.",
+        "coins": 45,
+        "xp": 40
+      },
+      {
+        "id": "graph-jungle:clean",
+        "kind": "clean",
+        "title": "First-Try Hero",
+        "emoji": "✨",
+        "need": 2,
+        "problemIds": [
+          "number-of-islands",
+          "max-area-of-island",
+          "clone-graph",
+          "walls-and-gates",
+          "rotting-oranges",
+          "pacific-atlantic",
+          "surrounded-regions",
+          "course-schedule",
+          "course-schedule-ii",
+          "graph-valid-tree",
+          "count-components",
+          "redundant-connection",
+          "word-ladder"
+        ],
+        "text": "Clear 2 levels here on your very first submit.",
+        "coins": 50,
+        "xp": 40
+      },
+      {
+        "id": "graph-jungle:polyglot",
+        "kind": "polyglot",
+        "title": "Bilingual Bandit",
+        "emoji": "🗣️",
+        "need": 2,
+        "problemIds": [
+          "number-of-islands",
+          "max-area-of-island",
+          "clone-graph",
+          "walls-and-gates",
+          "rotting-oranges",
+          "pacific-atlantic",
+          "surrounded-regions",
+          "course-schedule",
+          "course-schedule-ii",
+          "graph-valid-tree",
+          "count-components",
+          "redundant-connection",
+          "word-ladder"
+        ],
+        "text": "Clear 2 levels here in both Python and JavaScript.",
+        "coins": 55,
+        "xp": 50
+      },
+      {
+        "id": "graph-jungle:flawless",
+        "kind": "clean",
+        "title": "Flawless Boss",
+        "emoji": "👑",
+        "need": 1,
+        "problemIds": [
+          "word-ladder"
+        ],
+        "text": "Beat The Graph Gorgon on your first submit.",
+        "coins": 100,
+        "xp": 80
+      }
+    ]
+  },
+  {
+    "id": "pathfinder-plateau",
+    "name": "Pathfinder Plateau",
+    "emoji": "🗺️",
+    "topic": "advanced-graphs",
+    "biome": "escarpment",
+    "tagline": "The shortest way across the escarpment.",
+    "bossName": "Dijkstra's Daemon",
+    "problemIds": [
+      "reconstruct-itinerary",
+      "min-cost-connect-points",
+      "network-delay-time",
+      "swim-in-rising-water",
+      "cheapest-flights"
+    ],
+    "bossId": "alien-dictionary",
+    "bonusIds": [],
+    "sideQuests": [
+      {
+        "id": "pathfinder-plateau:speed",
+        "kind": "speed",
+        "title": "Speedrunner",
+        "emoji": "⚡",
+        "need": 1,
+        "problemIds": [
+          "reconstruct-itinerary",
+          "min-cost-connect-points",
+          "network-delay-time",
+          "swim-in-rising-water",
+          "cheapest-flights",
+          "alien-dictionary"
+        ],
+        "text": "Clear a level here within 10 minutes of opening it.",
+        "coins": 47,
+        "xp": 40
+      },
+      {
+        "id": "pathfinder-plateau:clean",
+        "kind": "clean",
+        "title": "First-Try Hero",
+        "emoji": "✨",
+        "need": 2,
+        "problemIds": [
+          "reconstruct-itinerary",
+          "min-cost-connect-points",
+          "network-delay-time",
+          "swim-in-rising-water",
+          "cheapest-flights",
+          "alien-dictionary"
+        ],
+        "text": "Clear 2 levels here on your very first submit.",
+        "coins": 52,
+        "xp": 40
+      },
+      {
+        "id": "pathfinder-plateau:polyglot",
+        "kind": "polyglot",
+        "title": "Bilingual Bandit",
+        "emoji": "🗣️",
+        "need": 2,
+        "problemIds": [
+          "reconstruct-itinerary",
+          "min-cost-connect-points",
+          "network-delay-time",
+          "swim-in-rising-water",
+          "cheapest-flights",
+          "alien-dictionary"
+        ],
+        "text": "Clear 2 levels here in both Python and JavaScript.",
+        "coins": 57,
+        "xp": 50
+      },
+      {
+        "id": "pathfinder-plateau:flawless",
+        "kind": "clean",
+        "title": "Flawless Boss",
+        "emoji": "👑",
+        "need": 1,
+        "problemIds": [
+          "alien-dictionary"
+        ],
+        "text": "Beat Dijkstra's Daemon on your first submit.",
+        "coins": 104,
+        "xp": 80
+      }
+    ]
   },
   {
     "id": "dp-volcano",
     "name": "DP Volcano",
     "emoji": "🌋",
+    "topic": "1d-dp",
+    "biome": "outback",
+    "tagline": "Remember every step and the climb gets easy.",
+    "bossName": "The Memo Golem",
     "problemIds": [
       "climbing-stairs",
+      "min-cost-climbing-stairs",
       "house-robber",
+      "house-robber-ii",
+      "longest-palindromic-substring",
+      "palindromic-substrings",
+      "decode-ways",
       "coin-change",
+      "max-product-subarray",
+      "word-break",
       "longest-increasing-subsequence"
     ],
-    "bossId": "edit-distance"
+    "bossId": "partition-equal-subset-sum",
+    "bonusIds": [],
+    "sideQuests": [
+      {
+        "id": "dp-volcano:speed",
+        "kind": "speed",
+        "title": "Speedrunner",
+        "emoji": "⚡",
+        "need": 1,
+        "problemIds": [
+          "climbing-stairs",
+          "min-cost-climbing-stairs",
+          "house-robber",
+          "house-robber-ii",
+          "longest-palindromic-substring",
+          "palindromic-substrings",
+          "decode-ways",
+          "coin-change",
+          "max-product-subarray",
+          "word-break",
+          "longest-increasing-subsequence",
+          "partition-equal-subset-sum"
+        ],
+        "text": "Clear a level here within 10 minutes of opening it.",
+        "coins": 49,
+        "xp": 40
+      },
+      {
+        "id": "dp-volcano:clean",
+        "kind": "clean",
+        "title": "First-Try Hero",
+        "emoji": "✨",
+        "need": 2,
+        "problemIds": [
+          "climbing-stairs",
+          "min-cost-climbing-stairs",
+          "house-robber",
+          "house-robber-ii",
+          "longest-palindromic-substring",
+          "palindromic-substrings",
+          "decode-ways",
+          "coin-change",
+          "max-product-subarray",
+          "word-break",
+          "longest-increasing-subsequence",
+          "partition-equal-subset-sum"
+        ],
+        "text": "Clear 2 levels here on your very first submit.",
+        "coins": 54,
+        "xp": 40
+      },
+      {
+        "id": "dp-volcano:polyglot",
+        "kind": "polyglot",
+        "title": "Bilingual Bandit",
+        "emoji": "🗣️",
+        "need": 2,
+        "problemIds": [
+          "climbing-stairs",
+          "min-cost-climbing-stairs",
+          "house-robber",
+          "house-robber-ii",
+          "longest-palindromic-substring",
+          "palindromic-substrings",
+          "decode-ways",
+          "coin-change",
+          "max-product-subarray",
+          "word-break",
+          "longest-increasing-subsequence",
+          "partition-equal-subset-sum"
+        ],
+        "text": "Clear 2 levels here in both Python and JavaScript.",
+        "coins": 59,
+        "xp": 50
+      },
+      {
+        "id": "dp-volcano:flawless",
+        "kind": "clean",
+        "title": "Flawless Boss",
+        "emoji": "👑",
+        "need": 1,
+        "problemIds": [
+          "partition-equal-subset-sum"
+        ],
+        "text": "Beat The Memo Golem on your first submit.",
+        "coins": 108,
+        "xp": 80
+      }
+    ]
   },
   {
-    "id": "sliding-window-shallows",
-    "name": "Sliding Window Shallows",
-    "emoji": "🪟",
-    "problemIds": [
-      "max-average-subarray",
-      "longest-repeating-replacement",
-      "permutation-in-string",
-      "min-size-subarray-sum"
-    ],
-    "bossId": "sliding-window-maximum"
-  },
-  {
-    "id": "binary-search-billabong",
-    "name": "Binary Search Billabong",
-    "emoji": "🔍",
-    "problemIds": [
-      "binary-search",
-      "search-2d-matrix",
-      "koko-bananas",
-      "search-rotated"
-    ],
-    "bossId": "median-two-sorted"
-  },
-  {
-    "id": "linked-list-lagoon",
-    "name": "Linked List Lagoon",
-    "emoji": "🔗",
-    "problemIds": [
-      "reverse-linked-list",
-      "merge-two-sorted-lists",
-      "remove-nth-from-end",
-      "add-two-numbers"
-    ],
-    "bossId": "merge-k-sorted-lists"
-  },
-  {
-    "id": "termite-mound-heaps",
-    "name": "Termite Mound Heaps",
-    "emoji": "🐜",
-    "problemIds": [
-      "last-stone-weight",
-      "kth-largest-element",
-      "k-closest-points",
-      "task-scheduler"
-    ],
-    "bossId": "find-median-stream"
-  },
-  {
-    "id": "bush-track-backtracking",
-    "name": "Bush Track Backtracking",
-    "emoji": "🥾",
-    "problemIds": [
-      "subsets",
-      "permutations",
-      "combination-sum",
-      "letter-combinations"
-    ],
-    "bossId": "n-queens"
-  },
-  {
-    "id": "katherine-gorge-greedy",
-    "name": "Katherine Gorge Greedy",
-    "emoji": "🏞️",
-    "problemIds": [
-      "jump-game",
-      "gas-station",
-      "partition-labels",
-      "jump-game-ii"
-    ],
-    "bossId": "candy"
-  },
-  {
-    "id": "tiwi-interval-islands",
-    "name": "Tiwi Interval Islands",
-    "emoji": "🏝️",
-    "problemIds": [
-      "meeting-rooms",
-      "insert-interval",
-      "non-overlapping-intervals",
-      "meeting-rooms-ii"
-    ],
-    "bossId": "min-interval-each-query"
-  },
-  {
-    "id": "cattle-station-strings",
-    "name": "Cattle Station Strings",
-    "emoji": "🐄",
-    "problemIds": [
-      "longest-common-prefix",
-      "reverse-words",
-      "implement-trie",
-      "word-search"
-    ],
-    "bossId": "word-search-ii"
-  },
-  {
-    "id": "arnhem-advanced-graphs",
-    "name": "Arnhem Advanced Graphs",
-    "emoji": "🗺️",
-    "problemIds": [
-      "network-delay-time",
-      "cheapest-flights",
-      "min-cost-connect-points",
-      "course-schedule-ii"
-    ],
-    "bossId": "swim-in-rising-water"
-  },
-  {
-    "id": "kakadu-grid-dp",
-    "name": "Kakadu Grid DP",
-    "emoji": "🦘",
+    "id": "grid-gorge",
+    "name": "Grid Gorge",
+    "emoji": "🧮",
+    "topic": "2d-dp",
+    "biome": "escarpment",
+    "tagline": "Two dimensions of choices, one optimal path.",
+    "bossName": "The Matrix Monarch",
     "problemIds": [
       "unique-paths",
       "longest-common-subsequence",
+      "stock-with-cooldown",
       "coin-change-ii",
-      "target-sum"
+      "target-sum",
+      "interleaving-string",
+      "longest-increasing-path",
+      "distinct-subsequences",
+      "edit-distance",
+      "burst-balloons"
     ],
-    "bossId": "burst-balloons"
+    "bossId": "regex-matching",
+    "bonusIds": [],
+    "sideQuests": [
+      {
+        "id": "grid-gorge:speed",
+        "kind": "speed",
+        "title": "Speedrunner",
+        "emoji": "⚡",
+        "need": 1,
+        "problemIds": [
+          "unique-paths",
+          "longest-common-subsequence",
+          "stock-with-cooldown",
+          "coin-change-ii",
+          "target-sum",
+          "interleaving-string",
+          "longest-increasing-path",
+          "distinct-subsequences",
+          "edit-distance",
+          "burst-balloons",
+          "regex-matching"
+        ],
+        "text": "Clear a level here within 10 minutes of opening it.",
+        "coins": 51,
+        "xp": 40
+      },
+      {
+        "id": "grid-gorge:clean",
+        "kind": "clean",
+        "title": "First-Try Hero",
+        "emoji": "✨",
+        "need": 2,
+        "problemIds": [
+          "unique-paths",
+          "longest-common-subsequence",
+          "stock-with-cooldown",
+          "coin-change-ii",
+          "target-sum",
+          "interleaving-string",
+          "longest-increasing-path",
+          "distinct-subsequences",
+          "edit-distance",
+          "burst-balloons",
+          "regex-matching"
+        ],
+        "text": "Clear 2 levels here on your very first submit.",
+        "coins": 56,
+        "xp": 40
+      },
+      {
+        "id": "grid-gorge:polyglot",
+        "kind": "polyglot",
+        "title": "Bilingual Bandit",
+        "emoji": "🗣️",
+        "need": 2,
+        "problemIds": [
+          "unique-paths",
+          "longest-common-subsequence",
+          "stock-with-cooldown",
+          "coin-change-ii",
+          "target-sum",
+          "interleaving-string",
+          "longest-increasing-path",
+          "distinct-subsequences",
+          "edit-distance",
+          "burst-balloons",
+          "regex-matching"
+        ],
+        "text": "Clear 2 levels here in both Python and JavaScript.",
+        "coins": 61,
+        "xp": 50
+      },
+      {
+        "id": "grid-gorge:flawless",
+        "kind": "clean",
+        "title": "Flawless Boss",
+        "emoji": "👑",
+        "need": 1,
+        "problemIds": [
+          "regex-matching"
+        ],
+        "text": "Beat The Matrix Monarch on your first submit.",
+        "coins": 112,
+        "xp": 80
+      }
+    ]
+  },
+  {
+    "id": "greedy-gorge",
+    "name": "Greedy Gorge",
+    "emoji": "🍯",
+    "topic": "greedy",
+    "biome": "grassland",
+    "tagline": "Grab the best now, and prove it was right.",
+    "bossName": "The Greed Goblin",
+    "problemIds": [
+      "maximum-subarray",
+      "jump-game",
+      "jump-game-ii",
+      "gas-station",
+      "hand-of-straights",
+      "merge-triplets",
+      "partition-labels"
+    ],
+    "bossId": "valid-parenthesis-string",
+    "bonusIds": [
+      "candy"
+    ],
+    "sideQuests": [
+      {
+        "id": "greedy-gorge:bonus",
+        "kind": "bonus",
+        "title": "Treasure Hunt",
+        "emoji": "❓",
+        "need": 1,
+        "problemIds": [
+          "candy"
+        ],
+        "text": "Crack 1 ? block in Greedy Gorge.",
+        "coins": 53,
+        "xp": 40
+      },
+      {
+        "id": "greedy-gorge:clean",
+        "kind": "clean",
+        "title": "First-Try Hero",
+        "emoji": "✨",
+        "need": 2,
+        "problemIds": [
+          "maximum-subarray",
+          "jump-game",
+          "jump-game-ii",
+          "gas-station",
+          "hand-of-straights",
+          "merge-triplets",
+          "partition-labels",
+          "valid-parenthesis-string"
+        ],
+        "text": "Clear 2 levels here on your very first submit.",
+        "coins": 58,
+        "xp": 40
+      },
+      {
+        "id": "greedy-gorge:polyglot",
+        "kind": "polyglot",
+        "title": "Bilingual Bandit",
+        "emoji": "🗣️",
+        "need": 2,
+        "problemIds": [
+          "maximum-subarray",
+          "jump-game",
+          "jump-game-ii",
+          "gas-station",
+          "hand-of-straights",
+          "merge-triplets",
+          "partition-labels",
+          "valid-parenthesis-string"
+        ],
+        "text": "Clear 2 levels here in both Python and JavaScript.",
+        "coins": 63,
+        "xp": 50
+      },
+      {
+        "id": "greedy-gorge:flawless",
+        "kind": "clean",
+        "title": "Flawless Boss",
+        "emoji": "👑",
+        "need": 1,
+        "problemIds": [
+          "valid-parenthesis-string"
+        ],
+        "text": "Beat The Greed Goblin on your first submit.",
+        "coins": 116,
+        "xp": 80
+      }
+    ]
+  },
+  {
+    "id": "interval-islands",
+    "name": "Interval Islands",
+    "emoji": "🏝️",
+    "topic": "intervals",
+    "biome": "mudflat",
+    "tagline": "Tides that start and end, merge and part.",
+    "bossName": "The Overlap Overlord",
+    "problemIds": [
+      "insert-interval",
+      "merge-intervals",
+      "non-overlapping-intervals",
+      "meeting-rooms",
+      "meeting-rooms-ii"
+    ],
+    "bossId": "min-interval-each-query",
+    "bonusIds": [],
+    "sideQuests": [
+      {
+        "id": "interval-islands:speed",
+        "kind": "speed",
+        "title": "Speedrunner",
+        "emoji": "⚡",
+        "need": 1,
+        "problemIds": [
+          "insert-interval",
+          "merge-intervals",
+          "non-overlapping-intervals",
+          "meeting-rooms",
+          "meeting-rooms-ii",
+          "min-interval-each-query"
+        ],
+        "text": "Clear a level here within 10 minutes of opening it.",
+        "coins": 55,
+        "xp": 40
+      },
+      {
+        "id": "interval-islands:clean",
+        "kind": "clean",
+        "title": "First-Try Hero",
+        "emoji": "✨",
+        "need": 2,
+        "problemIds": [
+          "insert-interval",
+          "merge-intervals",
+          "non-overlapping-intervals",
+          "meeting-rooms",
+          "meeting-rooms-ii",
+          "min-interval-each-query"
+        ],
+        "text": "Clear 2 levels here on your very first submit.",
+        "coins": 60,
+        "xp": 40
+      },
+      {
+        "id": "interval-islands:polyglot",
+        "kind": "polyglot",
+        "title": "Bilingual Bandit",
+        "emoji": "🗣️",
+        "need": 2,
+        "problemIds": [
+          "insert-interval",
+          "merge-intervals",
+          "non-overlapping-intervals",
+          "meeting-rooms",
+          "meeting-rooms-ii",
+          "min-interval-each-query"
+        ],
+        "text": "Clear 2 levels here in both Python and JavaScript.",
+        "coins": 65,
+        "xp": 50
+      },
+      {
+        "id": "interval-islands:flawless",
+        "kind": "clean",
+        "title": "Flawless Boss",
+        "emoji": "👑",
+        "need": 1,
+        "problemIds": [
+          "min-interval-each-query"
+        ],
+        "text": "Beat The Overlap Overlord on your first submit.",
+        "coins": 120,
+        "xp": 80
+      }
+    ]
   },
   {
     "id": "mangrove-maths",
     "name": "Mangrove Maths",
-    "emoji": "🌿",
+    "emoji": "📐",
+    "topic": "math-geometry",
+    "biome": "rainforest",
+    "tagline": "Spirals, squares and stubborn digits.",
+    "bossName": "The Polygon Paradox",
     "problemIds": [
-      "happy-number",
-      "counting-bits",
       "rotate-image",
+      "spiral-matrix",
+      "set-matrix-zeroes",
+      "happy-number",
+      "plus-one",
+      "pow-x-n",
       "multiply-strings"
     ],
-    "bossId": "max-points-on-a-line"
+    "bossId": "detect-squares",
+    "bonusIds": [
+      "fizz-buzz",
+      "palindrome-number",
+      "roman-to-integer",
+      "max-points-on-a-line"
+    ],
+    "sideQuests": [
+      {
+        "id": "mangrove-maths:bonus",
+        "kind": "bonus",
+        "title": "Treasure Hunt",
+        "emoji": "❓",
+        "need": 2,
+        "problemIds": [
+          "fizz-buzz",
+          "palindrome-number",
+          "roman-to-integer",
+          "max-points-on-a-line"
+        ],
+        "text": "Crack 2 ? blocks in Mangrove Maths.",
+        "coins": 57,
+        "xp": 40
+      },
+      {
+        "id": "mangrove-maths:clean",
+        "kind": "clean",
+        "title": "First-Try Hero",
+        "emoji": "✨",
+        "need": 2,
+        "problemIds": [
+          "rotate-image",
+          "spiral-matrix",
+          "set-matrix-zeroes",
+          "happy-number",
+          "plus-one",
+          "pow-x-n",
+          "multiply-strings",
+          "detect-squares"
+        ],
+        "text": "Clear 2 levels here on your very first submit.",
+        "coins": 62,
+        "xp": 40
+      },
+      {
+        "id": "mangrove-maths:polyglot",
+        "kind": "polyglot",
+        "title": "Bilingual Bandit",
+        "emoji": "🗣️",
+        "need": 2,
+        "problemIds": [
+          "rotate-image",
+          "spiral-matrix",
+          "set-matrix-zeroes",
+          "happy-number",
+          "plus-one",
+          "pow-x-n",
+          "multiply-strings",
+          "detect-squares"
+        ],
+        "text": "Clear 2 levels here in both Python and JavaScript.",
+        "coins": 67,
+        "xp": 50
+      },
+      {
+        "id": "mangrove-maths:flawless",
+        "kind": "clean",
+        "title": "Flawless Boss",
+        "emoji": "👑",
+        "need": 1,
+        "problemIds": [
+          "detect-squares"
+        ],
+        "text": "Beat The Polygon Paradox on your first submit.",
+        "coins": 124,
+        "xp": 80
+      }
+    ]
+  },
+  {
+    "id": "bitwise-bay",
+    "name": "Bitwise Bay",
+    "emoji": "🔢",
+    "topic": "bit-manipulation",
+    "biome": "estuary",
+    "tagline": "XOR the waves, mask the tide.",
+    "bossName": "The Bit Flipper",
+    "problemIds": [
+      "single-number",
+      "number-of-1-bits",
+      "counting-bits",
+      "reverse-bits",
+      "missing-number",
+      "sum-of-two-integers"
+    ],
+    "bossId": "reverse-integer",
+    "bonusIds": [],
+    "sideQuests": [
+      {
+        "id": "bitwise-bay:speed",
+        "kind": "speed",
+        "title": "Speedrunner",
+        "emoji": "⚡",
+        "need": 1,
+        "problemIds": [
+          "single-number",
+          "number-of-1-bits",
+          "counting-bits",
+          "reverse-bits",
+          "missing-number",
+          "sum-of-two-integers",
+          "reverse-integer"
+        ],
+        "text": "Clear a level here within 10 minutes of opening it.",
+        "coins": 59,
+        "xp": 40
+      },
+      {
+        "id": "bitwise-bay:clean",
+        "kind": "clean",
+        "title": "First-Try Hero",
+        "emoji": "✨",
+        "need": 2,
+        "problemIds": [
+          "single-number",
+          "number-of-1-bits",
+          "counting-bits",
+          "reverse-bits",
+          "missing-number",
+          "sum-of-two-integers",
+          "reverse-integer"
+        ],
+        "text": "Clear 2 levels here on your very first submit.",
+        "coins": 64,
+        "xp": 40
+      },
+      {
+        "id": "bitwise-bay:polyglot",
+        "kind": "polyglot",
+        "title": "Bilingual Bandit",
+        "emoji": "🗣️",
+        "need": 2,
+        "problemIds": [
+          "single-number",
+          "number-of-1-bits",
+          "counting-bits",
+          "reverse-bits",
+          "missing-number",
+          "sum-of-two-integers",
+          "reverse-integer"
+        ],
+        "text": "Clear 2 levels here in both Python and JavaScript.",
+        "coins": 69,
+        "xp": 50
+      },
+      {
+        "id": "bitwise-bay:flawless",
+        "kind": "clean",
+        "title": "Flawless Boss",
+        "emoji": "👑",
+        "need": 1,
+        "problemIds": [
+          "reverse-integer"
+        ],
+        "text": "Beat The Bit Flipper on your first submit.",
+        "coins": 128,
+        "xp": 80
+      }
+    ]
   }
 ]

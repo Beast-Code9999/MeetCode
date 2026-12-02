@@ -19,9 +19,9 @@ interface Item {
 }
 
 const PRIMARY: Item[] = [
-  { to: '/', label: 'Billabong', icon: 'trophy', end: true },
+  { to: '/', label: 'Quests', icon: 'map', end: true },
+  { to: '/leaderboard', label: 'Leaderboard', icon: 'trophy' },
   { to: '/problems', label: 'Problems', icon: 'puzzle' },
-  { to: '/quests', label: 'Quests', icon: 'map' },
   { to: '/chat', label: 'Chat', icon: 'chat' },
   { to: '/meet', label: 'Meet', icon: 'megaphone' },
 ]

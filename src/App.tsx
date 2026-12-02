@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react'
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { AuthProvider } from './components/AuthProvider'
 import { CosmeticsProvider } from './components/CosmeticsProvider'
 import { ThemeSync } from './components/ThemeSync'
@@ -15,7 +15,7 @@ import { Spinner } from './components/ui'
 import { useAuth } from './hooks/useAuth'
 import { isPlaceholderHandle } from './lib/guest'
 import { supabaseConfigured } from './lib/supabase'
-import Home from './pages/Home'
+import QuestHome from './pages/QuestHome'
 import Login from './pages/Login'
 import Onboarding from './pages/Onboarding'
 import ClaimHandle from './pages/ClaimHandle'
@@ -25,7 +25,7 @@ const ProblemPage = lazy(() => import('./pages/Problem'))
 const Duel = lazy(() => import('./pages/Duel'))
 const ArenaList = lazy(() => import('./pages/ArenaList'))
 const ArenaLive = lazy(() => import('./pages/ArenaLive'))
-const Quests = lazy(() => import('./pages/Quests'))
+const Leaderboard = lazy(() => import('./pages/Leaderboard'))
 const Pass = lazy(() => import('./pages/Pass'))
 const Shop = lazy(() => import('./pages/Shop'))
 const Profile = lazy(() => import('./pages/Profile'))
@@ -57,13 +57,14 @@ function Gate() {
                 <Navbar />
                 <Suspense fallback={<Spinner />}>
                   <Routes>
-                    <Route path="/" element={<Home />} />
+                    <Route path="/" element={<QuestHome />} />
+                    <Route path="/leaderboard" element={<Leaderboard />} />
                     <Route path="/problems" element={<Problems />} />
                     <Route path="/problem/:id" element={<ProblemPage />} />
                     <Route path="/duel/:id" element={<MembersOnly what="duel your mates"><Duel /></MembersOnly>} />
                     <Route path="/arena" element={<MembersOnly what="enter the Battle Royale"><ArenaList /></MembersOnly>} />
                     <Route path="/arena/:id" element={<MembersOnly what="enter the Battle Royale"><ArenaLive /></MembersOnly>} />
-                    <Route path="/quests" element={<Quests />} />
+                    <Route path="/quests" element={<Navigate to="/" replace />} />
                     <Route path="/pass" element={<Pass />} />
                     <Route path="/shop" element={<Shop />} />
                     <Route path="/profile/:username" element={<Profile />} />

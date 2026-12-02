@@ -259,14 +259,50 @@ begin
     perform public.expire_bounties();
     assert pg_temp.mp(u3) = v_before + 50 and (select status from public.bounties where id = v_bounty) = 'expired', 'refund';
 
-    -- ── §14 quests: finish Arrays Cave with the boss (Hard × 1.5 base)
-    insert into public.solves (user_id, problem_id) select u3, unnest(problem_ids) from public.quests where id = 'arrays-cave'
+    -- ── §14/§28 quests: clear Twin Rivers' levels, then beat its boss (Hard × 1.5 base)
+    insert into public.solves (user_id, problem_id) select u3, unnest(problem_ids) from public.quests where id = 'twin-rivers'
     on conflict do nothing;
     perform pg_temp.act(u3);
-    r := public.submit_result('first-missing-positive', 'python', 'def first_missing_positive(n): ...', true, 7, 7, 1);
+    r := public.submit_result('trapping-rain-water', 'python', 'def trap(h): ...', true, 7, 7, 1);
     assert r -> 'breakdown' -> 0 ->> 'value' = '120', format('boss base 120: %s', r);
-    assert r -> 'quests_completed' ? 'arrays-cave', format('quest complete %s', r);
-    assert exists (select 1 from public.badges where user_id = u3 and badge = 'quest:arrays-cave'), 'quest badge';
+    assert r -> 'quests_completed' ? 'twin-rivers', format('quest complete %s', r);
+    assert exists (select 1 from public.badges where user_id = u3 and badge = 'quest:twin-rivers'), 'quest badge';
+    assert not exists (select 1 from public.quests where id = 'arrays-cave'), 'old quests are retired';
+
+    -- ── §28.4 side quests: proven from real submissions, paid once
+    perform pg_temp.act(u3);
+    failed := false;
+    begin perform public.claim_side_quest('binary-billabong:clean'); exception when others then failed := true; end;
+    assert failed, 'cannot claim a side quest before doing it';
+    insert into public.submissions (user_id, problem_id, language, code, passed, tests_passed, tests_total, code_length, created_at) values
+      (u3, 'binary-search', 'python', 'x', true, 6, 6, 1, now() - interval '3 hours'),
+      (u3, 'search-2d-matrix', 'python', 'x', false, 1, 6, 1, now() - interval '3 hours'),
+      (u3, 'search-2d-matrix', 'python', 'x', true, 6, 6, 1, now() - interval '2 hours'),
+      (u3, 'koko-bananas', 'javascript', 'x', true, 6, 6, 1, now() - interval '2 hours');
+    assert (public.my_side_quests() -> 'binary-billabong:clean' ->> 'progress')::int = 2, format('first-try count %s', public.my_side_quests() -> 'binary-billabong:clean');
+    v_before := pg_temp.coins(u3);
+    r := public.claim_side_quest('binary-billabong:clean');
+    assert pg_temp.coins(u3) = v_before + (r ->> 'coins')::int and (r ->> 'coins')::int > 0, 'side quest pays coins';
+    assert (public.my_side_quests() -> 'binary-billabong:clean' ->> 'claimed')::bool, 'claim recorded';
+    failed := false;
+    begin perform public.claim_side_quest('binary-billabong:clean'); exception when others then failed := true; end;
+    assert failed, 'a side quest pays only once';
+    insert into public.submissions (user_id, problem_id, language, code, passed, tests_passed, tests_total, code_length) values
+      (u3, 'binary-search', 'javascript', 'x', true, 6, 6, 1);
+    assert (public.my_side_quests() -> 'binary-billabong:polyglot' ->> 'progress')::int = 1, 'polyglot counts problems passed in both languages';
+    insert into public.problem_opens (user_id, problem_id, opened_at) values (u3, 'task-scheduler', now() - interval '25 minutes'), (u3, 'last-stone-weight', now() - interval '5 minutes')
+      on conflict (user_id, problem_id) do update set opened_at = excluded.opened_at;
+    insert into public.submissions (user_id, problem_id, language, code, passed, tests_passed, tests_total, code_length) values
+      (u3, 'task-scheduler', 'python', 'x', true, 6, 6, 1);
+    assert (public.my_side_quests() -> 'heap-mounds:speed' ->> 'progress')::int = 0, 'a 25-minute solve is not a speedrun';
+    insert into public.submissions (user_id, problem_id, language, code, passed, tests_passed, tests_total, code_length) values
+      (u3, 'last-stone-weight', 'python', 'x', true, 6, 6, 1);
+    assert (public.my_side_quests() -> 'heap-mounds:speed' ->> 'progress')::int = 1, 'speedrun within 10 minutes of opening';
+    perform public.claim_side_quest('heap-mounds:speed');
+    failed := false;
+    begin perform public.claim_side_quest('nope'); exception when others then failed := true; end;
+    assert failed, 'unknown side quest';
+    perform pg_temp.unthrottle(u3);
     perform pg_temp.unthrottle(u3);
 
     -- ── §17 group goal + §6 season close (current week, for the test)

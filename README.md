@@ -4,7 +4,8 @@ Hatch your own Top End critter (croc, wallaby, kookaburra, frill-neck, frog, bar
 solve problems to evolve it, duel your mates, race in Meet rooms and trash-talk in Swamp Chat.
 Not ready to sign up? **Just let me play (guest)** hatches a critter straight away; guests play solo, stay
 invisible to everyone else, and keep every point when they sign up (SPEC §25).
-The rules live in [SPEC.md](SPEC.md) (§24 covers the critters, the social layer and the look & feel; §26 the
+The home page is the **quest map**: 18 Mario-style worlds that walk you through the NeetCode 150, squashing a
+Bug per problem and a boss per world (SPEC §28). The rules live in [SPEC.md](SPEC.md) (§24 covers the critters, the social layer and the look & feel; §26 the
 living sky, critter homes and app themes).
 
 ## Run it locally (recommended for testing)

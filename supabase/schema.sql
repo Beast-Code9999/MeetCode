@@ -300,6 +300,24 @@ create table if not exists public.quests (
   boss_id text not null
 );
 
+-- §28.4 Side quests: optional challenges in each world (generated from problems/quests.json).
+create table if not exists public.side_quests (
+  id text primary key,
+  world text not null,
+  kind text not null check (kind in ('bonus', 'clean', 'polyglot', 'speed')),
+  title text not null,
+  need int not null check (need > 0),
+  problem_ids text[] not null,
+  coins int not null,
+  xp int not null
+);
+create table if not exists public.side_quest_claims (
+  user_id uuid not null references public.profiles (id) on delete cascade,
+  side_quest_id text not null,
+  claimed_at timestamptz not null default now(),
+  primary key (user_id, side_quest_id)
+);
+
 create table if not exists public.cosmetics (
   id text primary key,
   type text not null,
@@ -492,7 +510,7 @@ begin
     'discord_queue', 'duels', 'bounties', 'crowns', 'powerup_inventory', 'powerup_uses', 'hint_unlocks', 'badges',
     'solution_reactions', 'season_results', 'quests_progress', 'quests', 'cosmetics', 'user_cosmetics', 'pass_claims',
     'group_goals', 'arenas', 'arena_players', 'arena_rounds', 'chat_messages', 'chat_reactions', 'comments',
-    'social_actions', 'mission_claims']
+    'social_actions', 'mission_claims', 'side_quests', 'side_quest_claims']
   loop
     execute format('alter table public.%I enable row level security', t);
   end loop;
@@ -511,7 +529,7 @@ declare t text;
 begin
   foreach t in array array['problems_meta', 'daily_problems', 'feed_events',
     'feed_reactions', 'bounties', 'crowns', 'solution_reactions', 'season_results',
-    'quests', 'cosmetics', 'group_goals', 'arenas', 'arena_players', 'arena_rounds']
+    'quests', 'cosmetics', 'group_goals', 'arenas', 'arena_players', 'arena_rounds', 'side_quests']
   loop
     perform pg_temp.policy(t || ' readable', t, 'for select to authenticated using (true)');
   end loop;
@@ -537,7 +555,7 @@ do $$
 declare t text;
 begin
   foreach t in array array['problem_opens', 'xp_events', 'coin_events', 'mystery_boxes', 'notifications',
-    'powerup_inventory', 'hint_unlocks', 'pass_claims', 'mission_claims']
+    'powerup_inventory', 'hint_unlocks', 'pass_claims', 'mission_claims', 'side_quest_claims']
   loop
     perform pg_temp.policy(t || ' read own', t, 'for select to authenticated using (user_id = (select auth.uid()))');
   end loop;

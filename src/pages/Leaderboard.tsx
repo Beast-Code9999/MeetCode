@@ -40,7 +40,8 @@ interface Snapshot {
   moves: Record<string, number>
 }
 
-export default function Home() {
+/** The full leaderboard, podium, bounties, group goal and the swamp feed (SPEC §28: no longer the home page). */
+export default function Leaderboard() {
   const { profile, isGuest } = useAuth()
   const { rows, byId, loading } = useLeaderboard()
   const solves = useSolves(profile?.mp)

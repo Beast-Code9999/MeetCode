@@ -2015,6 +2015,49 @@ begin
 end;
 $$;
 
+-- §28.4 Side quests: progress is always computed from real submissions (never trusted from the client).
+create or replace function public.side_quest_progress(p_user uuid, p_kind text, p_ids text[])
+returns int language sql stable security definer set search_path = '' as $$
+  select case p_kind
+    when 'bonus' then (select count(*) from public.solves where user_id = p_user and problem_id = any(p_ids))
+    -- your very first submit on the problem passed
+    when 'clean' then (select count(*) from (
+        select distinct on (problem_id) passed from public.submissions
+        where user_id = p_user and problem_id = any(p_ids) order by problem_id, created_at) f where f.passed)
+    when 'polyglot' then (select count(*) from (
+        select problem_id from public.submissions where user_id = p_user and passed and problem_id = any(p_ids)
+        group by problem_id having count(distinct language) = 2) b)
+    when 'speed' then (select count(*) from public.problem_opens o
+        where o.user_id = p_user and o.problem_id = any(p_ids) and exists (
+          select 1 from public.submissions s where s.user_id = p_user and s.problem_id = o.problem_id and s.passed
+            and s.created_at <= o.opened_at + interval '10 minutes'))
+    else 0 end::int;
+$$;
+
+create or replace function public.my_side_quests()
+returns jsonb language sql stable security definer set search_path = '' as $$
+  select coalesce(jsonb_object_agg(q.id, jsonb_build_object(
+      'progress', least(q.need, public.side_quest_progress(auth.uid(), q.kind, q.problem_ids)),
+      'claimed', exists (select 1 from public.side_quest_claims c where c.user_id = auth.uid() and c.side_quest_id = q.id))), '{}'::jsonb)
+  from public.side_quests q;
+$$;
+
+create or replace function public.claim_side_quest(p_id text)
+returns jsonb language plpgsql security definer set search_path = '' as $$
+declare v_uid uuid := auth.uid(); q record;
+begin
+  if v_uid is null then raise exception 'Not authenticated'; end if;
+  select * into q from public.side_quests where id = p_id;
+  if not found then raise exception 'Unknown side quest'; end if;
+  if public.side_quest_progress(v_uid, q.kind, q.problem_ids) < q.need then raise exception 'Not done yet: %', q.title; end if;
+  insert into public.side_quest_claims (user_id, side_quest_id) values (v_uid, p_id) on conflict do nothing;
+  if not found then raise exception 'Already claimed'; end if;
+  perform public.award_coins(v_uid, q.coins, 'side_quest');
+  perform public.award_xp(v_uid, q.xp, 'side_quest');
+  return jsonb_build_object('coins', q.coins, 'xp', q.xp);
+end;
+$$;
+
 -- 🧰 The croc chest: unlocked by claiming all three missions.
 create or replace function public.claim_chest()
 returns jsonb language plpgsql security definer set search_path = '' as $$
@@ -2145,6 +2188,7 @@ grant execute on function
   public.set_croc(text, text), public.set_critter(text, text, text), public.set_status(text), public.send_chat(text, text, text, bigint), public.delete_chat(bigint),
   public.post_comment(text, text, text), public.delete_comment(bigint), public.hype(uuid, text), public.nudge(uuid),
   public.get_missions(), public.claim_mission(text), public.claim_chest(), public.buy_cosmetic(text),
+  public.my_side_quests(), public.claim_side_quest(text),
   public.get_profile_extras(uuid, int), public.get_bugle(date)
 to authenticated;
 

@@ -831,3 +831,64 @@ Almost interview-ready → FAANG ready.
 
 **Phase 10: Interview-grade problems**, everything in §27. ✅ Done when: every problem verifies, the 150 core
 problems match NeetCode's topic counts, and a player can follow the roadmap from their first Easy to the last Hard.
+
+## 28. Quest worlds: the home page 🗺️ (added 2026-12-02)
+Quests are the main event: the home page (`/`) is a Super Mario-style world map of the roadmap (§27), and the
+leaderboard moves to a side panel (full board, podium, bounties and feed at `/leaderboard`).
+
+### 28.1 Worlds, levels and bosses
+- **18 worlds**, one per NeetCode topic, in roadmap order: Hash Harbour ⚓, Twin Rivers 🌊, Stack Swamp 🥞,
+  Window Wetlands 🪟, Binary Billabong 🔎, Linked List Lagoon 🔗, Tree Temple 🌳, Trie Treetops 🔤, Heap Mounds ⛰️,
+  Backtrack Bush 🧭, Graph Jungle 🕸️, Pathfinder Plateau 🗺️, DP Volcano 🌋, Grid Gorge 🧮, Greedy Gorge 🍯,
+  Interval Islands 🏝️, Mangrove Maths 📐, Bitwise Bay 🔢 (`problems/quests.json`).
+- **Levels** are the world's NeetCode 150 problems in order; each opens when the one before is cleared.
+- **The boss** is the world's hardest problem (base MP ×1.5), guarded by a named boss (The Collision King, Rootkit,
+  Dijkstra's Daemon…). It opens once every level is cleared.
+- **Worlds branch like the roadmap:** a world opens when every world it builds on is conquered (beating Hash
+  Harbour opens Twin Rivers and Stack Swamp).
+- **Bonus ? blocks** are the world's warm-ups and extras (optional).
+- Conquering a world (all levels + boss) still pays 200 XP, 50 coins and the world's badge (`check_quests`).
+  `problems_meta.sql` retires old quests and re-checks progress against the new worlds.
+
+### 28.2 Enemies: Bugs
+Players are animals, so the enemies are **Bugs**: glitchy gremlins from bad code (Off-by-One Imp, Null Pointer
+Wisp, Heisenbug, Merge Conflict…). Hand-drawn body plans with per-level seeded spots, neon colours per world; two
+frames swapped by CSS plus an occasional glitch flicker; bosses are big, horned and crowned (`src/lib/bugs.ts`).
+Locked levels show the Bug as a shadow.
+
+### 28.3 The map and the victory march
+- Chomp introduces quests on the first visit (typewriter dialogue; "How do quests work?" replays it).
+- World strip (all 18, conquered 👑 / open / locked), then the world map: themed title card, snaking trail,
+  a Bug on every level, boss lair, ? blocks, and your critter standing at your current level.
+- Tapping a level shows its card: level code (1-3), problem, difficulty, the Bug guarding it and **Fight!**
+- **Coming back after a solve:** the map remembers what you have already seen (per device). New kills replay in
+  order: your critter walks over, chomps, the Bug flashes and bursts into pixels ("SQUASHED!"), the trail turns
+  gold, your critter walks to the next level and it pops open ("NEW!"). Bosses take three hits with an HP bar and
+  screen shake, then **WORLD CLEAR!** with confetti, the rewards and the worlds that just opened; **Onward!** flies
+  you there. A binge of solves replays only the last few.
+- Cheap by design: one SVG per sprite, CSS frame swaps, Framer Motion only for moves; reduced motion skips
+  straight to the result.
+
+### 28.4 The journey, side quests and victory (update)
+- **One long vertical journey** (Duolingo-style): all 18 worlds stacked top to bottom, each a different place:
+  its own ground, trail, landscape feature (river, lava flow, open sea with islands, glowing grid), hand-drawn
+  pixel props recoloured per world (palms, gums, ruins, totems, termite mounds, crystals, lanterns, boats…),
+  big landmarks at the edges and ambient life (fireflies, bubbles, embers, falling leaves, stars, dust, clouds,
+  binary rain, coins, sparkles, waves) (`src/lib/worldThemes.ts`, `src/lib/props.ts`). Worlds are joined by a
+  **warp gate** after each boss. A sticky world strip follows your scroll; 📍 Me jumps back to your critter.
+  Offscreen worlds skip rendering (`content-visibility`), so the long page stays light.
+- **Victory screen:** clearing a quest level for the first time plays the fight full-screen on the world's
+  scenery (face-off → chomp → the Bug bursts → VICTORY! / BOSS DEFEATED! with MP, coins, XP, streak), then
+  **March on** opens the map, where the Bug pops and your critter walks on to the next level with the camera
+  following. After a boss it walks into the warp gate, WORLD CLEAR plays, and **Warp onward!** carries you to
+  the next world.
+- **Main quests** are the levels and bosses (the NeetCode 150 path). **Side quests** are 4 optional challenges
+  per world (72 in all), shown as 🧰 chests on little side paths:
+  Treasure Hunt (crack its ? blocks) or Speedrunner (a level within 10 minutes of opening it), First-Try Hero
+  (levels cleared on your first submit), Bilingual Bandit (levels passed in both Python and JavaScript) and
+  Flawless Boss (the boss on your first submit). Progress is computed server-side from real submissions
+  (`side_quest_progress`, `my_side_quests`); `claim_side_quest` pays coins + XP once. Coins buy hats, skins,
+  themes and power-ups in the Trading Post; XP fills the Season Pass.
+
+**Phase 11: Quest worlds**, everything in §28. ✅ Done when: the home page is the quest map, solving a level and
+returning plays the squash-and-march sequence, and beating a boss opens the next worlds.

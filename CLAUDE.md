@@ -1,8 +1,8 @@
 # MeetCode — competitive coding practice for a friend group
 
 The RANKING SYSTEM is the heart of this app. Every feature should feed into it:
-solving problems earns rating, ranks are visible everywhere, and the leaderboard
-is the home page. Make rank-ups, streaks and duels feel fun and celebratory.
+solving problems earns rating, and ranks are visible everywhere. The home page is the
+quest map (SPEC §28); the leaderboard is a side panel there and a full page at /leaderboard. Make rank-ups, streaks and duels feel fun and celebratory.
 
 ## Stack
 - React + Vite + TypeScript, Tailwind CSS, Framer Motion (animations), canvas-confetti
@@ -20,10 +20,10 @@ build phases) live in **SPEC.md**. Read it before working on any feature. Build 
 order in SPEC.md §22 and stop after each phase.
 
 ## Folder structure
-- `src/pages/` — Home/Leaderboard, Problems, Problem, Duel, Arena, Quests, Pass, Shop, Profile, Settings, Admin, Login, Chat, Meet, Bugle
+- `src/pages/` — QuestHome (the home page), Leaderboard, Problems, Problem, Duel, Arena, Pass, Shop, Profile, Settings, Admin, Login, Chat, Meet, Bugle
 - `src/components/` — UI (TierBadge, StreakFlame, EvolutionOverlay, Podium, ChatPanel...); `src/components/pixel/` — the kit (Sprite, Critter/CritterAvatar + Chomp mascot, PixelCard/Button/Bar, SwampScene)
 - `src/lib/critters.ts` (the 9 playable species), `src/lib/croc.ts` (Chomp), `src/lib/draw.ts`, `src/lib/sprites.ts` — all pixel art (preview: `node scripts/sprite-sheet.ts out.png [roo,frog]`); `src/lib/frame.ts` — rounded "modern pixel" surfaces; `src/lib/sky.ts`, `biomes.ts`, `themes.ts` — the living billabong (SPEC §26)
-- `src/runners/` — workers plus runner API (`runPython`, `runJS`); the judge is `harness.py` (Python, also used by the verifier) and `judge.ts` (JS); `src/lib/roadmap.ts` — NeetCode topic order + readiness
+- `src/runners/` — workers plus runner API (`runPython`, `runJS`); the judge is `harness.py` (Python, also used by the verifier) and `judge.ts` (JS); `src/lib/roadmap.ts` — NeetCode topic order + readiness; `src/lib/questMap.ts` + `src/lib/bugs.ts` + `src/components/quest/` — the quest worlds
 - `src/lib/` — supabase client, ranking helpers (tier from MP, etc.)
 - `problems/` — one JSON per problem (schema below)
 - `supabase/` — `schema.sql`, `functions.sql` (award_points, duel resolution, weekly reset via pg_cron)

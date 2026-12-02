@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Link, useParams, useSearchParams } from 'react-router-dom'
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
+import { AnimatePresence } from 'framer-motion'
 import { useAuth } from '../hooks/useAuth'
 import { useBounties } from '../hooks/useBounties'
 import { useCrowns } from '../hooks/useCrowns'
@@ -10,6 +11,7 @@ import { formatDuration, useNow } from '../hooks/useNow'
 import { useSolves } from '../hooks/useSolves'
 import { useToasts } from '../hooks/useToasts'
 import { useWorkspace } from '../hooks/useWorkspace'
+import { useCrocLook } from '../hooks/useEquipped'
 import { frame, PANEL_DARK } from '../lib/frame'
 import { checkModifier, type ModifierKey } from '../lib/modifiers'
 import { ProblemStatement } from '../components/ProblemStatement'
@@ -19,6 +21,8 @@ import { BASE_MP } from '../lib/ranking'
 import { play } from '../lib/sfx'
 import { supabase } from '../lib/supabase'
 import { AcBreakdown } from '../components/AcBreakdown'
+import { VictoryScreen } from '../components/quest/VictoryScreen'
+import type { SubmitResponse } from '../lib/types'
 import { Avatar } from '../components/Avatar'
 import { ChompCoach } from '../components/ChompCoach'
 import { CodeEditor } from '../components/CodeEditor'
@@ -49,6 +53,9 @@ const DIFF_TONE = { Easy: 'croc', Medium: 'mango', Hard: 'hibiscus' } as const
 
 function Workspace({ problem }: { problem: ProblemT }) {
   const { profile } = useAuth()
+  const look = useCrocLook(profile)
+  const navigate = useNavigate()
+  const [victory, setVictory] = useState<SubmitResponse | null>(null)
   const { isGuest, openSignup } = useGuest()
   const { push } = useToasts()
   const { byId } = useLeaderboard()
@@ -118,7 +125,10 @@ function Workspace({ problem }: { problem: ProblemT }) {
     if (run.passed && response) {
       setFlash((f) => f + 1)
       setSolvesVersion((v) => v + 1)
-      if (response.first_solve || response.mp_delta > 0) {
+      // §28.3 a quest level cleared for the first time: the victory screen, then march on along the map
+      const main = quest && (quest.problemIds.includes(problem.id) || quest.bossId === problem.id)
+      if (response.first_solve && main) setVictory(response)
+      else if (response.first_solve || response.mp_delta > 0) {
         setShower((s) => s + 1)
         play('chomp', 0.5)
       }
@@ -133,11 +143,14 @@ function Workspace({ problem }: { problem: ProblemT }) {
   return (
     <main className="grid gap-3 p-3 pb-24 md:pb-3 lg:h-[calc(100vh-3.5rem)] lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
       {shower > 0 && <CoinShower key={shower} seed={shower} />}
+      <AnimatePresence>
+        {victory && <VictoryScreen key="victory" problemId={problem.id} response={victory} look={look} onContinue={() => navigate(`/?victory=${problem.id}`)} onStay={() => setVictory(null)} />}
+      </AnimatePresence>
       {/* ── Left: description / solutions */}
       <PixelCard className="min-h-0 overflow-y-auto" bodyClass="pt-3">
         <div className="flex flex-wrap items-center gap-2 font-ui text-xs text-zinc-400">
           <Link to="/problems" className="hover:text-zinc-200">← Problems</Link>
-          {quest && <Link to="/quests" className="hover:text-zinc-200">· {quest.emoji} {quest.name}</Link>}
+          {quest && <Link to={`/?world=${quest.id}`} className="hover:text-zinc-200">· {quest.emoji} {quest.name}</Link>}
         </div>
         <h1 className="mt-2 font-ui text-2xl font-extrabold tracking-tight">{boss && '🐉 '}{problem.title}</h1>
         <div className="mt-2 flex flex-wrap items-center gap-1.5">
@@ -232,6 +245,7 @@ function Workspace({ problem }: { problem: ProblemT }) {
         </div>
         <PixelCard variant="dark" className="min-h-[8rem] overflow-y-auto lg:flex-[2]" bodyClass="space-y-3 pt-3 text-sm">
           {ws.result && <AcBreakdown result={ws.result} />}
+          {ws.result && quest && <PixelButton tone="mango" icon="map" to={`/?world=${quest.id}`} className="mt-2">{boss ? 'See the boss go down on the map' : 'Back to the quest map'}</PixelButton>}
           {ws.run ? <TestResults result={ws.run} problem={problem} /> : !ws.result && <p className="font-ui text-zinc-400">Run your code to see test results here.</p>}
         </PixelCard>
       </section>
