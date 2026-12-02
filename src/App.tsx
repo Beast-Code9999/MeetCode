@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { AuthProvider } from './components/AuthProvider'
 import { CosmeticsProvider } from './components/CosmeticsProvider'
+import { ThemeSync } from './components/ThemeSync'
 import { FeedProvider } from './components/FeedProvider'
 import { GuestProvider } from './components/GuestProvider'
 import { LeaderboardProvider } from './components/LeaderboardProvider'
@@ -36,6 +37,7 @@ const MeetRoom = lazy(() => import('./pages/MeetRoom'))
 const Bugle = lazy(() => import('./pages/Bugle'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 const KitPreview = import.meta.env.DEV ? lazy(() => import('./dev/KitPreview')) : null
+const SceneLab = import.meta.env.DEV ? lazy(() => import('./dev/SceneLab')) : null
 
 function Gate() {
   const { session, profile, loading } = useAuth()
@@ -46,6 +48,7 @@ function Gate() {
   if (!profile.is_guest && isPlaceholderHandle(profile.username)) return <ClaimHandle />
   return (
     <CosmeticsProvider>
+      <ThemeSync />
       <LeaderboardProvider>
         <GuestProvider>
           <FeedProvider>
@@ -100,6 +103,12 @@ export default function App() {
     return (
       <Suspense fallback={null}>
         <KitPreview />
+      </Suspense>
+    )
+  if (SceneLab && window.location.pathname === '/__scenes')
+    return (
+      <Suspense fallback={null}>
+        <SceneLab />
       </Suspense>
     )
   if (!supabaseConfigured) return <SetupNeeded />

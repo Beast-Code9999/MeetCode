@@ -64,7 +64,7 @@ export default function Onboarding() {
   }
 
   return (
-    <SwampScene className="min-h-screen" w={160} h={100} seed={11} skin={skin}>
+    <SwampScene className="min-h-screen" w={160} h={100} seed={11} skin={skin} species={species}>
       <main className="flex min-h-screen items-center justify-center p-4">
         <AnimatePresence mode="wait">
           {stage !== 'pick' ? (

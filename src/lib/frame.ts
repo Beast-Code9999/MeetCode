@@ -2,6 +2,7 @@
 // (cards, buttons, chips, bars) is crisp, rounded and readable, with a Duolingo-style 3D lip under anything
 // you can press. `retroFrame` keeps the old notched pixel border for in-world props (the Bugle, wanted posters).
 import type { CSSProperties } from 'react'
+import { accentBtn as a, surface as v } from './themes'
 
 export interface FrameColors {
   edge: string
@@ -32,7 +33,7 @@ export function frame({ edge, fill, light }: FrameColors, unit = 3, shadow?: str
 export function tile(ring: string | null | undefined, bg: string, size: number): CSSProperties {
   const glow = ring && ring !== 'transparent'
   return {
-    border: `${size >= 64 ? 3 : 2}px solid ${ring ?? '#2f4538'}`,
+    border: `${size >= 64 ? 3 : 2}px solid ${ring ?? v('tile')}`,
     borderRadius: Math.max(8, Math.round(size * 0.28)),
     backgroundColor: bg,
     boxShadow: glow ? `0 0 ${Math.round(size / 6)}px -2px ${ring}` : undefined,
@@ -69,21 +70,22 @@ export function retroFrame(colors: FrameColors, unit = 3, shadow?: string): CSSP
 }
 
 // ── named surfaces
-export const PANEL: FrameColors = { edge: '#2a3e32', fill: '#152219', light: '#1c2c22' }
-export const PANEL_DARK: FrameColors = { edge: '#233429', fill: '#0f1913', light: '#132019' }
-export const PANEL_RAISED: FrameColors = { edge: '#36503f', fill: '#1a2b21', light: '#233a2c' }
+// (CSS variables with the default colours as fallbacks, so app themes can re-hue every surface)
+export const PANEL: FrameColors = { edge: v('panel-edge'), fill: v('panel-fill'), light: v('panel-light') }
+export const PANEL_DARK: FrameColors = { edge: v('dark-edge'), fill: v('dark-fill'), light: v('dark-light') }
+export const PANEL_RAISED: FrameColors = { edge: v('raised-edge'), fill: v('raised-fill'), light: v('raised-light') }
 
 export type Tone = 'croc' | 'mango' | 'sunset' | 'hibiscus' | 'billabong' | 'stone' | 'danger' | 'ink' | 'violet'
 
 /** Button colours: face + highlight + the darker "3D" lip underneath. */
 export const TONES: Record<Tone, { face: FrameColors; lip: string; text: string }> = {
-  croc: { face: { edge: '#1f4a10', fill: '#5cc531', light: '#7fd84c', dark: '#43a01f' }, lip: '#2f7a17', text: '#0a1a07' },
+  croc: { face: { edge: a('edge'), fill: a('fill'), light: a('light'), dark: a('dark') }, lip: a('lip'), text: a('text') },
   mango: { face: { edge: '#6b4507', fill: '#ffc53d', light: '#ffdc7a', dark: '#f5a623' }, lip: '#c07d0c', text: '#2a1a02' },
   sunset: { face: { edge: '#6a2306', fill: '#ff8f4f', light: '#ffb07c', dark: '#ff6b2c' }, lip: '#c2501c', text: '#2a0c02' },
   hibiscus: { face: { edge: '#6a1236', fill: '#ff6fa8', light: '#ff96c0', dark: '#f0468a' }, lip: '#bd2f68', text: '#2a0414' },
   billabong: { face: { edge: '#0b4a43', fill: '#3fd9c8', light: '#78ecdf', dark: '#1d9a8c' }, lip: '#178a7d', text: '#03201c' },
   violet: { face: { edge: '#2d1872', fill: '#9b6bff', light: '#b590ff', dark: '#7a4ae8' }, lip: '#6038c4', text: '#ffffff' },
-  stone: { face: { edge: '#1a271f', fill: '#2f4236', light: '#3c5244', dark: '#26362c' }, lip: '#18241c', text: '#e8f1e1' },
-  ink: { face: { edge: '#0b1a0f', fill: '#15231c', light: '#1f3027', dark: '#101b15' }, lip: '#060c08', text: '#d3e2c9' },
+  stone: { face: { edge: v('stone-edge'), fill: v('stone-fill'), light: v('stone-light'), dark: v('stone-dark') }, lip: v('stone-lip'), text: v('stone-text') },
+  ink: { face: { edge: v('ink-edge'), fill: v('ink-fill'), light: v('ink-light'), dark: v('ink-dark') }, lip: v('ink-lip'), text: v('ink-text') },
   danger: { face: { edge: '#5a0f12', fill: '#ef4b3f', light: '#ff6f63', dark: '#c9332a' }, lip: '#a3271f', text: '#ffffff' },
 }

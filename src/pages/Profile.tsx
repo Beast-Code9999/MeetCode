@@ -124,7 +124,7 @@ export default function Profile() {
 
   return (
     <main className="mx-auto max-w-5xl space-y-4 p-3 pb-24 md:pb-6">
-      <SwampScene className="h-auto min-h-56" skin={look.skin} species={look.species} croc={false} seed={user.username?.length ?? 3}>
+      <SwampScene className="h-auto min-h-56" skin={look.skin} species={look.species} croc={false} seed={user.username?.length ?? 3} caption>
         <div className="flex flex-wrap items-end gap-4 p-4">
           <motion.div initial={{ x: -40, opacity: 0 }} animate={{ x: 0, opacity: 1 }}>
             <Critter species={look.species} skin={look.skin} hat={look.hat} pose="happy" scale={2.2} />

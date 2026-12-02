@@ -738,3 +738,53 @@ anonymous sign-ins; the per-IP rate limit is 30 an hour by default.
 **Phase 8: Guest mode**, everything in §25. ✅ Done when: a guest can hatch, solve and see where they'd rank
 without anyone else seeing them; every shared feature asks them to sign up; signing up with GitHub or email
 keeps every point and, after claiming a handle, puts them on the leaderboard.
+
+## 26. The living billabong 🌅 (added 2026-12-02)
+The world should feel alive: the sky follows the real clock, the Top End seasons bring their weather, every
+critter has its own home, and players can wear the app in their own colours. Scenes stay procedural pixel
+art (one SVG, CSS animations, `prefers-reduced-motion` respected), so none of this costs hosting.
+
+### 26.1 Sky, seasons & weather (`src/lib/sky.ts`)
+- **Real time, smooth:** the sky blends through night → first light → sunrise → morning → midday → arvo →
+  golden hour → sunset → twilight on the **viewer's own clock**, updating every minute. The sun arcs east to
+  west, the moon and stars come out at night, and scenery is lit to match (warm at dusk, blue at night).
+- **Darwin seasons by month:** dry (May–Sep), the build-up (Oct–Nov), the wet (Dec–Apr).
+- **Shared weather:** each 2-hour block's weather is seeded by the date, so mates see the same storm.
+  Wet: afternoon storms (rain, lightning), showers, cloud. Build-up: storms building, haze. Dry: clear skies
+  and burn-off smoke. A **rainbow** can follow rain in daylight.
+- **Wildlife:** birds by day (cockatoos in the treetops), bats at dusk, jumping fish, fireflies after dark
+  (not in the dry), the odd shooting star.
+- **Settings → Billabong sky** (per device): Real time / always dawn, day, dusk or night; weather and wildlife
+  on/off. `?hour=18.5&weather=storm&season=wet` on any page previews a sky.
+
+### 26.2 Critter homes (`src/lib/biomes.ts`)
+| Critter | Home | Features |
+|---|---|---|
+| Croc | Billabong | lily pads, reeds, mangrove shore |
+| Wallaby | Red Centre | red sand, spinifex, desert oak, a mesa |
+| Kookaburra | Gum Woodland | ghost gums, long grass, wildflowers |
+| Frill-neck | Escarpment | sandstone cliffs, waterfall, plunge pool, pandanus |
+| Frog | Monsoon Forest | vines, ferns, waterfall, lily pond |
+| Barra | Estuary | mangrove roots, a tinny, city lights after dark |
+| Mud crab | Mudflats | low tide, crab holes, scuttling crabs, shells |
+| Python | Savanna | spear grass, magnetic + cathedral termite mounds |
+| Cockatoo | Treetops | canopy, a branch to perch on |
+
+Your home is your Home banner; a profile shows *that player's* home (visiting mates). The login screen shows
+a random critter's home each visit; onboarding shows the home of the critter you're hatching.
+
+### 26.3 App themes (cosmetic type `app_theme`)
+A theme is an accent colour + a neutral hue. The client re-hues the whole palette in OKLCH, keeping every
+colour's **lightness**, so contrast stays as tuned (unit tests check every shipped theme). Points gold, tier
+colours and success green never change.
+- **Critter homes (free):** each species' colours; with nothing equipped you wear your critter's.
+- **Rank rewards (`source = 'tier'`):** Monsoon (Junior Dev), Mango Season (Code Monkey), Firefly (Bug Hunter),
+  Wizard's Robe (Algorithm Wizard), Mindil Neon (10x Engineer), Legend Gold (MeetCode Legend). Equippable once
+  you've reached the tier; equipped themes stay if you drop.
+- **Trading Post (coins):** Ochre 100, Wet Season 120, Box Jelly 150, Ghost Gum 200.
+- Picked in **Settings → App colours**; saved in `profiles.equipped.app_theme`, so it follows you across devices.
+  `set_equipped('app_theme', id)` checks free / tier / owned server-side.
+
+**Phase 9: Living billabong**, everything in §26. ✅ Done when: the home banner changes with the clock and
+the weather, every critter has its own home, and a player can switch to any unlocked theme and see the whole
+app recolour.

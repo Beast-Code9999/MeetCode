@@ -309,7 +309,7 @@ create table if not exists public.cosmetics (
 );
 alter table public.cosmetics drop constraint if exists cosmetics_type_check;
 alter table public.cosmetics add constraint cosmetics_type_check check (type in
-  ('editor_theme', 'name_color', 'profile_frame', 'avatar_border', 'rankup_sound', 'confetti', 'croc_skin', 'croc_hat'));
+  ('editor_theme', 'name_color', 'profile_frame', 'avatar_border', 'rankup_sound', 'confetti', 'croc_skin', 'croc_hat', 'app_theme'));
 
 create table if not exists public.user_cosmetics (
   user_id uuid not null references public.profiles (id) on delete cascade,
@@ -678,5 +678,25 @@ insert into public.cosmetics (id, type, name, data, source) values
   ('hat-horns', 'croc_hat', 'Devil Horns', '{"hat":"horns","price":120}', 'shop'),
   ('hat-gradcap', 'croc_hat', 'Grad Cap', '{"hat":"gradcap"}', 'pass'),
   ('hat-bucket', 'croc_hat', 'Bucket Hat', '{"hat":"bucket","price":70}', 'shop'),
-  ('hat-sunnies', 'croc_hat', 'Sunnies', '{"hat":"sunnies","price":100}', 'shop')
+  ('hat-sunnies', 'croc_hat', 'Sunnies', '{"hat":"sunnies","price":100}', 'shop'),
+  -- §26 app themes: accent + neutral hue. 'free' = any critter's home colours, 'tier' = unlocked by rank, 'shop' = coins.
+  ('app-billabong', 'app_theme', 'Billabong', '{"accent":"#5cc531","species":"croc","emoji":"🐊"}', 'free'),
+  ('app-red-centre', 'app_theme', 'Red Centre', '{"accent":"#e8642f","hue":45,"species":"roo","emoji":"🦘"}', 'free'),
+  ('app-kingfisher', 'app_theme', 'Kingfisher Blue', '{"accent":"#3fb2e8","hue":225,"species":"kooka","emoji":"🪶"}', 'free'),
+  ('app-escarpment', 'app_theme', 'Escarpment', '{"accent":"#f59a3a","hue":60,"species":"frilly","emoji":"🦎"}', 'free'),
+  ('app-rainforest', 'app_theme', 'Rainforest', '{"accent":"#2fd38a","hue":165,"species":"frog","emoji":"🐸"}', 'free'),
+  ('app-estuary', 'app_theme', 'Estuary', '{"accent":"#33d1c4","hue":200,"species":"barra","emoji":"🐟"}', 'free'),
+  ('app-mud-crab', 'app_theme', 'Mud Crab', '{"accent":"#ff6f7d","hue":10,"species":"crab","emoji":"🦀"}', 'free'),
+  ('app-spinifex', 'app_theme', 'Spinifex', '{"accent":"#d4be3a","hue":95,"species":"python","emoji":"🐍"}', 'free'),
+  ('app-sulphur-crest', 'app_theme', 'Sulphur Crest', '{"accent":"#f5e04a","hue":250,"tint":0.7,"species":"cocky","emoji":"🦜"}', 'free'),
+  ('app-monsoon', 'app_theme', 'Monsoon', '{"accent":"#8fa4ff","hue":255,"tier":1,"emoji":"🌧️"}', 'tier'),
+  ('app-mango', 'app_theme', 'Mango Season', '{"accent":"#ffab2e","hue":65,"tier":2,"emoji":"🥭"}', 'tier'),
+  ('app-firefly', 'app_theme', 'Firefly', '{"accent":"#d4f53c","hue":265,"tier":3,"emoji":"✨"}', 'tier'),
+  ('app-wizard', 'app_theme', 'Wizard''s Robe', '{"accent":"#a77bff","hue":290,"tier":4,"emoji":"🧙"}', 'tier'),
+  ('app-mindil-neon', 'app_theme', 'Mindil Neon', '{"accent":"#ff4fc3","hue":300,"tier":5,"emoji":"🌃"}', 'tier'),
+  ('app-legend-gold', 'app_theme', 'Legend Gold', '{"accent":"#ffcc33","hue":80,"tier":6,"emoji":"👑"}', 'tier'),
+  ('app-box-jelly', 'app_theme', 'Box Jelly', '{"accent":"#5ef0ff","hue":230,"price":150,"emoji":"🪼"}', 'shop'),
+  ('app-ochre', 'app_theme', 'Ochre', '{"accent":"#d08a4a","hue":40,"tint":1.3,"price":100,"emoji":"🪨"}', 'shop'),
+  ('app-wet-season', 'app_theme', 'Wet Season', '{"accent":"#7fb7d9","hue":235,"tint":0.6,"price":120,"emoji":"⛈️"}', 'shop'),
+  ('app-ghost-gum', 'app_theme', 'Ghost Gum', '{"accent":"#dfe8e2","hue":150,"tint":0.15,"price":200,"emoji":"🌳"}', 'shop')
 on conflict (id) do update set type = excluded.type, name = excluded.name, data = excluded.data, source = excluded.source;

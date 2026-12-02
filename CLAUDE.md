@@ -22,7 +22,7 @@ order in SPEC.md §22 and stop after each phase.
 ## Folder structure
 - `src/pages/` — Home/Leaderboard, Problems, Problem, Duel, Arena, Quests, Pass, Shop, Profile, Settings, Admin, Login, Chat, Meet, Bugle
 - `src/components/` — UI (TierBadge, StreakFlame, EvolutionOverlay, Podium, ChatPanel...); `src/components/pixel/` — the kit (Sprite, Critter/CritterAvatar + Chomp mascot, PixelCard/Button/Bar, SwampScene)
-- `src/lib/critters.ts` (the 9 playable species), `src/lib/croc.ts` (Chomp), `src/lib/draw.ts`, `src/lib/sprites.ts` — all pixel art (preview: `node scripts/sprite-sheet.ts out.png [roo,frog]`); `src/lib/frame.ts` — rounded "modern pixel" surfaces
+- `src/lib/critters.ts` (the 9 playable species), `src/lib/croc.ts` (Chomp), `src/lib/draw.ts`, `src/lib/sprites.ts` — all pixel art (preview: `node scripts/sprite-sheet.ts out.png [roo,frog]`); `src/lib/frame.ts` — rounded "modern pixel" surfaces; `src/lib/sky.ts`, `biomes.ts`, `themes.ts` — the living billabong (SPEC §26)
 - `src/runners/` — workers plus runner API (`runPython`, `runJS`)
 - `src/lib/` — supabase client, ranking helpers (tier from MP, etc.)
 - `problems/` — one JSON per problem (schema below)

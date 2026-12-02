@@ -6,6 +6,7 @@ import { supabase } from '../lib/supabase'
 import { Chomp } from '../components/pixel/Croc'
 import { Arcade, PixelButton, SpeechBubble } from '../components/pixel/kit'
 import { SwampScene } from '../components/pixel/SwampScene'
+import { SPECIES_LIST } from '../lib/critters'
 import { GitHubMark } from '../components/GitHubMark'
 import { input } from '../components/styles'
 
@@ -15,6 +16,8 @@ export default function Login() {
   const [sent, setSent] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
+  // a different critter's home greets you each visit (SPEC §26)
+  const [visitor] = useState(() => SPECIES_LIST[Math.floor(Math.random() * SPECIES_LIST.length)].id)
   const redirectTo = window.location.origin
 
   const github = async () => {
@@ -41,7 +44,7 @@ export default function Login() {
   }
 
   return (
-    <SwampScene className="min-h-screen" w={160} h={100} seed={42}>
+    <SwampScene className="min-h-screen" w={160} h={100} seed={42} species={visitor}>
       <main className="flex min-h-screen flex-col items-center justify-center p-4">
         <motion.div initial={{ y: -30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className="text-center">
           <Arcade className="text-3xl text-white text-outline sm:text-5xl">

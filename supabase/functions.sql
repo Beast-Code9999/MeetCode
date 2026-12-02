@@ -359,13 +359,22 @@ returns jsonb language plpgsql security definer set search_path = '' as $$
 declare v_uid uuid := auth.uid(); v_eq jsonb;
 begin
   if v_uid is null then raise exception 'Not authenticated'; end if;
-  if p_slot not in ('editor_theme', 'name_color', 'profile_frame', 'avatar_border', 'rankup_sound', 'confetti', 'croc_hat') then
+  if p_slot not in ('editor_theme', 'name_color', 'profile_frame', 'avatar_border', 'rankup_sound', 'confetti', 'croc_hat', 'app_theme') then
     raise exception 'Unknown slot %', p_slot;
   end if;
   if p_cosmetic_id is not null and not exists (
     select 1 from public.user_cosmetics u join public.cosmetics c on c.id = u.cosmetic_id
     where u.user_id = v_uid and u.cosmetic_id = p_cosmetic_id and c.type = p_slot) then
-    raise exception 'You do not own that cosmetic';
+    -- §26 app themes: every critter's home colours are free; rank themes unlock at their tier
+    if not exists (
+      select 1 from public.cosmetics c
+      where c.id = p_cosmetic_id and c.type = p_slot and p_slot = 'app_theme'
+        and (c.source = 'free' or (c.source = 'tier' and public.tier_rank((select mp from public.profiles where id = v_uid)) >= (c.data ->> 'tier')::int))) then
+      if exists (select 1 from public.cosmetics c where c.id = p_cosmetic_id and c.source = 'tier') then
+        raise exception 'Reach % to unlock that theme', (select public.tier_for(case (c.data ->> 'tier')::int when 1 then 1100 when 2 then 1250 when 3 then 1450 when 4 then 1700 when 5 then 2000 else 2400 end) from public.cosmetics c where c.id = p_cosmetic_id);
+      end if;
+      raise exception 'You do not own that cosmetic';
+    end if;
   end if;
   update public.profiles
   set equipped = case when p_cosmetic_id is null then equipped - p_slot else equipped || jsonb_build_object(p_slot, p_cosmetic_id) end

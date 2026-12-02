@@ -86,7 +86,7 @@ export default function Home() {
   return (
     <main className="mx-auto max-w-7xl space-y-4 p-3 pb-24 md:pb-6">
       {/* ── hero */}
-      <SwampScene className="min-h-48 sm:h-56" skin={look.skin} species={look.species} seed={profile?.username?.length ?? 7}>
+      <SwampScene className="min-h-48 sm:h-56" skin={look.skin} species={look.species} seed={profile?.username?.length ?? 7} caption peekAt={0.5}>
         {/* phones: greeting on top, actions full-width below · desktop: side by side */}
         <div className="flex h-full min-h-48 flex-col justify-between gap-3 p-3 sm:flex-row sm:items-end sm:p-4">
           <div className="flex items-end gap-2">

@@ -16,6 +16,7 @@ import { SPECIES_LIST, speciesById } from '../lib/critters'
 import { PixelButton, PixelCard, SpeechBubble } from '../components/pixel/kit'
 import { input } from '../components/styles'
 import { LeaveGuestModal } from '../components/LeaveGuestModal'
+import { SkySettings, ThemePicker } from '../components/ThemePicker'
 
 const OTHER_SLOTS = (Object.keys(SLOT_LABEL) as CosmeticType[]).filter((s) => s !== 'croc_hat')
 
@@ -153,6 +154,14 @@ export default function Settings() {
               ))}
             </div>
             {ownedHats.length === 0 && <p className="mt-2 text-sm text-zinc-400">No hats yet. Grab some in the <a href="/shop" className="text-amber-300 underline">Wardrobe</a>, the Pass or mystery boxes.</p>}
+          </PixelCard>
+
+          <PixelCard title="App colours" icon="sparkle">
+            <ThemePicker profile={profile} equip={equip} />
+          </PixelCard>
+
+          <PixelCard title="Billabong sky" icon="clock">
+            <SkySettings species={look.species} skin={look.skin} Toggle={Toggle} />
           </PixelCard>
 
           {!isGuest && (

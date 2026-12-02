@@ -93,7 +93,7 @@ export function PixelButton({ tone = 'croc', size = 'md', icon, to, children, bl
 
 // ───────────────────────────────────────────── bars
 const BAR_FILL: Record<string, [string, string]> = {
-  croc: ['#86dc4c', '#43a01f'],
+  croc: ['var(--color-croc-400, #86dc4c)', 'var(--color-croc-600, #43a01f)'],
   mango: ['#ffe08a', '#f5a623'],
   sunset: ['#ffb98a', '#ff6b2c'],
   hibiscus: ['#ff9cc6', '#f0468a'],

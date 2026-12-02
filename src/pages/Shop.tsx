@@ -14,10 +14,12 @@ import type { Cosmetic } from '../lib/types'
 import { Chomp, CritterAvatar } from '../components/pixel/Croc'
 import { Arcade, Chip, PixelButton, PixelCard, PixelTabs, SpeechBubble } from '../components/pixel/kit'
 import { PixelIcon } from '../components/pixel/PixelIcon'
+import { ThemeSwatch } from '../components/ThemePicker'
 
 const ICON: Record<ShopItem, IconName> = { fog: 'fog', shuffle: 'shuffle', freeze_ray: 'ice', shield: 'shield', hint: 'hint', streak_freeze: 'ice' }
 
 function Preview({ c, species, skin, hat }: { c: Cosmetic; species: string; skin: string; hat: string | null }) {
+  if (c.type === 'app_theme') return <span className="block w-full max-w-[9rem]"><ThemeSwatch c={c} /></span>
   if (c.type === 'croc_hat') return <CritterAvatar species={species} skin={skin} hat={c.data.hat} size={72} pose="happy" bg="transparent" ring="transparent" />
   if (c.type === 'croc_skin') return <CritterAvatar species={species} skin={c.data.skin} hat={hat} size={72} pose="happy" bg="transparent" ring="transparent" />
   if (c.type === 'profile_frame' || c.type === 'avatar_border') return <CritterAvatar species={species} skin={skin} hat={hat} size={64} ring={c.data.color} badge={typeof c.data.emoji === 'string' ? c.data.emoji : undefined} />
@@ -53,7 +55,7 @@ export default function Shop() {
     const { error } = await supabase.rpc('buy_cosmetic', { p_id: c.id })
     if (error) return push({ croc: 'wow', title: 'Wardrobe', body: error.message })
     play('chest')
-    push({ tone: 'celebrate', croc: 'happy', title: `${c.name} is yours!`, body: 'Equip it in Settings → wardrobe.' })
+    push({ tone: 'celebrate', croc: 'happy', title: `${c.name} is yours!`, body: c.type === 'app_theme' ? 'Switch to it in Settings → App colours.' : 'Equip it in Settings → wardrobe.' })
     refreshOwned()
     void refreshProfile()
   }

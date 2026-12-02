@@ -4,7 +4,8 @@ Hatch your own Top End critter (croc, wallaby, kookaburra, frill-neck, frog, bar
 solve problems to evolve it, duel your mates, race in Meet rooms and trash-talk in Swamp Chat.
 Not ready to sign up? **Just let me play (guest)** hatches a critter straight away; guests play solo, stay
 invisible to everyone else, and keep every point when they sign up (SPEC §25).
-The rules live in [SPEC.md](SPEC.md) (§24 covers the critters, the social layer and the look & feel).
+The rules live in [SPEC.md](SPEC.md) (§24 covers the critters, the social layer and the look & feel; §26 the
+living sky, critter homes and app themes).
 
 ## Run it locally (recommended for testing)
 Needs Docker.
@@ -49,17 +50,18 @@ Build command `npm run build`, output `dist/`, env vars as in `.env`. `public/_r
 | | |
 |---|---|
 | `npm run dev` / `build` / `lint` | the usual |
-| `npm test` | Vitest: ranking rules, Elo, crowns, modifiers, Darwin time, pixel engine, critter art (every hat fits every species), social helpers, guest mode helpers |
+| `npm test` | Vitest: ranking rules, Elo, crowns, modifiers, Darwin time, pixel engine, critter art (every hat fits every species), social helpers, guest mode helpers, sky/seasons/weather, critter homes, theme readability |
 | `npm run gen:problems` | regenerate `supabase/problems_meta.sql` after editing `problems/` |
 | `npm run gen:sfx` | regenerate the 8-bit sounds in `public/sfx/` |
 | `npm run seed` | demo players (needs `SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY`; refuses non-local URLs unless `SEED_ALLOW_REMOTE=1`) |
 | `node scripts/sprite-sheet.ts out.png [roo,frog]` | render the cast, hats, skins and icons to a PNG for art review (name critters to see every expression/hat/skin) |
 
-`/__kit` (dev server only) shows the design system and the whole critter cast.
+`/__kit` (dev server only) shows the design system and the whole critter cast; `/__scenes` shows every critter
+home (try `/__scenes?hour=18.5&weather=storm&season=wet`). `?hour=…&weather=…` works on any page too.
 
 **SQL tests:** run `supabase/tests/game.sql` (SQL editor or psql). It simulates solves, streaks, the daily problem,
 duels, bounties, crowns, quests, seasons, the pass, prestige, Battle Royale, admin, chat, comments, hype/nudge,
-missions, critters, the wardrobe and guest mode (invisibility, members-only actions, signing up, clean-up),
+missions, critters, the wardrobe, app themes and guest mode (invisibility, members-only actions, signing up, clean-up),
 then asserts balances. Everything runs inside a savepoint that is always rolled back.
 
 ## Adding a problem

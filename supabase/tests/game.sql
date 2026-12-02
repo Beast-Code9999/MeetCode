@@ -500,6 +500,34 @@ begin
     assert failed, 'pass-only cosmetics are not for sale';
     assert public.set_equipped('croc_hat', 'hat-party') ->> 'croc_hat' = 'hat-party', 'equip a croc hat';
 
+    -- §26 app themes: any critter's colours are free, rank themes unlock by tier, shop themes cost coins
+    v := (select mp from public.profiles where id = u1);
+    update public.profiles set mp = 1000 where id = u1;
+    assert public.set_equipped('app_theme', 'app-spinifex') ->> 'app_theme' = 'app-spinifex', 'critter themes are free for everyone';
+    failed := false;
+    begin perform public.set_equipped('app_theme', 'app-firefly'); exception when others then failed := sqlerrm like 'Reach Bug Hunter%'; end;
+    assert failed, 'Firefly is locked below Bug Hunter (and says so)';
+    update public.profiles set mp = 1460 where id = u1;
+    assert public.set_equipped('app_theme', 'app-firefly') ->> 'app_theme' = 'app-firefly', 'Firefly unlocks at Bug Hunter';
+    failed := false;
+    begin perform public.set_equipped('app_theme', 'app-legend-gold'); exception when others then failed := true; end;
+    assert failed, 'Legend Gold needs MeetCode Legend';
+    failed := false;
+    begin perform public.set_equipped('app_theme', 'app-box-jelly'); exception when others then failed := true; end;
+    assert failed, 'shop themes must be bought first';
+    v_before := pg_temp.coins(u1);
+    perform public.buy_cosmetic('app-box-jelly');
+    assert pg_temp.coins(u1) = v_before - 150, 'Box Jelly costs 150';
+    assert public.set_equipped('app_theme', 'app-box-jelly') ->> 'app_theme' = 'app-box-jelly', 'equip a bought theme';
+    failed := false;
+    begin perform public.buy_cosmetic('app-firefly'); exception when others then failed := true; end;
+    assert failed, 'rank themes are not for sale';
+    failed := false;
+    begin perform public.set_equipped('app_theme', 'hat-party'); exception when others then failed := true; end;
+    assert failed, 'only themes go in the theme slot';
+    assert not (public.set_equipped('app_theme', null) ? 'app_theme'), 'clearing the slot follows your critter again';
+    update public.profiles set mp = v where id = u1;
+
     -- profile extras + the Billabong Bugle
     assert jsonb_array_length(public.get_profile_extras(u1) -> 'activity') >= 1, 'activity heatmap';
     assert (public.get_profile_extras(u2) ->> 'hypes_received')::int >= 1, 'hype tally';
