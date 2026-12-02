@@ -2,9 +2,29 @@
   "id": "min-cost-climbing-stairs",
   "title": "Min Cost Climbing Stairs",
   "difficulty": "Easy",
-  "topic": "dp",
-  "description": "Stepping on stair `i` costs `cost[i]`; after paying you may climb 1 or 2 steps. You can start on stair 0 or 1. What's the cheapest way past the top?\n\n```\n[10, 15, 20]  →  15\n```",
+  "topic": "1d-dp",
+  "order": 2,
+  "core": true,
   "functionName": "min_cost_climbing_stairs",
+  "params": [
+    "cost"
+  ],
+  "description": "You are given an integer array `cost` where `cost[i]` is the cost of the `i`-th step on a staircase. Once you pay the cost, you can climb **one or two** steps.\n\nYou can start from the step with index `0` or the step with index `1`. Return the **minimum cost** to reach the top of the floor (just past the last step).",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "Start on step 1, pay 15 and climb two steps to the top."
+    },
+    {
+      "test": 1,
+      "explanation": "Start on step 0 and pay only the 1s, skipping every 100: total 6."
+    }
+  ],
+  "constraints": [
+    "`2 <= cost.length <= 1000`",
+    "`0 <= cost[i] <= 999`"
+  ],
+  "pattern": "dp[i] = cost[i] + min(dp[i - 1], dp[i - 2]); the answer is the cheaper of the last two.",
   "starterCode": {
     "python": "def min_cost_climbing_stairs(cost):\n    pass\n",
     "javascript": "function minCostClimbingStairs(cost) {\n}\n"
@@ -54,6 +74,28 @@
         ]
       ],
       "expected": 5
+    },
+    {
+      "input": [
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "expected": 2
+    },
+    {
+      "input": [
+        [
+          0,
+          1,
+          2,
+          2
+        ]
+      ],
+      "expected": 2
     }
   ]
 }

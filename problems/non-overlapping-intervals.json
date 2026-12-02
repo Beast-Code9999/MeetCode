@@ -3,8 +3,28 @@
   "title": "Non-overlapping Intervals",
   "difficulty": "Medium",
   "topic": "intervals",
-  "description": "Return the minimum number of intervals to remove so the rest don't overlap (touching ends like `[1,2]` and `[2,3]` are fine).\n\n```\n[[1,2],[2,3],[3,4],[1,3]]  →  1\n```",
+  "order": 3,
+  "core": true,
   "functionName": "erase_overlap_intervals",
+  "params": [
+    "intervals"
+  ],
+  "description": "Given an array of intervals `intervals` where `intervals[i] = [start_i, end_i]`, return the **minimum number of intervals you need to remove** to make the rest of the intervals non-overlapping.\n\nIntervals that only touch at a point, like `[1, 2]` and `[2, 3]`, do **not** overlap.",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "Remove [1, 3] and the rest do not overlap."
+    },
+    {
+      "test": 1,
+      "explanation": "Keep one [1, 2] and remove the other two."
+    }
+  ],
+  "constraints": [
+    "`1 <= intervals.length <= 10^5`",
+    "`-5 * 10^4 <= start_i < end_i <= 5 * 10^4`"
+  ],
+  "pattern": "Greedy by end time: keep the interval that ends earliest and drop anything overlapping it.",
   "starterCode": {
     "python": "def erase_overlap_intervals(intervals):\n    pass\n",
     "javascript": "function eraseOverlapIntervals(intervals) {\n}\n"
@@ -89,6 +109,52 @@
         ]
       ],
       "expected": 2
+    },
+    {
+      "input": [
+        [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            4,
+            6
+          ]
+        ]
+      ],
+      "expected": 2
+    },
+    {
+      "input": [
+        [
+          [
+            -5,
+            0
+          ],
+          [
+            -2,
+            3
+          ],
+          [
+            1,
+            4
+          ]
+        ]
+      ],
+      "expected": 1
     }
   ]
 }

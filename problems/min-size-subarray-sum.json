@@ -3,8 +3,31 @@
   "title": "Minimum Size Subarray Sum",
   "difficulty": "Medium",
   "topic": "sliding-window",
-  "description": "All numbers are positive. Return the length of the shortest contiguous subarray with sum **≥ `target`**, or 0 if none exists.\n\n```\ntarget = 7, [2, 3, 1, 2, 4, 3]  →  2   ([4, 3])\n```",
+  "order": 6,
+  "core": false,
   "functionName": "min_subarray_len",
+  "params": [
+    "target",
+    "nums"
+  ],
+  "description": "Given an array of **positive** integers `nums` and a positive integer `target`, return the **minimal length** of a contiguous subarray whose sum is **greater than or equal to** `target`. If there is no such subarray, return `0`.",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "The subarray [4, 3] has sum 7 and length 2; nothing shorter reaches 7."
+    },
+    {
+      "test": 2,
+      "explanation": "Even the whole array only sums to 8."
+    }
+  ],
+  "constraints": [
+    "`1 <= target <= 10^9`",
+    "`1 <= nums.length <= 10^5`",
+    "`1 <= nums[i] <= 10^4`"
+  ],
+  "followUp": "Once you have the O(n) sliding window, can you also find an O(n log n) solution with prefix sums and binary search?",
+  "pattern": "Variable sliding window: grow right until the sum reaches target, then shrink from the left.",
   "starterCode": {
     "python": "def min_subarray_len(target, nums):\n    pass\n",
     "javascript": "function minSubarrayLen(target, nums) {\n}\n"
@@ -71,6 +94,19 @@
           10,
           2,
           3
+        ]
+      ],
+      "expected": 1
+    },
+    {
+      "input": [
+        5,
+        [
+          1,
+          1,
+          1,
+          1,
+          5
         ]
       ],
       "expected": 1

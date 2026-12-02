@@ -85,7 +85,7 @@ export function useWorkspace(problem: Problem, scope = 'practice'): Workspace {
 
   const reset = useCallback(() => setCode(problem.starterCode[lang]), [problem, lang, setCode])
 
-  const execute = useCallback(() => runCode(lang, code, functionNameFor(problem, lang), problem.tests), [lang, code, problem])
+  const execute = useCallback(() => runCode(lang, code, functionNameFor(problem, lang), problem.tests, problem.spec, problem.compare), [lang, code, problem])
 
   const doRun = useCallback(async () => {
     setBusy('run')

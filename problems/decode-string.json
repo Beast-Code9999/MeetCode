@@ -3,8 +3,28 @@
   "title": "Decode String",
   "difficulty": "Medium",
   "topic": "stack",
-  "description": "`k[text]` means `text` repeated `k` times; groups can nest. Decode `s`.\n\n```\n\"3[a2[c]]\"  →  \"accaccacc\"\n```",
+  "order": 7,
+  "core": false,
   "functionName": "decode_string",
+  "params": [
+    "s"
+  ],
+  "description": "Given an encoded string, return its decoded string.\n\nThe encoding rule is `k[encoded_string]`: the `encoded_string` inside the square brackets is repeated exactly `k` times (`k` is a positive integer). Brackets can be nested.\n\nThe input is always valid: no extra spaces, brackets are well-formed, and digits only ever appear as repeat counts (there is no input like `3a` or `2[4]`).",
+  "examples": [
+    {
+      "test": 0
+    },
+    {
+      "test": 1,
+      "explanation": "Inside first: a2[c] = \"acc\", then repeated 3 times."
+    }
+  ],
+  "constraints": [
+    "`1 <= s.length <= 30`",
+    "`s` consists of lowercase letters, digits and square brackets.",
+    "`1 <= k <= 300`"
+  ],
+  "pattern": "Stack of (string so far, repeat count) for each open bracket.",
   "starterCode": {
     "python": "def decode_string(s):\n    pass\n",
     "javascript": "function decodeString(s) {\n}\n"
@@ -39,6 +59,12 @@
         "10[x]"
       ],
       "expected": "xxxxxxxxxx"
+    },
+    {
+      "input": [
+        "2[a2[b]c]"
+      ],
+      "expected": "abbcabbc"
     }
   ]
 }

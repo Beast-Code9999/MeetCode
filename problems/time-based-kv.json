@@ -1,0 +1,216 @@
+{
+  "id": "time-based-kv",
+  "title": "Time Based Key-Value Store",
+  "difficulty": "Medium",
+  "topic": "binary-search",
+  "order": 7,
+  "core": true,
+  "functionName": "TimeMap",
+  "params": [
+    "ops",
+    "args"
+  ],
+  "description": "Design a time-based key-value store that can store multiple values for the same key at different timestamps, and retrieve the value for a key at a certain timestamp.\n\nImplement the `TimeMap` class:\n\n- `TimeMap()` initialises the object.\n- `set(key, value, timestamp)` stores `key` with `value` at the given `timestamp`.\n- `get(key, timestamp)` returns the value set for `key` at the **largest timestamp `<= timestamp`**. If there is no such value, return `\"\"`.\n\nAll the timestamps passed to `set` are **strictly increasing**.\n\n**How the judge runs it:** a list of method calls and a list of their arguments, starting with the constructor; each call's return value is collected (`null` when nothing is returned).",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "get(\"foo\", 3) falls back to the value set at time 1; after set(\"foo\", \"bar2\", 4), get(\"foo\", 4) and get(\"foo\", 5) return \"bar2\"."
+    }
+  ],
+  "constraints": [
+    "`1 <= key.length, value.length <= 100`",
+    "`1 <= timestamp <= 10^7`",
+    "Timestamps passed to `set` are strictly increasing.",
+    "At most `2 * 10^5` calls in total."
+  ],
+  "pattern": "Per key, a list of (timestamp, value) in increasing order; binary search for the last timestamp <= t.",
+  "spec": {
+    "kind": "design"
+  },
+  "starterCode": {
+    "python": "class TimeMap:\n    def __init__(self):\n        pass\n\n    def set(self, key, value, timestamp):\n        pass\n\n    def get(self, key, timestamp):\n        pass\n",
+    "javascript": "class TimeMap {\n  constructor() {\n  }\n\n  set(key, value, timestamp) {\n  }\n\n  get(key, timestamp) {\n  }\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        [
+          "TimeMap",
+          "set",
+          "get",
+          "get",
+          "set",
+          "get",
+          "get"
+        ],
+        [
+          [],
+          [
+            "foo",
+            "bar",
+            1
+          ],
+          [
+            "foo",
+            1
+          ],
+          [
+            "foo",
+            3
+          ],
+          [
+            "foo",
+            "bar2",
+            4
+          ],
+          [
+            "foo",
+            4
+          ],
+          [
+            "foo",
+            5
+          ]
+        ]
+      ],
+      "expected": [
+        null,
+        null,
+        "bar",
+        "bar",
+        null,
+        "bar2",
+        "bar2"
+      ]
+    },
+    {
+      "input": [
+        [
+          "TimeMap",
+          "get",
+          "set",
+          "get"
+        ],
+        [
+          [],
+          [
+            "x",
+            5
+          ],
+          [
+            "x",
+            "a",
+            10
+          ],
+          [
+            "x",
+            9
+          ]
+        ]
+      ],
+      "expected": [
+        null,
+        "",
+        null,
+        ""
+      ]
+    },
+    {
+      "input": [
+        [
+          "TimeMap",
+          "set",
+          "set",
+          "set",
+          "get",
+          "get",
+          "get",
+          "get"
+        ],
+        [
+          [],
+          [
+            "k",
+            "one",
+            1
+          ],
+          [
+            "k",
+            "two",
+            5
+          ],
+          [
+            "k",
+            "three",
+            9
+          ],
+          [
+            "k",
+            4
+          ],
+          [
+            "k",
+            5
+          ],
+          [
+            "k",
+            100
+          ],
+          [
+            "other",
+            9
+          ]
+        ]
+      ],
+      "expected": [
+        null,
+        null,
+        null,
+        null,
+        "one",
+        "two",
+        "three",
+        ""
+      ]
+    },
+    {
+      "input": [
+        [
+          "TimeMap",
+          "set",
+          "set",
+          "get",
+          "get"
+        ],
+        [
+          [],
+          [
+            "a",
+            "x",
+            1
+          ],
+          [
+            "b",
+            "y",
+            2
+          ],
+          [
+            "a",
+            2
+          ],
+          [
+            "b",
+            1
+          ]
+        ]
+      ],
+      "expected": [
+        null,
+        null,
+        null,
+        "x",
+        ""
+      ]
+    }
+  ]
+}

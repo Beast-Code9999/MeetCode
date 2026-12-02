@@ -1,4 +1,6 @@
 import type { Difficulty } from './ranking'
+import type { CompareMode } from '../runners/compare'
+import type { ProblemSpec } from '../runners/types'
 import questsJson from '../../problems/quests.json'
 
 export type Language = 'python' | 'javascript'
@@ -8,15 +10,34 @@ export interface TestCase {
   expected: unknown
 }
 
+export interface Example {
+  /** index into `tests` (examples are real tests, so they're verified like every other test) */
+  test: number
+  explanation?: string
+}
+
 export interface Problem {
   id: string
   title: string
   difficulty: Difficulty
   topic?: string
+  /** position on the roadmap within its topic (SPEC §27) */
+  order?: number
+  /** part of the NeetCode 150 core path (false = warm-up / extra practice) */
+  core?: boolean
+  /** argument names, shown LeetCode-style: `nums = [2,7,11,15], target = 9` */
+  params?: string[]
   description: string
+  examples?: Example[]
+  constraints?: string[]
+  followUp?: string
+  /** the idea that cracks it, revealed after you solve (e.g. "Hash map of value → index") */
+  pattern?: string
   functionName: string
   starterCode: Record<Language, string>
   tests: TestCase[]
+  spec?: ProblemSpec
+  compare?: CompareMode
 }
 
 export interface Quest {
@@ -48,7 +69,6 @@ export const questOf = (problemId: string) =>
   QUESTS.find((q) => q.problemIds.includes(problemId) || q.bossId === problemId)
 export const isBoss = (problemId: string) => QUESTS.some((q) => q.bossId === problemId)
 
-export const TOPICS = [...new Set(PROBLEMS.map((p) => p.topic).filter(Boolean))].sort() as string[]
 
 /** two_sum → twoSum (JS naming convention; JSON stores the Python name). */
 export const jsName = (snake: string) => snake.replace(/_([a-z0-9])/g, (_, c: string) => c.toUpperCase())

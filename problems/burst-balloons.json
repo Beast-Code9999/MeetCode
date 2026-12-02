@@ -2,9 +2,29 @@
   "id": "burst-balloons",
   "title": "Burst Balloons",
   "difficulty": "Hard",
-  "topic": "dp",
-  "description": "🐉 **Boss of the Kakadu Grid.** Bursting balloon `i` earns `nums[left] × nums[i] × nums[right]` (its current neighbours; outside the ends counts as 1). Burst them all — maximise the coins.\n\n```\n[3, 1, 5, 8]  →  167\n```",
+  "topic": "2d-dp",
+  "order": 10,
+  "core": true,
   "functionName": "max_coins",
+  "params": [
+    "nums"
+  ],
+  "description": "You are given `n` balloons, indexed from `0` to `n - 1`. Each balloon is painted with a number, given by the array `nums`. You are asked to burst all the balloons.\n\nIf you burst balloon `i`, you get `nums[i - 1] × nums[i] × nums[i + 1]` coins, using its **current** neighbours. If `i - 1` or `i + 1` goes out of bounds, treat it as a balloon painted with `1`.\n\nReturn the **maximum coins** you can collect by bursting the balloons wisely.",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "Burst 1, then 5, then 3, then 8: 3·1·5 + 3·5·8 + 1·3·8 + 1·8·1 = 15 + 120 + 24 + 8 = 167."
+    },
+    {
+      "test": 1
+    }
+  ],
+  "constraints": [
+    "`n == nums.length`",
+    "`1 <= n <= 300`",
+    "`0 <= nums[i] <= 100`"
+  ],
+  "pattern": "Interval DP: choose which balloon in (l, r) bursts LAST; its neighbours are then exactly l and r.",
   "starterCode": {
     "python": "def max_coins(nums):\n    pass\n",
     "javascript": "function maxCoins(nums) {\n}\n"
@@ -54,6 +74,25 @@
         ]
       ],
       "expected": 1671
+    },
+    {
+      "input": [
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "expected": 3
+    },
+    {
+      "input": [
+        [
+          9,
+          2
+        ]
+      ],
+      "expected": 27
     }
   ]
 }

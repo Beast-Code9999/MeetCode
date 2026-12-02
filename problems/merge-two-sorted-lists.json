@@ -3,106 +3,138 @@
   "title": "Merge Two Sorted Lists",
   "difficulty": "Easy",
   "topic": "linked-list",
-  "description": "Merge two sorted linked lists into one sorted list and return its head.\n\nLinked lists are plain objects: `{\"val\": 1, \"next\": <node or null>}` (a `dict` in Python). An empty list is `null`/`None`.\n\n```\n1→2→4  +  1→3→4   =   1→1→2→3→4→4\n```",
+  "order": 2,
+  "core": true,
   "functionName": "merge_two_lists",
+  "params": [
+    "list1",
+    "list2"
+  ],
+  "description": "You are given the heads of two sorted linked lists `list1` and `list2`.\n\nMerge the two lists into **one sorted list** by splicing together their nodes, and return the head of the merged list.",
+  "examples": [
+    {
+      "test": 0
+    },
+    {
+      "test": 1
+    },
+    {
+      "test": 2
+    }
+  ],
+  "constraints": [
+    "The number of nodes in both lists is in the range `[0, 50]`.",
+    "`-100 <= Node.val <= 100`",
+    "Both lists are sorted in non-decreasing order."
+  ],
+  "pattern": "Dummy head + tail pointer; always attach the smaller front node.",
+  "spec": {
+    "args": [
+      "list",
+      "list"
+    ],
+    "returns": "list"
+  },
   "starterCode": {
-    "python": "def merge_two_lists(list1, list2):\n    pass\n",
-    "javascript": "function mergeTwoLists(list1, list2) {\n}\n"
+    "python": "# ListNode is already defined for you:\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\ndef merge_two_lists(list1, list2):\n    pass\n",
+    "javascript": "/**\n * ListNode is already defined for you:\n * class ListNode { constructor(val = 0, next = null) { this.val = val; this.next = next } }\n */\nfunction mergeTwoLists(list1, list2) {\n}\n"
   },
   "tests": [
     {
       "input": [
-        {
-          "val": 1,
-          "next": {
-            "val": 2,
-            "next": {
-              "val": 4,
-              "next": null
-            }
-          }
-        },
-        {
-          "val": 1,
-          "next": {
-            "val": 3,
-            "next": {
-              "val": 4,
-              "next": null
-            }
-          }
-        }
+        [
+          1,
+          2,
+          4
+        ],
+        [
+          1,
+          3,
+          4
+        ]
       ],
-      "expected": {
-        "val": 1,
-        "next": {
-          "val": 1,
-          "next": {
-            "val": 2,
-            "next": {
-              "val": 3,
-              "next": {
-                "val": 4,
-                "next": {
-                  "val": 4,
-                  "next": null
-                }
-              }
-            }
-          }
-        }
-      }
+      "expected": [
+        1,
+        1,
+        2,
+        3,
+        4,
+        4
+      ]
     },
     {
       "input": [
-        null,
-        null
+        [],
+        []
       ],
-      "expected": null
+      "expected": []
     },
     {
       "input": [
-        null,
-        {
-          "val": 0,
-          "next": null
-        }
+        [],
+        [
+          0
+        ]
       ],
-      "expected": {
-        "val": 0,
-        "next": null
-      }
+      "expected": [
+        0
+      ]
     },
     {
       "input": [
-        {
-          "val": 5,
-          "next": null
-        },
-        {
-          "val": 1,
-          "next": {
-            "val": 2,
-            "next": {
-              "val": 4,
-              "next": null
-            }
-          }
-        }
+        [
+          5
+        ],
+        [
+          1,
+          2,
+          4
+        ]
       ],
-      "expected": {
-        "val": 1,
-        "next": {
-          "val": 2,
-          "next": {
-            "val": 4,
-            "next": {
-              "val": 5,
-              "next": null
-            }
-          }
-        }
-      }
+      "expected": [
+        1,
+        2,
+        4,
+        5
+      ]
+    },
+    {
+      "input": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "expected": [
+        1,
+        1,
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "input": [
+        [
+          -3,
+          0
+        ],
+        [
+          -2,
+          5
+        ]
+      ],
+      "expected": [
+        -3,
+        -2,
+        0,
+        5
+      ]
     }
   ]
 }

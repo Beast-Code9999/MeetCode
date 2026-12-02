@@ -3,96 +3,121 @@
   "title": "Balanced Binary Tree",
   "difficulty": "Easy",
   "topic": "trees",
-  "description": "A tree is height-balanced if, at **every** node, the heights of the two subtrees differ by at most 1. Is this one?\n\nTrees are plain objects: `{\"val\": 1, \"left\": <node or null>, \"right\": <node or null>}` (a `dict` in Python). An empty tree is `null`/`None`.",
+  "order": 4,
+  "core": true,
   "functionName": "is_balanced",
+  "params": [
+    "root"
+  ],
+  "description": "Given a binary tree, determine if it is **height-balanced**: for **every** node, the heights of its left and right subtrees differ by no more than 1.\n\nIn the examples, a tree is written in **level order** (row by row, left to right), with `null` for a missing child, exactly like LeetCode.",
+  "examples": [
+    {
+      "test": 0
+    },
+    {
+      "test": 1,
+      "explanation": "At the root, the left subtree has height 3 and the right has height 1."
+    },
+    {
+      "test": 2,
+      "explanation": "An empty tree is balanced."
+    }
+  ],
+  "constraints": [
+    "The number of nodes is in the range `[0, 5000]`.",
+    "`-10^4 <= Node.val <= 10^4`"
+  ],
+  "pattern": "Bottom-up DFS returning height, or -1 as soon as any subtree is unbalanced (O(n)).",
+  "spec": {
+    "args": [
+      "tree"
+    ]
+  },
   "starterCode": {
-    "python": "def is_balanced(root):\n    pass\n",
-    "javascript": "function isBalanced(root) {\n}\n"
+    "python": "# TreeNode is already defined for you:\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\ndef is_balanced(root):\n    pass\n",
+    "javascript": "/**\n * TreeNode is already defined for you:\n * class TreeNode { constructor(val = 0, left = null, right = null) { this.val = val; this.left = left; this.right = right } }\n */\nfunction isBalanced(root) {\n}\n"
   },
   "tests": [
     {
       "input": [
-        {
-          "val": 3,
-          "left": {
-            "val": 9,
-            "left": null,
-            "right": null
-          },
-          "right": {
-            "val": 20,
-            "left": {
-              "val": 15,
-              "left": null,
-              "right": null
-            },
-            "right": {
-              "val": 7,
-              "left": null,
-              "right": null
-            }
-          }
-        }
+        [
+          3,
+          9,
+          20,
+          null,
+          null,
+          15,
+          7
+        ]
       ],
       "expected": true
     },
     {
       "input": [
-        {
-          "val": 1,
-          "left": {
-            "val": 2,
-            "left": {
-              "val": 3,
-              "left": {
-                "val": 4,
-                "left": null,
-                "right": null
-              },
-              "right": {
-                "val": 4,
-                "left": null,
-                "right": null
-              }
-            },
-            "right": {
-              "val": 3,
-              "left": null,
-              "right": null
-            }
-          },
-          "right": {
-            "val": 2,
-            "left": null,
-            "right": null
-          }
-        }
+        [
+          1,
+          2,
+          2,
+          3,
+          3,
+          null,
+          null,
+          4,
+          4
+        ]
       ],
       "expected": false
     },
     {
       "input": [
-        null
+        []
       ],
       "expected": true
     },
     {
       "input": [
-        {
-          "val": 1,
-          "left": null,
-          "right": {
-            "val": 2,
-            "left": null,
-            "right": {
-              "val": 3,
-              "left": null,
-              "right": null
-            }
-          }
-        }
+        [
+          1,
+          null,
+          2,
+          null,
+          3
+        ]
       ],
       "expected": false
+    },
+    {
+      "input": [
+        [
+          1,
+          2,
+          2,
+          3,
+          null,
+          null,
+          3,
+          4,
+          null,
+          null,
+          4
+        ]
+      ],
+      "expected": false
+    },
+    {
+      "input": [
+        [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          null,
+          8
+        ]
+      ],
+      "expected": true
     }
   ]
 }

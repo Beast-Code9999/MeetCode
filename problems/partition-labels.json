@@ -3,8 +3,27 @@
   "title": "Partition Labels",
   "difficulty": "Medium",
   "topic": "greedy",
-  "description": "Cut `s` into as many parts as possible so each letter appears in only one part. Return the part sizes.\n\n```\n\"ababcbacadefegdehijhklij\"  →  [9, 7, 8]\n```",
+  "order": 7,
+  "core": true,
   "functionName": "partition_labels",
+  "params": [
+    "s"
+  ],
+  "description": "You are given a string `s`. Partition the string into **as many parts as possible** so that each letter appears in **at most one** part. After concatenating all the parts in order, the result should be `s` again.\n\nReturn a list of integers representing the **size** of each part.",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "The parts are \"ababcbaca\", \"defegde\" and \"hijhklij\". A split like \"ababcbacadefegde\" + \"hijhklij\" is also valid, but has fewer parts."
+    },
+    {
+      "test": 1
+    }
+  ],
+  "constraints": [
+    "`1 <= s.length <= 500`",
+    "`s` consists of lowercase English letters."
+  ],
+  "pattern": "Record each letter's last index; extend the current part to the furthest last index seen.",
   "starterCode": {
     "python": "def partition_labels(s):\n    pass\n",
     "javascript": "function partitionLabels(s) {\n}\n"
@@ -47,6 +66,23 @@
         1,
         1,
         1,
+        1
+      ]
+    },
+    {
+      "input": [
+        "aaaa"
+      ],
+      "expected": [
+        4
+      ]
+    },
+    {
+      "input": [
+        "abac"
+      ],
+      "expected": [
+        3,
         1
       ]
     }

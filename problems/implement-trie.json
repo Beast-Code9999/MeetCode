@@ -1,18 +1,40 @@
 {
   "id": "implement-trie",
-  "title": "Implement a Trie",
+  "title": "Implement Trie (Prefix Tree)",
   "difficulty": "Medium",
   "topic": "tries",
-  "description": "Build a prefix tree supporting `insert(word)`, `search(word)` (exact word inserted?) and `startsWith(prefix)` (any inserted word begins with it?).\n\nYou get two lists: `ops` (method names) and `args` (each call's arguments). Run them in order and **return a list with each call's result** (`null`/`None` for calls that return nothing).\n\n```\nops  = [\"insert\", \"search\", \"search\", \"startsWith\", \"insert\", \"search\"]\nargs = [[\"apple\"], [\"apple\"], [\"app\"], [\"app\"], [\"app\"], [\"app\"]]\n→ [null, true, false, true, null, true]\n```",
-  "functionName": "trie_ops",
+  "order": 1,
+  "core": true,
+  "functionName": "Trie",
+  "params": [
+    "ops",
+    "args"
+  ],
+  "description": "A **trie** (pronounced \"try\") or **prefix tree** is a tree data structure used to efficiently store and look up strings, used for things like autocomplete and spell checking.\n\nImplement the `Trie` class:\n\n- `Trie()` initialises the trie object.\n- `insert(word)` inserts the string `word` into the trie.\n- `search(word)` returns `true` if `word` was inserted before, and `false` otherwise.\n- `startsWith(prefix)` returns `true` if any previously inserted word has the prefix `prefix`, and `false` otherwise.\n\n**How the judge runs it:** a list of method calls and a list of their arguments, starting with the constructor; each call's return value is collected (`null` when nothing is returned).",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "\"app\" is only a prefix until it is inserted itself."
+    }
+  ],
+  "constraints": [
+    "`1 <= word.length, prefix.length <= 2000`",
+    "`word` and `prefix` consist of lowercase English letters.",
+    "At most `3 * 10^4` calls in total."
+  ],
+  "pattern": "Each node holds a map of child letters and an end-of-word flag.",
+  "spec": {
+    "kind": "design"
+  },
   "starterCode": {
-    "python": "def trie_ops(ops, args):\n    pass\n",
-    "javascript": "function trieOps(ops, args) {\n}\n"
+    "python": "class Trie:\n    def __init__(self):\n        pass\n\n    def insert(self, word):\n        pass\n\n    def search(self, word):\n        pass\n\n    def startsWith(self, prefix):\n        pass\n",
+    "javascript": "class Trie {\n  constructor() {\n  }\n\n  insert(word) {\n  }\n\n  search(word) {\n  }\n\n  startsWith(prefix) {\n  }\n}\n"
   },
   "tests": [
     {
       "input": [
         [
+          "Trie",
           "insert",
           "search",
           "search",
@@ -21,6 +43,7 @@
           "search"
         ],
         [
+          [],
           [
             "apple"
           ],
@@ -43,6 +66,7 @@
       ],
       "expected": [
         null,
+        null,
         true,
         false,
         true,
@@ -53,6 +77,7 @@
     {
       "input": [
         [
+          "Trie",
           "insert",
           "insert",
           "startsWith",
@@ -61,6 +86,7 @@
           "search"
         ],
         [
+          [],
           [
             "croc"
           ],
@@ -84,10 +110,97 @@
       "expected": [
         null,
         null,
+        null,
         true,
         false,
         false,
         true
+      ]
+    },
+    {
+      "input": [
+        [
+          "Trie",
+          "search",
+          "startsWith",
+          "insert",
+          "search",
+          "startsWith",
+          "search"
+        ],
+        [
+          [],
+          [
+            "a"
+          ],
+          [
+            "a"
+          ],
+          [
+            "a"
+          ],
+          [
+            "a"
+          ],
+          [
+            "a"
+          ],
+          [
+            "ab"
+          ]
+        ]
+      ],
+      "expected": [
+        null,
+        false,
+        false,
+        null,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "input": [
+        [
+          "Trie",
+          "insert",
+          "insert",
+          "search",
+          "search",
+          "startsWith",
+          "startsWith"
+        ],
+        [
+          [],
+          [
+            "bad"
+          ],
+          [
+            "band"
+          ],
+          [
+            "ban"
+          ],
+          [
+            "band"
+          ],
+          [
+            "ba"
+          ],
+          [
+            "bat"
+          ]
+        ]
+      ],
+      "expected": [
+        null,
+        null,
+        null,
+        false,
+        true,
+        true,
+        false
       ]
     }
   ]

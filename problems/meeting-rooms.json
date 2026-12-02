@@ -3,8 +3,27 @@
   "title": "Meeting Rooms",
   "difficulty": "Easy",
   "topic": "intervals",
-  "description": "Given meeting times `[start, end]`, can one croc attend them all (a meeting may start exactly when another ends)?\n\n```\n[[0,30],[5,10],[15,20]]  →  false\n```",
+  "order": 4,
+  "core": true,
   "functionName": "can_attend_meetings",
+  "params": [
+    "intervals"
+  ],
+  "description": "Given an array of meeting time intervals where `intervals[i] = [start_i, end_i]`, determine if a person could **attend all meetings**.\n\nA meeting that starts exactly when another ends does not clash (for example `[1, 5]` and `[5, 10]`).",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "[0, 30] clashes with both other meetings."
+    },
+    {
+      "test": 1
+    }
+  ],
+  "constraints": [
+    "`0 <= intervals.length <= 10^4`",
+    "`0 <= start_i < end_i <= 10^6`"
+  ],
+  "pattern": "Sort by start time and check that each meeting starts after the previous one ends.",
   "starterCode": {
     "python": "def can_attend_meetings(intervals):\n    pass\n",
     "javascript": "function canAttendMeetings(intervals) {\n}\n"
@@ -60,6 +79,40 @@
           [
             5,
             10
+          ]
+        ]
+      ],
+      "expected": true
+    },
+    {
+      "input": [
+        [
+          [
+            5,
+            8
+          ],
+          [
+            6,
+            8
+          ]
+        ]
+      ],
+      "expected": false
+    },
+    {
+      "input": [
+        [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            5,
+            6
           ]
         ]
       ],

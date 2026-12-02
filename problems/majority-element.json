@@ -2,9 +2,30 @@
   "id": "majority-element",
   "title": "Majority Element",
   "difficulty": "Easy",
-  "topic": "arrays",
-  "description": "One value in `nums` appears **more than n/2 times**. Return it. Can you do it in O(1) extra space?\n\n```\n[2, 2, 1, 1, 1, 2, 2]  →  2\n```",
+  "topic": "arrays-hashing",
+  "order": 5,
+  "core": false,
   "functionName": "majority_element",
+  "params": [
+    "nums"
+  ],
+  "description": "Given an array `nums` of size `n`, return the **majority element**: the value that appears **more than ⌊n / 2⌋ times**.\n\nYou may assume the majority element always exists.",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "3 appears twice out of three."
+    },
+    {
+      "test": 1
+    }
+  ],
+  "constraints": [
+    "`1 <= nums.length <= 5 * 10^4`",
+    "`-10^9 <= nums[i] <= 10^9`",
+    "A majority element always exists."
+  ],
+  "followUp": "Can you solve it in O(n) time and O(1) extra space? (Look up the Boyer–Moore voting algorithm.)",
+  "pattern": "Boyer–Moore voting: pair off different values; the majority survives.",
   "starterCode": {
     "python": "def majority_element(nums):\n    pass\n",
     "javascript": "function majorityElement(nums) {\n}\n"
@@ -63,6 +84,18 @@
         ]
       ],
       "expected": -1
+    },
+    {
+      "input": [
+        [
+          6,
+          6,
+          6,
+          7,
+          7
+        ]
+      ],
+      "expected": 6
     }
   ]
 }

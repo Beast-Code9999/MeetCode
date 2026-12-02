@@ -1,0 +1,189 @@
+{
+  "id": "add-search-word",
+  "title": "Design Add and Search Words Data Structure",
+  "difficulty": "Medium",
+  "topic": "tries",
+  "order": 2,
+  "core": true,
+  "functionName": "WordDictionary",
+  "params": [
+    "ops",
+    "args"
+  ],
+  "description": "Design a data structure that supports adding new words and finding whether a string matches any previously added word.\n\nImplement the `WordDictionary` class:\n\n- `WordDictionary()` initialises the object.\n- `addWord(word)` adds `word` to the data structure.\n- `search(word)` returns `true` if any added string matches `word`, and `false` otherwise. `word` may contain dots `'.'`, where a dot can match **any one letter**.\n\n**How the judge runs it:** a list of method calls and a list of their arguments, starting with the constructor; each call's return value is collected (`null` when nothing is returned).",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "\".ad\" matches \"bad\", \"dad\" and \"mad\"; \"b..\" matches \"bad\"; nothing matches \"pad\"."
+    }
+  ],
+  "constraints": [
+    "`1 <= word.length <= 25`",
+    "`word` in `addWord` consists of lowercase English letters.",
+    "`word` in `search` consists of `.` or lowercase English letters.",
+    "At most `2` dots in each `search` query.",
+    "At most `10^4` calls in total."
+  ],
+  "pattern": "Trie; on a '.', try every child (DFS).",
+  "spec": {
+    "kind": "design"
+  },
+  "starterCode": {
+    "python": "class WordDictionary:\n    def __init__(self):\n        pass\n\n    def addWord(self, word):\n        pass\n\n    def search(self, word):\n        pass\n",
+    "javascript": "class WordDictionary {\n  constructor() {\n  }\n\n  addWord(word) {\n  }\n\n  search(word) {\n  }\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        [
+          "WordDictionary",
+          "addWord",
+          "addWord",
+          "addWord",
+          "search",
+          "search",
+          "search",
+          "search"
+        ],
+        [
+          [],
+          [
+            "bad"
+          ],
+          [
+            "dad"
+          ],
+          [
+            "mad"
+          ],
+          [
+            "pad"
+          ],
+          [
+            "bad"
+          ],
+          [
+            ".ad"
+          ],
+          [
+            "b.."
+          ]
+        ]
+      ],
+      "expected": [
+        null,
+        null,
+        null,
+        null,
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "input": [
+        [
+          "WordDictionary",
+          "search",
+          "addWord",
+          "search",
+          "search"
+        ],
+        [
+          [],
+          [
+            "a"
+          ],
+          [
+            "a"
+          ],
+          [
+            "."
+          ],
+          [
+            ".."
+          ]
+        ]
+      ],
+      "expected": [
+        null,
+        false,
+        null,
+        true,
+        false
+      ]
+    },
+    {
+      "input": [
+        [
+          "WordDictionary",
+          "addWord",
+          "addWord",
+          "search",
+          "search",
+          "search"
+        ],
+        [
+          [],
+          [
+            "at"
+          ],
+          [
+            "and"
+          ],
+          [
+            "a."
+          ],
+          [
+            ".n."
+          ],
+          [
+            "a..d"
+          ]
+        ]
+      ],
+      "expected": [
+        null,
+        null,
+        null,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "input": [
+        [
+          "WordDictionary",
+          "addWord",
+          "search",
+          "search",
+          "search"
+        ],
+        [
+          [],
+          [
+            "xyz"
+          ],
+          [
+            "x.z"
+          ],
+          [
+            "..."
+          ],
+          [
+            ".y"
+          ]
+        ]
+      ],
+      "expected": [
+        null,
+        null,
+        true,
+        true,
+        false
+      ]
+    }
+  ]
+}

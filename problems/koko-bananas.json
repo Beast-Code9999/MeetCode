@@ -3,8 +3,29 @@
   "title": "Koko Eating Bananas",
   "difficulty": "Medium",
   "topic": "binary-search",
-  "description": "A hungry croc eats bananas from `piles`. Each hour it picks one pile and eats up to `k` bananas from it. Return the minimum integer `k` that finishes everything within `h` hours.\n\n```\npiles = [3, 6, 7, 11], h = 8  →  4\n```",
+  "order": 4,
+  "core": true,
   "functionName": "min_eating_speed",
+  "params": [
+    "piles",
+    "h"
+  ],
+  "description": "There are `n` piles of bananas; the `i`-th pile has `piles[i]` bananas. The guards will come back in `h` hours.\n\nKoko chooses an eating speed of `k` bananas per hour. Each hour she picks a pile and eats `k` bananas from it. If the pile has fewer than `k` bananas, she eats all of them and **does not** eat any more bananas during that hour.\n\nReturn the **minimum integer `k`** such that she can eat all the bananas within `h` hours.",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "At speed 4 the piles take 1 + 2 + 2 + 3 = 8 hours. At speed 3 they would take 9 hours."
+    },
+    {
+      "test": 1
+    }
+  ],
+  "constraints": [
+    "`1 <= piles.length <= 10^4`",
+    "`piles.length <= h <= 10^9`",
+    "`1 <= piles[i] <= 10^9`"
+  ],
+  "pattern": "Binary search on the answer: hours needed falls as speed k rises.",
   "starterCode": {
     "python": "def min_eating_speed(piles, h):\n    pass\n",
     "javascript": "function minEatingSpeed(piles, h) {\n}\n"
@@ -68,6 +89,18 @@
         968709470
       ],
       "expected": 1
+    },
+    {
+      "input": [
+        [
+          25,
+          10,
+          23,
+          4
+        ],
+        4
+      ],
+      "expected": 25
     }
   ]
 }

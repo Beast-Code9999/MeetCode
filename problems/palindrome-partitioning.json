@@ -3,8 +3,28 @@
   "title": "Palindrome Partitioning",
   "difficulty": "Medium",
   "topic": "backtracking",
-  "description": "Split `s` into pieces that are all palindromes, in every possible way. Return the list **sorted lexicographically** (compare element by element; a shorter list that is a prefix comes first, like Python's `sorted`).\n\n```\n\"aab\"  →  [[\"a\", \"a\", \"b\"], [\"aa\", \"b\"]]\n```",
+  "order": 8,
+  "core": true,
   "functionName": "partition",
+  "params": [
+    "s"
+  ],
+  "description": "Given a string `s`, partition `s` such that **every** substring of the partition is a **palindrome**. Return all possible palindrome partitionings of `s`, in any order.",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "\"a\", \"a\", \"b\" are each palindromes; so are \"aa\" and \"b\"."
+    },
+    {
+      "test": 1
+    }
+  ],
+  "constraints": [
+    "`1 <= s.length <= 16`",
+    "`s` contains only lowercase English letters."
+  ],
+  "pattern": "Backtracking: try every palindromic prefix, then partition the rest.",
+  "compare": "any-order",
   "starterCode": {
     "python": "def partition(s):\n    pass\n",
     "javascript": "function partition(s) {\n}\n"
@@ -69,6 +89,40 @@
         ],
         [
           "abba"
+        ]
+      ]
+    },
+    {
+      "input": [
+        "aaa"
+      ],
+      "expected": [
+        [
+          "a",
+          "a",
+          "a"
+        ],
+        [
+          "a",
+          "aa"
+        ],
+        [
+          "aa",
+          "a"
+        ],
+        [
+          "aaa"
+        ]
+      ]
+    },
+    {
+      "input": [
+        "ab"
+      ],
+      "expected": [
+        [
+          "a",
+          "b"
         ]
       ]
     }

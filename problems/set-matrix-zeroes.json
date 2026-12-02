@@ -2,12 +2,36 @@
   "id": "set-matrix-zeroes",
   "title": "Set Matrix Zeroes",
   "difficulty": "Medium",
-  "topic": "math",
-  "description": "If a cell is 0, set its whole row and column to 0. Return the matrix.\n\n```\n[[1,1,1],[1,0,1],[1,1,1]]  →  [[1,0,1],[0,0,0],[1,0,1]]\n```",
+  "topic": "math-geometry",
+  "order": 6,
+  "core": true,
   "functionName": "set_zeroes",
+  "params": [
+    "matrix"
+  ],
+  "description": "Given an `m x n` integer matrix `matrix`, if an element is `0`, set its **entire row and column** to `0`s.\n\nYou must do it **in place**; the judge checks `matrix` after your function returns. Only zeros that were in the original matrix spread.",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "The 0 in the centre clears the middle row and the middle column."
+    },
+    {
+      "test": 1
+    }
+  ],
+  "constraints": [
+    "`m == matrix.length`, `n == matrix[0].length`",
+    "`1 <= m, n <= 200`",
+    "`-2^31 <= matrix[i][j] <= 2^31 - 1`"
+  ],
+  "followUp": "A straightforward solution uses O(mn) space; O(m + n) is better. Could you devise a constant-space solution?",
+  "pattern": "Record which rows and columns hold a zero first (sets, or the first row/column as markers), then clear them.",
+  "spec": {
+    "inPlace": 0
+  },
   "starterCode": {
-    "python": "def set_zeroes(matrix):\n    pass\n",
-    "javascript": "function setZeroes(matrix) {\n}\n"
+    "python": "def set_zeroes(matrix):\n    # modify in place; no need to return anything\n    pass\n",
+    "javascript": "function setZeroes(matrix) {\n  // modify in place; no need to return anything\n}\n"
   },
   "tests": [
     {
@@ -116,6 +140,62 @@
         ]
       ],
       "expected": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            5,
+            6
+          ]
+        ]
+      ],
+      "expected": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          0
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      ],
+      "expected": [
+        [
+          0,
+          0
+        ],
         [
           0,
           0

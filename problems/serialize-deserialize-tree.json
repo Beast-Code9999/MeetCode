@@ -1,0 +1,152 @@
+{
+  "id": "serialize-deserialize-tree",
+  "title": "Serialize and Deserialize Binary Tree",
+  "difficulty": "Hard",
+  "topic": "trees",
+  "order": 17,
+  "core": true,
+  "functionName": "Codec",
+  "params": [
+    "root"
+  ],
+  "description": "**Serialization** converts a data structure into a string so it can be stored or sent over a network; **deserialization** rebuilds the original structure from that string.\n\nDesign a `Codec` class with two methods:\n\n- `serialize(root)` encodes a binary tree as a **string**.\n- `deserialize(data)` decodes that string back into the **same tree** and returns its root.\n\nThere is no required format; any scheme works as long as the round trip is exact. The judge calls `deserialize(serialize(root))` on a fresh `Codec` and compares the tree you rebuilt with the original.\n\nIn the examples, a tree is written in **level order** (row by row, left to right), with `null` for a missing child, exactly like LeetCode.",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "Any encoding works if decoding gives back [1, 2, 3, null, null, 4, 5]."
+    },
+    {
+      "test": 2
+    }
+  ],
+  "constraints": [
+    "The number of nodes is in the range `[0, 10^4]`.",
+    "`-1000 <= Node.val <= 1000`"
+  ],
+  "pattern": "Preorder DFS writing a marker for every null child; read it back in the same order.",
+  "spec": {
+    "kind": "codec"
+  },
+  "starterCode": {
+    "python": "# TreeNode is already defined for you:\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\nclass Codec:\n    def serialize(self, root):\n        \"\"\"Tree -> string.\"\"\"\n        pass\n\n    def deserialize(self, data):\n        \"\"\"String -> tree (return the root).\"\"\"\n        pass\n",
+    "javascript": "/**\n * TreeNode is already defined for you:\n * class TreeNode { constructor(val = 0, left = null, right = null) { … } }\n */\nclass Codec {\n  /** @param {TreeNode} root @return {string} */\n  serialize(root) {\n  }\n\n  /** @param {string} data @return {TreeNode} */\n  deserialize(data) {\n  }\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        [
+          1,
+          2,
+          3,
+          null,
+          null,
+          4,
+          5
+        ]
+      ],
+      "expected": [
+        1,
+        2,
+        3,
+        null,
+        null,
+        4,
+        5
+      ]
+    },
+    {
+      "input": [
+        [
+          1
+        ]
+      ],
+      "expected": [
+        1
+      ]
+    },
+    {
+      "input": [
+        []
+      ],
+      "expected": []
+    },
+    {
+      "input": [
+        [
+          -1,
+          0,
+          1
+        ]
+      ],
+      "expected": [
+        -1,
+        0,
+        1
+      ]
+    },
+    {
+      "input": [
+        [
+          1,
+          null,
+          2,
+          null,
+          3,
+          null,
+          4
+        ]
+      ],
+      "expected": [
+        1,
+        null,
+        2,
+        null,
+        3,
+        null,
+        4
+      ]
+    },
+    {
+      "input": [
+        [
+          5,
+          4,
+          7,
+          3,
+          null,
+          2,
+          null,
+          -1,
+          null,
+          9
+        ]
+      ],
+      "expected": [
+        5,
+        4,
+        7,
+        3,
+        null,
+        2,
+        null,
+        -1,
+        null,
+        9
+      ]
+    },
+    {
+      "input": [
+        [
+          1000,
+          -1000,
+          12
+        ]
+      ],
+      "expected": [
+        1000,
+        -1000,
+        12
+      ]
+    }
+  ]
+}

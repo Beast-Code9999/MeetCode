@@ -3,11 +3,34 @@
   "title": "Surrounded Regions",
   "difficulty": "Medium",
   "topic": "graphs",
-  "description": "Capture every region of `\"O\"` that is completely surrounded by `\"X\"` (not connected to the border) by turning it into `\"X\"`. Return the board.",
+  "order": 8,
+  "core": true,
   "functionName": "solve",
+  "params": [
+    "board"
+  ],
+  "description": "You are given an `m x n` matrix `board` containing letters `\"X\"` and `\"O\"`. **Capture** every region that is surrounded:\n\n- A **region** is a group of `\"O\"` cells connected horizontally or vertically.\n- A region is **surrounded** if none of its cells is on the border of the board.\n- To capture a surrounded region, replace all of its `\"O\"`s with `\"X\"`s.\n\nModify `board` **in place**; the judge checks it after your function returns.",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "The middle region is captured. The \"O\" on the bottom edge is not surrounded, so it stays."
+    },
+    {
+      "test": 1
+    }
+  ],
+  "constraints": [
+    "`m == board.length`, `n == board[i].length`",
+    "`1 <= m, n <= 200`",
+    "`board[i][j]` is `\"X\"` or `\"O\"`."
+  ],
+  "pattern": "Mark every \"O\" connected to the border as safe (DFS from the edges); flip the rest.",
+  "spec": {
+    "inPlace": 0
+  },
   "starterCode": {
-    "python": "def solve(board):\n    pass\n",
-    "javascript": "function solve(board) {\n}\n"
+    "python": "def solve(board):\n    # modify in place; no need to return anything\n    pass\n",
+    "javascript": "function solve(board) {\n  // modify in place; no need to return anything\n}\n"
   },
   "tests": [
     {
@@ -138,6 +161,82 @@
         [
           "X",
           "O",
+          "X"
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          [
+            "O",
+            "X",
+            "O"
+          ],
+          [
+            "X",
+            "O",
+            "X"
+          ],
+          [
+            "O",
+            "O",
+            "O"
+          ]
+        ]
+      ],
+      "expected": [
+        [
+          "O",
+          "X",
+          "O"
+        ],
+        [
+          "X",
+          "O",
+          "X"
+        ],
+        [
+          "O",
+          "O",
+          "O"
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          [
+            "X",
+            "X",
+            "X"
+          ],
+          [
+            "X",
+            "O",
+            "X"
+          ],
+          [
+            "X",
+            "X",
+            "X"
+          ]
+        ]
+      ],
+      "expected": [
+        [
+          "X",
+          "X",
+          "X"
+        ],
+        [
+          "X",
+          "X",
+          "X"
+        ],
+        [
+          "X",
+          "X",
           "X"
         ]
       ]

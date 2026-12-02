@@ -3,113 +3,114 @@
   "title": "Same Tree",
   "difficulty": "Easy",
   "topic": "trees",
-  "description": "Return `true` if the two binary trees have identical shape and values.\n\nTrees are plain objects: `{\"val\": 1, \"left\": <node or null>, \"right\": <node or null>}` (a `dict` in Python). An empty tree is `null`/`None`.",
+  "order": 5,
+  "core": true,
   "functionName": "is_same_tree",
+  "params": [
+    "p",
+    "q"
+  ],
+  "description": "Given the roots of two binary trees `p` and `q`, return `true` if they are **the same**: structurally identical, with the same value in every corresponding node.\n\nIn the examples, a tree is written in **level order** (row by row, left to right), with `null` for a missing child, exactly like LeetCode.",
+  "examples": [
+    {
+      "test": 0
+    },
+    {
+      "test": 1,
+      "explanation": "Same values, but 2 is a left child in one tree and a right child in the other."
+    }
+  ],
+  "constraints": [
+    "The number of nodes in both trees is in the range `[0, 100]`.",
+    "`-10^4 <= Node.val <= 10^4`"
+  ],
+  "pattern": "Recursion on both trees at once: equal roots, then equal left subtrees and equal right subtrees.",
+  "spec": {
+    "args": [
+      "tree",
+      "tree"
+    ]
+  },
   "starterCode": {
-    "python": "def is_same_tree(p, q):\n    pass\n",
-    "javascript": "function isSameTree(p, q) {\n}\n"
+    "python": "# TreeNode is already defined for you:\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\ndef is_same_tree(p, q):\n    pass\n",
+    "javascript": "/**\n * TreeNode is already defined for you:\n * class TreeNode { constructor(val = 0, left = null, right = null) { this.val = val; this.left = left; this.right = right } }\n */\nfunction isSameTree(p, q) {\n}\n"
   },
   "tests": [
     {
       "input": [
-        {
-          "val": 1,
-          "left": {
-            "val": 2,
-            "left": null,
-            "right": null
-          },
-          "right": {
-            "val": 3,
-            "left": null,
-            "right": null
-          }
-        },
-        {
-          "val": 1,
-          "left": {
-            "val": 2,
-            "left": null,
-            "right": null
-          },
-          "right": {
-            "val": 3,
-            "left": null,
-            "right": null
-          }
-        }
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          2,
+          3
+        ]
       ],
       "expected": true
     },
     {
       "input": [
-        {
-          "val": 1,
-          "left": {
-            "val": 2,
-            "left": null,
-            "right": null
-          },
-          "right": null
-        },
-        {
-          "val": 1,
-          "left": null,
-          "right": {
-            "val": 2,
-            "left": null,
-            "right": null
-          }
-        }
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          null,
+          2
+        ]
       ],
       "expected": false
     },
     {
       "input": [
-        {
-          "val": 1,
-          "left": {
-            "val": 2,
-            "left": null,
-            "right": null
-          },
-          "right": {
-            "val": 1,
-            "left": null,
-            "right": null
-          }
-        },
-        {
-          "val": 1,
-          "left": {
-            "val": 1,
-            "left": null,
-            "right": null
-          },
-          "right": {
-            "val": 2,
-            "left": null,
-            "right": null
-          }
-        }
+        [
+          1,
+          2,
+          1
+        ],
+        [
+          1,
+          1,
+          2
+        ]
       ],
       "expected": false
     },
     {
       "input": [
-        null,
-        null
+        [],
+        []
       ],
       "expected": true
     },
     {
       "input": [
-        {
-          "val": 5,
-          "left": null,
-          "right": null
-        },
-        null
+        [
+          5
+        ],
+        []
+      ],
+      "expected": false
+    },
+    {
+      "input": [
+        [
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          1,
+          2,
+          3,
+          null,
+          4
+        ]
       ],
       "expected": false
     }

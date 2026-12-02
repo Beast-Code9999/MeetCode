@@ -2,9 +2,36 @@
   "id": "network-delay-time",
   "title": "Network Delay Time",
   "difficulty": "Medium",
-  "topic": "graphs",
-  "description": "`times[i] = [u, v, w]`: a signal from node `u` reaches `v` after `w` ms. A signal starts at node `k`. How long until all `n` nodes (1…n) have it? Return `-1` if some never do.\n\n```\n[[2,1,1],[2,3,1],[3,4,1]], n = 4, k = 2  →  2\n```",
+  "topic": "advanced-graphs",
+  "order": 3,
+  "core": true,
   "functionName": "network_delay_time",
+  "params": [
+    "times",
+    "n",
+    "k"
+  ],
+  "description": "You are given a network of `n` nodes labelled `1` to `n`, and `times`, a list of travel times as **directed** edges `times[i] = [u, v, w]`: a signal sent from `u` reaches `v` after `w` time.\n\nWe send a signal from a given node `k`. Return the **minimum time** it takes for all `n` nodes to receive the signal. If some node can never receive it, return `-1`.",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "From node 2, nodes 1 and 3 hear the signal at time 1, and node 4 at time 2."
+    },
+    {
+      "test": 2,
+      "explanation": "Node 2 has no way to reach node 1."
+    }
+  ],
+  "constraints": [
+    "`1 <= k <= n <= 100`",
+    "`1 <= times.length <= 6000`",
+    "`times[i].length == 3`",
+    "`1 <= u, v <= n`",
+    "`u != v`",
+    "`0 <= w <= 100`",
+    "All the pairs `(u, v)` are unique."
+  ],
+  "pattern": "Dijkstra's shortest paths from k with a min-heap; the answer is the largest distance.",
   "starterCode": {
     "python": "def network_delay_time(times, n, k):\n    pass\n",
     "javascript": "function networkDelayTime(times, n, k) {\n}\n"
@@ -85,6 +112,49 @@
         1
       ],
       "expected": 3
+    },
+    {
+      "input": [
+        [
+          [
+            1,
+            2,
+            1
+          ],
+          [
+            2,
+            3,
+            1
+          ],
+          [
+            3,
+            4,
+            1
+          ],
+          [
+            1,
+            4,
+            10
+          ]
+        ],
+        4,
+        1
+      ],
+      "expected": 3
+    },
+    {
+      "input": [
+        [
+          [
+            1,
+            2,
+            5
+          ]
+        ],
+        3,
+        1
+      ],
+      "expected": -1
     }
   ]
 }

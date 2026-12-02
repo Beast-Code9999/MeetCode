@@ -2,9 +2,30 @@
   "id": "longest-common-subsequence",
   "title": "Longest Common Subsequence",
   "difficulty": "Medium",
-  "topic": "dp",
-  "description": "Return the length of the longest subsequence common to both strings (0 if none).\n\n```\n\"abcde\", \"ace\"  →  3\n```",
+  "topic": "2d-dp",
+  "order": 2,
+  "core": true,
   "functionName": "longest_common_subsequence",
+  "params": [
+    "text1",
+    "text2"
+  ],
+  "description": "Given two strings `text1` and `text2`, return the length of their **longest common subsequence**. If there is no common subsequence, return `0`.\n\nA subsequence is formed from a string by deleting some characters (possibly none) without changing the order of the rest. For example, `\"ace\"` is a subsequence of `\"abcde\"`.",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "The longest common subsequence is \"ace\"."
+    },
+    {
+      "test": 2,
+      "explanation": "No letters in common."
+    }
+  ],
+  "constraints": [
+    "`1 <= text1.length, text2.length <= 1000`",
+    "`text1` and `text2` consist of lowercase English letters."
+  ],
+  "pattern": "dp[i][j] = dp[i-1][j-1] + 1 if the letters match, else max(dp[i-1][j], dp[i][j-1]).",
   "starterCode": {
     "python": "def longest_common_subsequence(text1, text2):\n    pass\n",
     "javascript": "function longestCommonSubsequence(text1, text2) {\n}\n"
@@ -44,6 +65,13 @@
         "jmjkbkjkv"
       ],
       "expected": 1
+    },
+    {
+      "input": [
+        "oxcpqrsvwf",
+        "shmtulqrypy"
+      ],
+      "expected": 2
     }
   ]
 }

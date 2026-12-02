@@ -3,8 +3,33 @@
   "title": "Valid Palindrome",
   "difficulty": "Easy",
   "topic": "two-pointers",
-  "description": "Ignoring case and non-alphanumeric characters, is `s` a palindrome?\n\n```\n\"A man, a plan, a canal: Panama\"  →  true\n```",
+  "order": 1,
+  "core": true,
   "functionName": "is_valid_palindrome",
+  "params": [
+    "s"
+  ],
+  "description": "A phrase is a **palindrome** if, after converting all uppercase letters to lowercase and removing every non-alphanumeric character, it reads the same forward and backward.\n\nGiven a string `s`, return `true` if it is a palindrome, or `false` otherwise.",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "After cleaning: \"amanaplanacanalpanama\", which reads the same both ways."
+    },
+    {
+      "test": 1,
+      "explanation": "\"raceacar\" is not a palindrome."
+    },
+    {
+      "test": 2,
+      "explanation": "After cleaning, s is an empty string, which counts as a palindrome."
+    }
+  ],
+  "constraints": [
+    "`1 <= s.length <= 2 * 10^5`",
+    "`s` consists only of printable ASCII characters."
+  ],
+  "followUp": "Can you do it in O(1) extra space, without building a cleaned copy of the string?",
+  "pattern": "Two pointers from both ends, skipping non-alphanumeric characters.",
   "starterCode": {
     "python": "def is_valid_palindrome(s):\n    pass\n",
     "javascript": "function isValidPalindrome(s) {\n}\n"
@@ -37,6 +62,18 @@
     {
       "input": [
         "No lemon, no melon"
+      ],
+      "expected": true
+    },
+    {
+      "input": [
+        "ab_a"
+      ],
+      "expected": true
+    },
+    {
+      "input": [
+        ".,"
       ],
       "expected": true
     }

@@ -2,9 +2,31 @@
   "id": "target-sum",
   "title": "Target Sum",
   "difficulty": "Medium",
-  "topic": "dp",
-  "description": "Put a `+` or `-` in front of every number in `nums`. How many sign choices make the expression equal `target`?\n\n```\n[1, 1, 1, 1, 1], target 3  →  5\n```",
+  "topic": "2d-dp",
+  "order": 5,
+  "core": true,
   "functionName": "find_target_sum_ways",
+  "params": [
+    "nums",
+    "target"
+  ],
+  "description": "You are given an integer array `nums` and an integer `target`. Build an expression by adding one of the symbols `+` and `-` before **each** integer in `nums` and then concatenating them all. For example, with `nums = [2, 1]` you can build `+2-1`.\n\nReturn the **number of different expressions** you can build that evaluate to `target`.",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "There are five ways: -1+1+1+1+1, +1-1+1+1+1, +1+1-1+1+1, +1+1+1-1+1 and +1+1+1+1-1."
+    },
+    {
+      "test": 1
+    }
+  ],
+  "constraints": [
+    "`1 <= nums.length <= 20`",
+    "`0 <= nums[i] <= 1000`",
+    "`0 <= sum(nums[i]) <= 1000`",
+    "`-1000 <= target <= 1000`"
+  ],
+  "pattern": "DP over the running sum: a map from each reachable sum to the number of ways to reach it.",
   "starterCode": {
     "python": "def find_target_sum_ways(nums, target):\n    pass\n",
     "javascript": "function findTargetSumWays(nums, target) {\n}\n"
@@ -64,6 +86,17 @@
         7
       ],
       "expected": 0
+    },
+    {
+      "input": [
+        [
+          0,
+          0,
+          0
+        ],
+        0
+      ],
+      "expected": 8
     }
   ]
 }

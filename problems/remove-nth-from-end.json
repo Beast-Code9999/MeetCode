@@ -1,90 +1,126 @@
 {
   "id": "remove-nth-from-end",
-  "title": "Remove Nth Node From End",
+  "title": "Remove Nth Node From End of List",
   "difficulty": "Medium",
   "topic": "linked-list",
-  "description": "Remove the `n`-th node from the **end** of the list and return the head. Can you do it in one pass?\n\nLinked lists are plain objects: `{\"val\": 1, \"next\": <node or null>}` (a `dict` in Python). An empty list is `null`/`None`.\n\n```\n1→2→3→4→5, n = 2   →   1→2→3→5\n```",
+  "order": 6,
+  "core": true,
   "functionName": "remove_nth_from_end",
+  "params": [
+    "head",
+    "n"
+  ],
+  "description": "Given the `head` of a linked list, remove the `n`-th node **from the end** of the list and return its head.",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "The 2nd node from the end is 4."
+    },
+    {
+      "test": 1,
+      "explanation": "Removing the only node leaves an empty list."
+    }
+  ],
+  "constraints": [
+    "The number of nodes is `sz`, where `1 <= sz <= 30`.",
+    "`0 <= Node.val <= 100`",
+    "`1 <= n <= sz`"
+  ],
+  "followUp": "Could you do this in one pass?",
+  "pattern": "Two pointers n apart (with a dummy head); when the front one hits the end, the back one is just before the target.",
+  "spec": {
+    "args": [
+      "list"
+    ],
+    "returns": "list"
+  },
   "starterCode": {
-    "python": "def remove_nth_from_end(head, n):\n    pass\n",
-    "javascript": "function removeNthFromEnd(head, n) {\n}\n"
+    "python": "# ListNode is already defined for you:\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\ndef remove_nth_from_end(head, n):\n    pass\n",
+    "javascript": "/**\n * ListNode is already defined for you:\n * class ListNode { constructor(val = 0, next = null) { this.val = val; this.next = next } }\n */\nfunction removeNthFromEnd(head, n) {\n}\n"
   },
   "tests": [
     {
       "input": [
-        {
-          "val": 1,
-          "next": {
-            "val": 2,
-            "next": {
-              "val": 3,
-              "next": {
-                "val": 4,
-                "next": {
-                  "val": 5,
-                  "next": null
-                }
-              }
-            }
-          }
-        },
+        [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
         2
       ],
-      "expected": {
-        "val": 1,
-        "next": {
-          "val": 2,
-          "next": {
-            "val": 3,
-            "next": {
-              "val": 5,
-              "next": null
-            }
-          }
-        }
-      }
+      "expected": [
+        1,
+        2,
+        3,
+        5
+      ]
     },
     {
       "input": [
-        {
-          "val": 1,
-          "next": null
-        },
+        [
+          1
+        ],
         1
       ],
-      "expected": null
+      "expected": []
     },
     {
       "input": [
-        {
-          "val": 1,
-          "next": {
-            "val": 2,
-            "next": null
-          }
-        },
+        [
+          1,
+          2
+        ],
         1
       ],
-      "expected": {
-        "val": 1,
-        "next": null
-      }
+      "expected": [
+        1
+      ]
     },
     {
       "input": [
-        {
-          "val": 1,
-          "next": {
-            "val": 2,
-            "next": null
-          }
-        },
+        [
+          1,
+          2
+        ],
         2
       ],
-      "expected": {
-        "val": 2,
-        "next": null
-      }
+      "expected": [
+        2
+      ]
+    },
+    {
+      "input": [
+        [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        5
+      ],
+      "expected": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "input": [
+        [
+          1,
+          2,
+          3
+        ],
+        1
+      ],
+      "expected": [
+        1,
+        2
+      ]
     }
   ]
 }

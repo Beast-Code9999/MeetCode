@@ -2,9 +2,28 @@
   "id": "spiral-matrix",
   "title": "Spiral Matrix",
   "difficulty": "Medium",
-  "topic": "arrays",
-  "description": "Return all elements of the matrix in clockwise spiral order.\n\n```\n[[1,2,3],[4,5,6],[7,8,9]]  →  [1,2,3,6,9,8,7,4,5]\n```",
+  "topic": "math-geometry",
+  "order": 5,
+  "core": true,
   "functionName": "spiral_order",
+  "params": [
+    "matrix"
+  ],
+  "description": "Given an `m x n` `matrix`, return **all elements** of the matrix in **spiral order**: along the top row, down the right side, back along the bottom, up the left side, and so on inward, clockwise.",
+  "examples": [
+    {
+      "test": 0
+    },
+    {
+      "test": 1
+    }
+  ],
+  "constraints": [
+    "`m == matrix.length`, `n == matrix[i].length`",
+    "`1 <= m, n <= 10`",
+    "`-100 <= matrix[i][j] <= 100`"
+  ],
+  "pattern": "Keep four boundaries (top, bottom, left, right) and shrink each after walking it.",
   "starterCode": {
     "python": "def spiral_order(matrix):\n    pass\n",
     "javascript": "function spiralOrder(matrix) {\n}\n"
@@ -115,6 +134,44 @@
         4,
         6,
         5,
+        3
+      ]
+    },
+    {
+      "input": [
+        [
+          [
+            1,
+            2,
+            3,
+            4
+          ]
+        ]
+      ],
+      "expected": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "input": [
+        [
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ]
+        ]
+      ],
+      "expected": [
+        1,
+        2,
         3
       ]
     }

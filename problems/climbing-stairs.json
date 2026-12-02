@@ -2,9 +2,28 @@
   "id": "climbing-stairs",
   "title": "Climbing Stairs",
   "difficulty": "Easy",
-  "topic": "dp",
+  "topic": "1d-dp",
+  "order": 1,
+  "core": true,
   "functionName": "climb_stairs",
-  "description": "You are climbing a staircase with `n` steps. Each time you can climb 1 or 2 steps. In how many distinct ways can you reach the top?\n\n**Example**\n```\nn = 3  →  3   (1+1+1, 1+2, 2+1)\n```",
+  "params": [
+    "n"
+  ],
+  "description": "You are climbing a staircase. It takes `n` steps to reach the top.\n\nEach time you can climb either **1 or 2 steps**. In how many distinct ways can you climb to the top?",
+  "examples": [
+    {
+      "test": 1,
+      "explanation": "Two ways: 1 + 1, or 2."
+    },
+    {
+      "test": 2,
+      "explanation": "Three ways: 1 + 1 + 1, 1 + 2, or 2 + 1."
+    }
+  ],
+  "constraints": [
+    "`1 <= n <= 45`"
+  ],
+  "pattern": "ways(n) = ways(n - 1) + ways(n - 2): the Fibonacci recurrence, with two running variables.",
   "starterCode": {
     "python": "def climb_stairs(n):\n    pass\n",
     "javascript": "function climbStairs(n) {\n}\n"

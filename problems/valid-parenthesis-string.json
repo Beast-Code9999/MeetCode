@@ -1,0 +1,91 @@
+{
+  "id": "valid-parenthesis-string",
+  "title": "Valid Parenthesis String",
+  "difficulty": "Medium",
+  "topic": "greedy",
+  "order": 8,
+  "core": true,
+  "functionName": "check_valid_string",
+  "params": [
+    "s"
+  ],
+  "description": "Given a string `s` containing only three types of characters, `'('`, `')'` and `'*'`, return `true` if `s` is **valid**.\n\n- Every left parenthesis `'('` must have a corresponding right parenthesis `')'`, and it must come before it.\n- Every right parenthesis `')'` must have a corresponding left parenthesis `'('` before it.\n- `'*'` can be treated as a single right parenthesis `')'`, a single left parenthesis `'('`, or an empty string `\"\"`.",
+  "examples": [
+    {
+      "test": 0
+    },
+    {
+      "test": 1,
+      "explanation": "Treat the * as empty."
+    },
+    {
+      "test": 2,
+      "explanation": "Treat the * as \"(\"."
+    }
+  ],
+  "constraints": [
+    "`1 <= s.length <= 100`",
+    "`s[i]` is `(`, `)` or `*`."
+  ],
+  "pattern": "Greedy range: track the lowest and highest possible number of open brackets.",
+  "starterCode": {
+    "python": "def check_valid_string(s):\n    pass\n",
+    "javascript": "function checkValidString(s) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        "()"
+      ],
+      "expected": true
+    },
+    {
+      "input": [
+        "(*)"
+      ],
+      "expected": true
+    },
+    {
+      "input": [
+        "(*))"
+      ],
+      "expected": true
+    },
+    {
+      "input": [
+        "(("
+      ],
+      "expected": false
+    },
+    {
+      "input": [
+        ")*"
+      ],
+      "expected": false
+    },
+    {
+      "input": [
+        "*("
+      ],
+      "expected": false
+    },
+    {
+      "input": [
+        "(((((*(()((((*((**(((()()*)()()()*((((**)())*)*)))))))(())(()))())((*()()(((()((()*(())*(()**)()(())"
+      ],
+      "expected": false
+    },
+    {
+      "input": [
+        "**((*"
+      ],
+      "expected": false
+    },
+    {
+      "input": [
+        "(*()*)*"
+      ],
+      "expected": true
+    }
+  ]
+}

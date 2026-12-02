@@ -2,9 +2,31 @@
   "id": "minimum-window-substring",
   "title": "Minimum Window Substring",
   "difficulty": "Hard",
-  "topic": "hash-map",
-  "description": "🐉 **Boss of Hash Map Harbour.** Return the shortest substring of `s` containing every character of `t` (with multiplicity). If several are equally short, return the **leftmost**. Return `\"\"` if none.\n\n```\n\"ADOBECODEBANC\", \"ABC\"  →  \"BANC\"\n```",
+  "topic": "sliding-window",
+  "order": 7,
+  "core": true,
   "functionName": "min_window",
+  "params": [
+    "s",
+    "t"
+  ],
+  "description": "Given two strings `s` and `t`, return the **minimum window substring** of `s` such that every character in `t` (**including duplicates**) is included in the window. If there is no such substring, return the empty string `\"\"`.\n\nThe test cases are generated so that the answer is unique.",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "\"BANC\" contains A, B and C, and no shorter window does."
+    },
+    {
+      "test": 2,
+      "explanation": "t needs two a's, but s has only one."
+    }
+  ],
+  "constraints": [
+    "`1 <= s.length, t.length <= 10^5`",
+    "`s` and `t` consist of uppercase and lowercase English letters."
+  ],
+  "followUp": "Can you find an algorithm that runs in O(m + n) time?",
+  "pattern": "Sliding window with a \"still needed\" counter: expand until valid, then shrink as far as possible.",
   "starterCode": {
     "python": "def min_window(s, t):\n    pass\n",
     "javascript": "function minWindow(s, t) {\n}\n"
@@ -47,10 +69,10 @@
     },
     {
       "input": [
-        "xyzyx",
-        "yx"
+        "cabwefgewcwaefgcf",
+        "cae"
       ],
-      "expected": "xy"
+      "expected": "cwae"
     }
   ]
 }

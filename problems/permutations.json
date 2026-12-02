@@ -3,8 +3,29 @@
   "title": "Permutations",
   "difficulty": "Medium",
   "topic": "backtracking",
-  "description": "Return every ordering of the distinct numbers in `nums`. Return the list **sorted lexicographically** (compare element by element; a shorter list that is a prefix comes first, like Python's `sorted`).\n\n```\n[1, 2]  →  [[1, 2], [2, 1]]\n```",
+  "order": 4,
+  "core": true,
   "functionName": "permute",
+  "params": [
+    "nums"
+  ],
+  "description": "Given an array `nums` of **distinct** integers, return all the possible **permutations** (orderings). You can return the answer in **any order**.",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "3 distinct numbers have 3! = 6 orderings."
+    },
+    {
+      "test": 1
+    }
+  ],
+  "constraints": [
+    "`1 <= nums.length <= 6`",
+    "`-10 <= nums[i] <= 10`",
+    "All the integers of `nums` are unique."
+  ],
+  "pattern": "Backtracking: pick any unused number for the next position.",
+  "compare": "any-order",
   "starterCode": {
     "python": "def permute(nums):\n    pass\n",
     "javascript": "function permute(nums) {\n}\n"
@@ -119,6 +140,180 @@
           3,
           2,
           1
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          -1,
+          0,
+          1,
+          2
+        ]
+      ],
+      "expected": [
+        [
+          -1,
+          0,
+          1,
+          2
+        ],
+        [
+          -1,
+          0,
+          2,
+          1
+        ],
+        [
+          -1,
+          1,
+          0,
+          2
+        ],
+        [
+          -1,
+          1,
+          2,
+          0
+        ],
+        [
+          -1,
+          2,
+          0,
+          1
+        ],
+        [
+          -1,
+          2,
+          1,
+          0
+        ],
+        [
+          0,
+          -1,
+          1,
+          2
+        ],
+        [
+          0,
+          -1,
+          2,
+          1
+        ],
+        [
+          0,
+          1,
+          -1,
+          2
+        ],
+        [
+          0,
+          1,
+          2,
+          -1
+        ],
+        [
+          0,
+          2,
+          -1,
+          1
+        ],
+        [
+          0,
+          2,
+          1,
+          -1
+        ],
+        [
+          1,
+          -1,
+          0,
+          2
+        ],
+        [
+          1,
+          -1,
+          2,
+          0
+        ],
+        [
+          1,
+          0,
+          -1,
+          2
+        ],
+        [
+          1,
+          0,
+          2,
+          -1
+        ],
+        [
+          1,
+          2,
+          -1,
+          0
+        ],
+        [
+          1,
+          2,
+          0,
+          -1
+        ],
+        [
+          2,
+          -1,
+          0,
+          1
+        ],
+        [
+          2,
+          -1,
+          1,
+          0
+        ],
+        [
+          2,
+          0,
+          -1,
+          1
+        ],
+        [
+          2,
+          0,
+          1,
+          -1
+        ],
+        [
+          2,
+          1,
+          -1,
+          0
+        ],
+        [
+          2,
+          1,
+          0,
+          -1
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          5,
+          9
+        ]
+      ],
+      "expected": [
+        [
+          5,
+          9
+        ],
+        [
+          9,
+          5
         ]
       ]
     }

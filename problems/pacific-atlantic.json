@@ -3,8 +3,30 @@
   "title": "Pacific Atlantic Water Flow",
   "difficulty": "Medium",
   "topic": "graphs",
-  "description": "Rain flows from a cell to a neighbour with **equal or lower** height. The Pacific touches the top and left edges, the Atlantic the bottom and right. Return every `[row, col]` that can drain into both oceans, sorted.",
+  "order": 7,
+  "core": true,
   "functionName": "pacific_atlantic",
+  "params": [
+    "heights"
+  ],
+  "description": "There is an `m x n` island bordering the **Pacific Ocean** (its top and left edges) and the **Atlantic Ocean** (its bottom and right edges). You are given `heights`, where `heights[r][c]` is the height above sea level of cell `(r, c)`.\n\nRain water can flow from a cell to a neighbouring cell (north, south, east or west) if the neighbour's height is **less than or equal to** the current cell's. Water can flow from any cell adjacent to an ocean into that ocean.\n\nReturn a list of grid coordinates `[r, c]` from which rain water can flow to **both** oceans, in any order.",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "For example, from [2, 2] (height 5) water can run up-left to the Pacific and down-right to the Atlantic."
+    },
+    {
+      "test": 1,
+      "explanation": "A single cell touches both oceans."
+    }
+  ],
+  "constraints": [
+    "`m == heights.length`, `n == heights[r].length`",
+    "`1 <= m, n <= 200`",
+    "`0 <= heights[r][c] <= 10^5`"
+  ],
+  "pattern": "Reverse the flow: DFS uphill from each ocean's edge, then intersect the two reachable sets.",
+  "compare": "any-order",
   "starterCode": {
     "python": "def pacific_atlantic(heights):\n    pass\n",
     "javascript": "function pacificAtlantic(heights) {\n}\n"
@@ -180,6 +202,101 @@
         [
           2,
           2
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            8,
+            9,
+            4
+          ],
+          [
+            7,
+            6,
+            5
+          ]
+        ]
+      ],
+      "expected": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      ],
+      "expected": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
         ]
       ]
     }

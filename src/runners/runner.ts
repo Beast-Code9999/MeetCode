@@ -1,6 +1,6 @@
 import type { Language, TestCase } from '../lib/problems'
-import { deepEqual } from './compare'
-import type { RunRequest, WorkerMessage } from './types'
+import { judgeEqual, type CompareMode } from './compare'
+import type { ProblemSpec, RunRequest, WorkerMessage } from './types'
 
 export const RUN_TIMEOUT_MS = 5000
 
@@ -59,7 +59,7 @@ export function warmup(lang: Language): Promise<void> {
   return getSlot(lang).ready
 }
 
-async function run(lang: Language, code: string, functionName: string, tests: TestCase[]): Promise<RunResult> {
+async function run(lang: Language, code: string, functionName: string, tests: TestCase[], spec: ProblemSpec = {}, compare: CompareMode = 'exact'): Promise<RunResult> {
   let slot = getSlot(lang)
   try {
     await slot.ready
@@ -92,7 +92,7 @@ async function run(lang: Language, code: string, functionName: string, tests: Te
         actual: o.actual,
         error: o.error,
         ms: o.ms,
-        passed: o.error === undefined && deepEqual(o.actual, tests[i].expected),
+        passed: o.error === undefined && judgeEqual(o.actual, tests[i].expected, compare, tests[i].input),
       }))
       const testsPassed = results.filter((r) => r.passed).length
       resolve({
@@ -105,12 +105,12 @@ async function run(lang: Language, code: string, functionName: string, tests: Te
         stdout: msg.stdout,
       })
     }
-    const req: RunRequest = { code, functionName, tests }
+    const req: RunRequest = { code, functionName, tests, spec }
     slot.worker.postMessage(req)
   })
 }
 
-export const runPython = (code: string, functionName: string, tests: TestCase[]) => run('python', code, functionName, tests)
-export const runJS = (code: string, functionName: string, tests: TestCase[]) => run('javascript', code, functionName, tests)
-export const runCode = (lang: Language, code: string, functionName: string, tests: TestCase[]) =>
-  lang === 'python' ? runPython(code, functionName, tests) : runJS(code, functionName, tests)
+export const runPython = (code: string, functionName: string, tests: TestCase[], spec?: ProblemSpec, compare?: CompareMode) => run('python', code, functionName, tests, spec, compare)
+export const runJS = (code: string, functionName: string, tests: TestCase[], spec?: ProblemSpec, compare?: CompareMode) => run('javascript', code, functionName, tests, spec, compare)
+export const runCode = (lang: Language, code: string, functionName: string, tests: TestCase[], spec?: ProblemSpec, compare?: CompareMode) =>
+  run(lang, code, functionName, tests, spec, compare)

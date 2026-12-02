@@ -3,8 +3,33 @@
   "title": "Word Search II",
   "difficulty": "Hard",
   "topic": "tries",
-  "description": "🐉 **Boss of the Cattle Station Strings.** Return every word from `words` that can be traced in the grid (adjacent cells, each used once per word), **sorted alphabetically**.\n\n```\nwords = [\"oath\", \"pea\", \"eat\", \"rain\"]  →  [\"eat\", \"oath\"]\n```",
+  "order": 3,
+  "core": true,
   "functionName": "find_words",
+  "params": [
+    "board",
+    "words"
+  ],
+  "description": "Given an `m x n` `board` of characters and a list of strings `words`, return **all the words** that can be found on the board. You may return them in any order.\n\nEach word must be built from letters of sequentially **adjacent** cells (horizontally or vertically neighbouring). The same cell may not be used more than once in a word.",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "\"oath\" and \"eat\" can be traced on the board; \"pea\" and \"rain\" cannot."
+    },
+    {
+      "test": 1,
+      "explanation": "\"abcb\" would have to reuse the b."
+    }
+  ],
+  "constraints": [
+    "`1 <= m, n <= 12`",
+    "`board[i][j]` is a lowercase English letter.",
+    "`1 <= words.length <= 3 * 10^4`",
+    "`1 <= words[i].length <= 10`",
+    "All the strings in `words` are unique."
+  ],
+  "pattern": "Put every word in a trie, then DFS the board once, walking the trie alongside the path.",
+  "compare": "any-order",
   "starterCode": {
     "python": "def find_words(board, words):\n    pass\n",
     "javascript": "function findWords(board, words) {\n}\n"
@@ -125,6 +150,56 @@
         "eta",
         "oat",
         "oath"
+      ]
+    },
+    {
+      "input": [
+        [
+          [
+            "a",
+            "a"
+          ]
+        ],
+        [
+          "aaa"
+        ]
+      ],
+      "expected": []
+    },
+    {
+      "input": [
+        [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "c",
+            "d"
+          ]
+        ],
+        [
+          "ab",
+          "cb",
+          "ad",
+          "bd",
+          "ac",
+          "ca",
+          "da",
+          "bc",
+          "db",
+          "adcb",
+          "dabc",
+          "abb",
+          "acb"
+        ]
+      ],
+      "expected": [
+        "ab",
+        "ac",
+        "bd",
+        "ca",
+        "db"
       ]
     }
   ]

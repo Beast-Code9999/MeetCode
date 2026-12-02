@@ -50,7 +50,8 @@ Build command `npm run build`, output `dist/`, env vars as in `.env`. `public/_r
 | | |
 |---|---|
 | `npm run dev` / `build` / `lint` | the usual |
-| `npm test` | Vitest: ranking rules, Elo, crowns, modifiers, Darwin time, pixel engine, critter art (every hat fits every species), social helpers, guest mode helpers, sky/seasons/weather, critter homes, theme readability |
+| `npm test` | Vitest: ranking rules, Elo, crowns, modifiers, Darwin time, pixel engine, critter art (every hat fits every species), social helpers, guest mode helpers, sky/seasons/weather, critter homes, theme readability, the JS judge (trees, lists, design classes, codecs, in-place, any-order checks), the NeetCode 150 set |
+| `npm run verify:problems` | prove every problem: reference solutions pass all tests through the real judge (needs `python3`) |
 | `npm run gen:problems` | regenerate `supabase/problems_meta.sql` after editing `problems/` |
 | `npm run gen:sfx` | regenerate the 8-bit sounds in `public/sfx/` |
 | `npm run seed` | demo players (needs `SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY`; refuses non-local URLs unless `SEED_ALLOW_REMOTE=1`) |
@@ -65,8 +66,13 @@ missions, critters, the wardrobe, app themes and guest mode (invisibility, membe
 then asserts balances. Everything runs inside a savepoint that is always rolled back.
 
 ## Adding a problem
-1. Add `problems/<id>.json` (schema in CLAUDE.md, plus `topic`). Trees are `{val,left,right}` objects, linked lists
-   `{val,next}`; design problems take `(ops, args)` and return each call's result.
-2. Add its hint to `problems/hints.json` (hints are revealed server-side only, by the 💡 power-up).
-3. Optionally add it to a quest in `problems/quests.json`.
-4. `npm run gen:problems`, then re-run `supabase/problems_meta.sql`.
+Problems follow LeetCode's format (SPEC §27) and every one is proven correct by a reference solution.
+1. Add `problems/<id>.json` (schema in CLAUDE.md): a statement in your own words, `examples` (indexes into
+   `tests`, with explanations), `constraints`, optional `followUp`, the `pattern` it teaches, its roadmap `topic`
+   and `order`, and at least 6 tests including edge cases. Trees and lists are LeetCode arrays (`[4,2,7,null,3]`)
+   with `spec.args` / `spec.returns` set to `tree` / `list`; design problems are classes (`spec.kind: "design"`).
+2. Add the reference solution `problems/solutions/<id>.py` (never shipped to the browser).
+3. Add its hint to `problems/hints.json` (revealed server-side only, by the 💡 power-up).
+4. `npm run verify:problems`: runs every reference solution through the real judge and checks the page is complete.
+5. Optionally add it to a quest in `problems/quests.json`, then `npm run gen:problems` and re-run
+   `supabase/problems_meta.sql`.

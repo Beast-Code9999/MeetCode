@@ -3,118 +3,122 @@
   "title": "Diameter of Binary Tree",
   "difficulty": "Easy",
   "topic": "trees",
-  "description": "Return the number of **edges** on the longest path between any two nodes (it needn't pass through the root).\n\nTrees are plain objects: `{\"val\": 1, \"left\": <node or null>, \"right\": <node or null>}` (a `dict` in Python). An empty tree is `null`/`None`.",
+  "order": 3,
+  "core": true,
   "functionName": "diameter_of_binary_tree",
+  "params": [
+    "root"
+  ],
+  "description": "Given the `root` of a binary tree, return the length of the **diameter** of the tree: the length of the longest path between **any two nodes**. This path may or may not pass through the root.\n\nThe length of a path is the **number of edges** between its nodes.\n\nIn the examples, a tree is written in **level order** (row by row, left to right), with `null` for a missing child, exactly like LeetCode.",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "The longest path is 4 → 2 → 1 → 3 (or 5 → 2 → 1 → 3): 3 edges."
+    },
+    {
+      "test": 1
+    },
+    {
+      "test": 3,
+      "explanation": "The path 4 → 3 → 2 → 1 is 3 edges long and never branches."
+    }
+  ],
+  "constraints": [
+    "The number of nodes is in the range `[1, 10^4]`.",
+    "`-100 <= Node.val <= 100`"
+  ],
+  "pattern": "DFS returning each subtree's height; at every node, left height + right height is a candidate diameter.",
+  "spec": {
+    "args": [
+      "tree"
+    ]
+  },
   "starterCode": {
-    "python": "def diameter_of_binary_tree(root):\n    pass\n",
-    "javascript": "function diameterOfBinaryTree(root) {\n}\n"
+    "python": "# TreeNode is already defined for you:\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\ndef diameter_of_binary_tree(root):\n    pass\n",
+    "javascript": "/**\n * TreeNode is already defined for you:\n * class TreeNode { constructor(val = 0, left = null, right = null) { this.val = val; this.left = left; this.right = right } }\n */\nfunction diameterOfBinaryTree(root) {\n}\n"
   },
   "tests": [
     {
       "input": [
-        {
-          "val": 1,
-          "left": {
-            "val": 2,
-            "left": {
-              "val": 4,
-              "left": null,
-              "right": null
-            },
-            "right": {
-              "val": 5,
-              "left": null,
-              "right": null
-            }
-          },
-          "right": {
-            "val": 3,
-            "left": null,
-            "right": null
-          }
-        }
+        [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
       ],
       "expected": 3
     },
     {
       "input": [
-        {
-          "val": 1,
-          "left": {
-            "val": 2,
-            "left": null,
-            "right": null
-          },
-          "right": null
-        }
+        [
+          1,
+          2
+        ]
       ],
       "expected": 1
     },
     {
       "input": [
-        {
-          "val": 1,
-          "left": null,
-          "right": null
-        }
+        [
+          1
+        ]
       ],
       "expected": 0
     },
     {
       "input": [
-        {
-          "val": 1,
-          "left": {
-            "val": 2,
-            "left": {
-              "val": 3,
-              "left": {
-                "val": 4,
-                "left": null,
-                "right": null
-              },
-              "right": null
-            },
-            "right": null
-          },
-          "right": null
-        }
+        [
+          1,
+          2,
+          null,
+          3,
+          null,
+          4
+        ]
       ],
       "expected": 3
     },
     {
       "input": [
-        {
-          "val": 1,
-          "left": {
-            "val": 2,
-            "left": {
-              "val": 4,
-              "left": {
-                "val": 6,
-                "left": null,
-                "right": null
-              },
-              "right": null
-            },
-            "right": {
-              "val": 5,
-              "left": null,
-              "right": {
-                "val": 7,
-                "left": null,
-                "right": null
-              }
-            }
-          },
-          "right": {
-            "val": 3,
-            "left": null,
-            "right": null
-          }
-        }
+        [
+          1,
+          2,
+          3,
+          4,
+          5,
+          null,
+          null,
+          6,
+          null,
+          null,
+          7
+        ]
       ],
       "expected": 4
+    },
+    {
+      "input": [
+        [
+          1,
+          2,
+          3,
+          4,
+          5,
+          null,
+          null,
+          6,
+          null,
+          null,
+          7,
+          8,
+          null,
+          null,
+          9
+        ]
+      ],
+      "expected": 6
     }
   ]
 }

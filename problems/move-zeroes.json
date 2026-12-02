@@ -3,11 +3,34 @@
   "title": "Move Zeroes",
   "difficulty": "Easy",
   "topic": "two-pointers",
-  "description": "Move all `0`s to the end while keeping the order of the other elements. **Return the resulting list.**\n\n```\n[0, 1, 0, 3, 12]  →  [1, 3, 12, 0, 0]\n```",
+  "order": 4,
+  "core": false,
   "functionName": "move_zeroes",
+  "params": [
+    "nums"
+  ],
+  "description": "Given an integer array `nums`, move all `0`s to the end of it while keeping the **relative order** of the non-zero elements.\n\nYou must do this **in place**, without making a copy of the array. The judge checks `nums` after your function returns.",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "The non-zero values 1, 3, 12 keep their order; the two zeros move to the end."
+    },
+    {
+      "test": 1
+    }
+  ],
+  "constraints": [
+    "`1 <= nums.length <= 10^4`",
+    "`-2^31 <= nums[i] <= 2^31 - 1`"
+  ],
+  "followUp": "Can you minimize the total number of writes to the array?",
+  "pattern": "Two pointers: a write index for the next non-zero, a read index scanning ahead.",
+  "spec": {
+    "inPlace": 0
+  },
   "starterCode": {
-    "python": "def move_zeroes(nums):\n    pass\n",
-    "javascript": "function moveZeroes(nums) {\n}\n"
+    "python": "def move_zeroes(nums):\n    # modify in place; no need to return anything\n    pass\n",
+    "javascript": "function moveZeroes(nums) {\n  // modify in place; no need to return anything\n}\n"
   },
   "tests": [
     {
@@ -81,6 +104,22 @@
         4,
         5,
         6,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "input": [
+        [
+          0,
+          0,
+          0,
+          7
+        ]
+      ],
+      "expected": [
+        7,
         0,
         0,
         0

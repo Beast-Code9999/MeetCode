@@ -3,108 +3,126 @@
   "title": "Reorder List",
   "difficulty": "Medium",
   "topic": "linked-list",
-  "description": "Rearrange `L0 → L1 → … → Ln` into `L0 → Ln → L1 → Ln-1 → L2 → …` by relinking nodes (don't just change values). Return the head.\n\nLinked lists are plain objects: `{\"val\": 1, \"next\": <node or null>}` (a `dict` in Python). An empty list is `null`/`None`.\n\n```\n1→2→3→4→5   →   1→5→2→4→3\n```",
+  "order": 5,
+  "core": true,
   "functionName": "reorder_list",
+  "params": [
+    "head"
+  ],
+  "description": "You are given the `head` of a singly linked list `L0 → L1 → … → Ln-1 → Ln`. Reorder it to:\n\n`L0 → Ln → L1 → Ln-1 → L2 → Ln-2 → …`\n\nYou may **not** modify the values in the nodes; only the nodes themselves may be relinked. Reorder the list **in place**; the judge reads it from the original head after your function returns.",
+  "examples": [
+    {
+      "test": 0
+    },
+    {
+      "test": 1
+    }
+  ],
+  "constraints": [
+    "The number of nodes is in the range `[1, 5 * 10^4]`.",
+    "`1 <= Node.val <= 1000`"
+  ],
+  "pattern": "Find the middle, reverse the second half, then weave the two halves together.",
+  "spec": {
+    "args": [
+      "list"
+    ],
+    "inPlace": 0
+  },
   "starterCode": {
-    "python": "def reorder_list(head):\n    pass\n",
-    "javascript": "function reorderList(head) {\n}\n"
+    "python": "# ListNode is already defined for you:\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\ndef reorder_list(head):\n    # modify in place; no need to return anything\n    pass\n",
+    "javascript": "/**\n * ListNode is already defined for you:\n * class ListNode { constructor(val = 0, next = null) { this.val = val; this.next = next } }\n */\nfunction reorderList(head) {\n  // modify in place; no need to return anything\n}\n"
   },
   "tests": [
     {
       "input": [
-        {
-          "val": 1,
-          "next": {
-            "val": 2,
-            "next": {
-              "val": 3,
-              "next": {
-                "val": 4,
-                "next": null
-              }
-            }
-          }
-        }
+        [
+          1,
+          2,
+          3,
+          4
+        ]
       ],
-      "expected": {
-        "val": 1,
-        "next": {
-          "val": 4,
-          "next": {
-            "val": 2,
-            "next": {
-              "val": 3,
-              "next": null
-            }
-          }
-        }
-      }
+      "expected": [
+        1,
+        4,
+        2,
+        3
+      ]
     },
     {
       "input": [
-        {
-          "val": 1,
-          "next": {
-            "val": 2,
-            "next": {
-              "val": 3,
-              "next": {
-                "val": 4,
-                "next": {
-                  "val": 5,
-                  "next": null
-                }
-              }
-            }
-          }
-        }
+        [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
       ],
-      "expected": {
-        "val": 1,
-        "next": {
-          "val": 5,
-          "next": {
-            "val": 2,
-            "next": {
-              "val": 4,
-              "next": {
-                "val": 3,
-                "next": null
-              }
-            }
-          }
-        }
-      }
+      "expected": [
+        1,
+        5,
+        2,
+        4,
+        3
+      ]
     },
     {
       "input": [
-        {
-          "val": 1,
-          "next": null
-        }
+        [
+          1
+        ]
       ],
-      "expected": {
-        "val": 1,
-        "next": null
-      }
+      "expected": [
+        1
+      ]
     },
     {
       "input": [
-        {
-          "val": 1,
-          "next": {
-            "val": 2,
-            "next": null
-          }
-        }
+        [
+          1,
+          2
+        ]
       ],
-      "expected": {
-        "val": 1,
-        "next": {
-          "val": 2,
-          "next": null
-        }
-      }
+      "expected": [
+        1,
+        2
+      ]
+    },
+    {
+      "input": [
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "expected": [
+        1,
+        3,
+        2
+      ]
+    },
+    {
+      "input": [
+        [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      ],
+      "expected": [
+        1,
+        6,
+        2,
+        5,
+        3,
+        4
+      ]
     }
   ]
 }

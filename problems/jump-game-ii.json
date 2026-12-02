@@ -3,8 +3,29 @@
   "title": "Jump Game II",
   "difficulty": "Medium",
   "topic": "greedy",
-  "description": "Same jumps as Jump Game (the end is always reachable). Return the **minimum** number of jumps to reach the last index.\n\n```\n[2, 3, 1, 1, 4]  →  2\n```",
+  "order": 3,
+  "core": true,
   "functionName": "jump",
+  "params": [
+    "nums"
+  ],
+  "description": "You are given a 0-indexed array of integers `nums`. You start at index `0`, and `nums[i]` is the maximum length of a forward jump from index `i`.\n\nReturn the **minimum number of jumps** to reach the last index. The test cases are generated such that you can always reach it.",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "Jump 1 step to index 1, then 3 steps to the last index."
+    },
+    {
+      "test": 2,
+      "explanation": "You are already there."
+    }
+  ],
+  "constraints": [
+    "`1 <= nums.length <= 10^4`",
+    "`0 <= nums[i] <= 1000`",
+    "The last index is always reachable."
+  ],
+  "pattern": "Greedy BFS by levels: each jump extends the window of reachable indices as far as possible.",
   "starterCode": {
     "python": "def jump(nums):\n    pass\n",
     "javascript": "function jump(nums) {\n}\n"
@@ -68,6 +89,18 @@
           1,
           0,
           0
+        ]
+      ],
+      "expected": 3
+    },
+    {
+      "input": [
+        [
+          1,
+          2,
+          1,
+          1,
+          1
         ]
       ],
       "expected": 3

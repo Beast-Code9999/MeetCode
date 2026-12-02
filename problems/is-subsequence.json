@@ -3,8 +3,31 @@
   "title": "Is Subsequence",
   "difficulty": "Easy",
   "topic": "two-pointers",
-  "description": "Return `true` if `s` can be formed by deleting some (or no) characters of `t` without reordering.\n\n```\n\"abc\", \"ahbgdc\"  →  true\n\"axc\", \"ahbgdc\"  →  false\n```",
+  "order": 2,
+  "core": false,
   "functionName": "is_subsequence",
+  "params": [
+    "s",
+    "t"
+  ],
+  "description": "Given two strings `s` and `t`, return `true` if `s` is a **subsequence** of `t`, or `false` otherwise.\n\nA subsequence is formed by deleting some (or none) of the characters of `t` without changing the order of the rest. For example, `\"ace\"` is a subsequence of `\"abcde\"`, but `\"aec\"` is not.",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "a, b and c appear in t in that order."
+    },
+    {
+      "test": 1,
+      "explanation": "There is no x in t."
+    }
+  ],
+  "constraints": [
+    "`0 <= s.length <= 100`",
+    "`0 <= t.length <= 10^4`",
+    "`s` and `t` consist of lowercase English letters."
+  ],
+  "followUp": "If you had to check billions of different strings s against the same t, how would you change your approach?",
+  "pattern": "Two pointers: walk t, advancing in s only on a match.",
   "starterCode": {
     "python": "def is_subsequence(s, t):\n    pass\n",
     "javascript": "function isSubsequence(s, t) {\n}\n"
@@ -42,6 +65,13 @@
       "input": [
         "aaa",
         "aabaa"
+      ],
+      "expected": true
+    },
+    {
+      "input": [
+        "b",
+        "abc"
       ],
       "expected": true
     }

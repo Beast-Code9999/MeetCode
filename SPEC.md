@@ -785,6 +785,49 @@ colours and success green never change.
 - Picked in **Settings → App colours**; saved in `profiles.equipped.app_theme`, so it follows you across devices.
   `set_equipped('app_theme', id)` checks free / tier / owned server-side.
 
+### 26.4 Chomp's banter (`src/lib/banter.ts`)
+The home-banner speech bubble is built from what's true right now, then the most relevant lines win
+(priority 5 → 1): a streak dying at midnight, someone within 40 MP above or behind you, an evolution within
+40 MP, a long break, your first solve; then hot streaks, personal bests, being #1 or last, your rival, the
+week's leader, milestones; then the daily, coins, the weather, the season and the hour. It never claims
+anything false (no "0 MP ahead", no streak talk without a streak, no last-place jabs at brand-new players).
+Tap the bubble to hear another line.
+
 **Phase 9: Living billabong**, everything in §26. ✅ Done when: the home banner changes with the clock and
 the weather, every critter has its own home, and a player can switch to any unlocked theme and see the whole
 app recolour.
+
+## 27. Interview-grade problems & the roadmap 🎯 (added 2026-12-02)
+Goal: a player who works through MeetCode can pass a FAANG-style coding interview. The problem set mirrors the
+**NeetCode 150** (the standard interview curriculum) plus 26 warm-ups and extras, 176 problems in total.
+
+### 27.1 LeetCode-faithful judging
+- **Same shapes as LeetCode:** `ListNode`, `TreeNode` and `Node` are predefined; tests store LeetCode arrays
+  (`root = [4,2,7,1,3,6,9]`, `head = [3,2,0,-4], pos = 1`). Design problems are real classes (`LRUCache`,
+  `MinStack`, `Trie`…) driven by method calls; codecs round-trip (`Codec.serialize/deserialize`, `encode/decode`).
+- **In-place** problems (Move Zeroes, Rotate Image…) return nothing; the judge inspects the argument afterwards.
+- **"Return in any order"** is honoured: `any-order`, `any-order-nested`, and validators for problems with many
+  correct answers (`topo-order` for Course Schedule II, `alien-order`, `longest-palindrome`).
+- One judge per language: `src/runners/harness.py` (Pyodide in the browser and the verifier) and
+  `src/runners/judge.ts` (JS worker), kept in step by unit tests that run JS solutions for every input type.
+
+### 27.2 Every problem page
+Statement in our own words · worked **examples** with explanations (real tests, so they are verified) ·
+**constraints** · **follow-up** · ≥ 6 tests (≥ 4 for design) covering edge cases, the rest hidden until you run ·
+the **key idea** (`pattern`) revealed once solved · the 💡 hint power-up as before.
+
+### 27.3 Proven correct
+`npm run verify:problems` runs each problem's reference solution (`problems/solutions/<id>.py`, never shipped to
+the browser) through the real judge against every test, and checks the page is complete (examples, constraints,
+params, starter code, hint, unique tests). Larger expected outputs (e.g. all 92 eight-queens boards) are generated
+by the reference; small hand-written cases double-check it.
+
+### 27.4 The roadmap
+Problems → **Roadmap** shows the 18 NeetCode topics in order (Arrays & Hashing → Two Pointers / Stack → … →
+Advanced Graphs, 2-D DP, Bit Manipulation), what each builds on, progress per topic, solid pills for the NeetCode 150
+and dashed ones for extras, and **Next on your path**: the first unsolved core problem. **Interview readiness**
+grows with NeetCode 150 progress: Just hatched → Finding your feet → Phone-screen ready → Onsite contender →
+Almost interview-ready → FAANG ready.
+
+**Phase 10: Interview-grade problems**, everything in §27. ✅ Done when: every problem verifies, the 150 core
+problems match NeetCode's topic counts, and a player can follow the roadmap from their first Easy to the last Hard.

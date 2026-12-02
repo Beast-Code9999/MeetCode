@@ -3,8 +3,27 @@
   "title": "Largest Rectangle in Histogram",
   "difficulty": "Hard",
   "topic": "stack",
-  "description": "🐉 **Boss of the Stack Swamp.** Bars of width 1 have heights `heights`. Return the area of the largest rectangle.\n\n```\n[2,1,5,6,2,3]  →  10\n```",
+  "order": 9,
+  "core": true,
   "functionName": "largest_rectangle_area",
+  "params": [
+    "heights"
+  ],
+  "description": "Given an array of integers `heights` representing a histogram's bar heights, where every bar has width `1`, return the **area of the largest rectangle** that fits inside the histogram.",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "The bars of height 5 and 6 make a rectangle of height 5 and width 2: area 10."
+    },
+    {
+      "test": 1
+    }
+  ],
+  "constraints": [
+    "`0 <= heights.length <= 10^5`",
+    "`0 <= heights[i] <= 10^4`"
+  ],
+  "pattern": "Monotonic increasing stack: when a bar is shorter, pop and settle the rectangles that end here.",
   "starterCode": {
     "python": "def largest_rectangle_area(heights):\n    pass\n",
     "javascript": "function largestRectangleArea(heights) {\n}\n"

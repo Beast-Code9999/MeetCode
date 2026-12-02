@@ -2,12 +2,35 @@
   "id": "rotate-image",
   "title": "Rotate Image",
   "difficulty": "Medium",
-  "topic": "math",
-  "description": "Rotate the n×n matrix 90° clockwise and return it (try doing it in place).\n\n```\n[[1,2,3],[4,5,6],[7,8,9]]  →  [[7,4,1],[8,5,2],[9,6,3]]\n```",
+  "topic": "math-geometry",
+  "order": 4,
+  "core": true,
   "functionName": "rotate",
+  "params": [
+    "matrix"
+  ],
+  "description": "You are given an `n x n` 2D `matrix` representing an image. Rotate the image by **90 degrees clockwise**.\n\nYou have to rotate the image **in place**, which means you modify the input matrix directly. Do not allocate another 2D matrix. The judge checks `matrix` after your function returns.",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "The first column [7, 4, 1] read bottom-up becomes the first row."
+    },
+    {
+      "test": 1
+    }
+  ],
+  "constraints": [
+    "`n == matrix.length == matrix[i].length`",
+    "`1 <= n <= 20`",
+    "`-1000 <= matrix[i][j] <= 1000`"
+  ],
+  "pattern": "Transpose the matrix, then reverse each row.",
+  "spec": {
+    "inPlace": 0
+  },
   "starterCode": {
-    "python": "def rotate(matrix):\n    pass\n",
-    "javascript": "function rotate(matrix) {\n}\n"
+    "python": "def rotate(matrix):\n    # modify in place; no need to return anything\n    pass\n",
+    "javascript": "function rotate(matrix) {\n  // modify in place; no need to return anything\n}\n"
   },
   "tests": [
     {
@@ -139,6 +162,86 @@
         [
           4,
           2
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          [
+            1,
+            2,
+            3,
+            4
+          ],
+          [
+            5,
+            6,
+            7,
+            8
+          ],
+          [
+            9,
+            10,
+            11,
+            12
+          ],
+          [
+            13,
+            14,
+            15,
+            16
+          ]
+        ]
+      ],
+      "expected": [
+        [
+          13,
+          9,
+          5,
+          1
+        ],
+        [
+          14,
+          10,
+          6,
+          2
+        ],
+        [
+          15,
+          11,
+          7,
+          3
+        ],
+        [
+          16,
+          12,
+          8,
+          4
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          [
+            0,
+            -1
+          ],
+          [
+            -2,
+            -3
+          ]
+        ]
+      ],
+      "expected": [
+        [
+          -2,
+          0
+        ],
+        [
+          -3,
+          -1
         ]
       ]
     }

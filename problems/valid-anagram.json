@@ -2,9 +2,34 @@
   "id": "valid-anagram",
   "title": "Valid Anagram",
   "difficulty": "Easy",
-  "topic": "hash-map",
-  "description": "Return `true` if `t` is an anagram of `s`.\n\n```\n\"anagram\", \"nagaram\"  →  true\n\"rat\", \"car\"          →  false\n```",
+  "topic": "arrays-hashing",
+  "order": 3,
+  "core": true,
   "functionName": "is_anagram",
+  "params": [
+    "s",
+    "t"
+  ],
+  "description": "Given two strings `s` and `t`, return `true` if `t` is an **anagram** of `s`, and `false` otherwise.\n\nAn anagram uses exactly the same letters the same number of times, just rearranged.",
+  "examples": [
+    {
+      "test": 0
+    },
+    {
+      "test": 1,
+      "explanation": "\"car\" has a \"c\" where \"rat\" has a \"t\"."
+    },
+    {
+      "test": 4,
+      "explanation": "Same letters, but \"aacc\" has two a's and \"ccac\" has one."
+    }
+  ],
+  "constraints": [
+    "`0 <= s.length, t.length <= 5 * 10^4`",
+    "`s` and `t` consist of lowercase English letters."
+  ],
+  "followUp": "What if the inputs contain Unicode characters? How would you adapt your solution?",
+  "pattern": "Count characters: two strings are anagrams exactly when their letter counts match.",
   "starterCode": {
     "python": "def is_anagram(s, t):\n    pass\n",
     "javascript": "function isAnagram(s, t) {\n}\n"
@@ -42,6 +67,20 @@
       "input": [
         "aacc",
         "ccac"
+      ],
+      "expected": false
+    },
+    {
+      "input": [
+        "listen",
+        "silent"
+      ],
+      "expected": true
+    },
+    {
+      "input": [
+        "ab",
+        "a"
       ],
       "expected": false
     }

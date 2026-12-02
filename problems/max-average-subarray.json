@@ -1,10 +1,30 @@
 {
   "id": "max-average-subarray",
-  "title": "Maximum Average Subarray",
+  "title": "Maximum Average Subarray I",
   "difficulty": "Easy",
   "topic": "sliding-window",
-  "description": "Find the contiguous subarray of length `k` with the largest average and return that average.\n\n```\n[1, 12, -5, -6, 50, 3], k = 4  →  12.75\n```",
+  "order": 2,
+  "core": false,
   "functionName": "find_max_average",
+  "params": [
+    "nums",
+    "k"
+  ],
+  "description": "You are given an integer array `nums` of `n` elements and an integer `k`.\n\nFind the contiguous subarray of length **exactly `k`** that has the maximum average value, and return that average. Answers within `10^-5` of the true value are accepted.",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "The window [12, -5, -6, 50] has sum 51, so its average is 51 / 4 = 12.75."
+    },
+    {
+      "test": 1
+    }
+  ],
+  "constraints": [
+    "`1 <= k <= n <= 10^5`",
+    "`-10^4 <= nums[i] <= 10^4`"
+  ],
+  "pattern": "Fixed-size sliding window: add the new element, subtract the one leaving.",
   "starterCode": {
     "python": "def find_max_average(nums, k):\n    pass\n",
     "javascript": "function findMaxAverage(nums, k) {\n}\n"
@@ -68,6 +88,19 @@
         4
       ],
       "expected": 7
+    },
+    {
+      "input": [
+        [
+          3,
+          3,
+          4,
+          3,
+          0
+        ],
+        3
+      ],
+      "expected": 3.3333333333333335
     }
   ]
 }

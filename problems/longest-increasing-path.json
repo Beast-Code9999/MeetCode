@@ -2,9 +2,30 @@
   "id": "longest-increasing-path",
   "title": "Longest Increasing Path in a Matrix",
   "difficulty": "Hard",
-  "topic": "dp",
-  "description": "From any cell you may move up/down/left/right to a strictly **larger** value. Return the length of the longest such path.\n\n```\n[[9,9,4],[6,6,8],[2,1,1]]  →  4   (1 → 2 → 6 → 9)\n```",
+  "topic": "2d-dp",
+  "order": 7,
+  "core": true,
   "functionName": "longest_increasing_path",
+  "params": [
+    "matrix"
+  ],
+  "description": "Given an `m x n` integer matrix, return the length of the **longest increasing path** in it.\n\nFrom each cell you can move in four directions: left, right, up or down, to a cell with a **strictly larger** value. You may not move diagonally or outside the boundary.",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "The longest increasing path is 1 → 2 → 6 → 9."
+    },
+    {
+      "test": 1,
+      "explanation": "The longest increasing path is 3 → 4 → 5 → 6."
+    }
+  ],
+  "constraints": [
+    "`m == matrix.length`, `n == matrix[i].length`",
+    "`1 <= m, n <= 200`",
+    "`0 <= matrix[i][j] <= 2^31 - 1`"
+  ],
+  "pattern": "DFS with memoisation: the best path from a cell never changes, so cache it.",
   "starterCode": {
     "python": "def longest_increasing_path(matrix):\n    pass\n",
     "javascript": "function longestIncreasingPath(matrix) {\n}\n"
@@ -85,6 +106,35 @@
         ]
       ],
       "expected": 9
+    },
+    {
+      "input": [
+        [
+          [
+            7,
+            7
+          ],
+          [
+            7,
+            7
+          ]
+        ]
+      ],
+      "expected": 1
+    },
+    {
+      "input": [
+        [
+          [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        ]
+      ],
+      "expected": 5
     }
   ]
 }

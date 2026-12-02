@@ -3,36 +3,49 @@
   "title": "Binary Tree Right Side View",
   "difficulty": "Medium",
   "topic": "trees",
-  "description": "Standing to the right of the tree, which values can you see from top to bottom?\n\nTrees are plain objects: `{\"val\": 1, \"left\": <node or null>, \"right\": <node or null>}` (a `dict` in Python). An empty tree is `null`/`None`.\n\n```\n1 / (2 → 5) (3 → 4)  →  [1, 3, 4]\n```",
+  "order": 11,
+  "core": true,
   "functionName": "right_side_view",
+  "params": [
+    "root"
+  ],
+  "description": "Given the `root` of a binary tree, imagine yourself standing on the **right side** of it. Return the values of the nodes you can see, ordered from top to bottom.\n\nIn the examples, a tree is written in **level order** (row by row, left to right), with `null` for a missing child, exactly like LeetCode.",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "From the right you see 1, then 3, then 4."
+    },
+    {
+      "test": 3,
+      "explanation": "On the last level only 4 exists, so you see it even though it is a left child."
+    }
+  ],
+  "constraints": [
+    "The number of nodes is in the range `[0, 100]`.",
+    "`-100 <= Node.val <= 100`"
+  ],
+  "pattern": "Level-order traversal, keeping the last value of each level.",
+  "spec": {
+    "args": [
+      "tree"
+    ]
+  },
   "starterCode": {
-    "python": "def right_side_view(root):\n    pass\n",
-    "javascript": "function rightSideView(root) {\n}\n"
+    "python": "# TreeNode is already defined for you:\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\ndef right_side_view(root):\n    pass\n",
+    "javascript": "/**\n * TreeNode is already defined for you:\n * class TreeNode { constructor(val = 0, left = null, right = null) { this.val = val; this.left = left; this.right = right } }\n */\nfunction rightSideView(root) {\n}\n"
   },
   "tests": [
     {
       "input": [
-        {
-          "val": 1,
-          "left": {
-            "val": 2,
-            "left": null,
-            "right": {
-              "val": 5,
-              "left": null,
-              "right": null
-            }
-          },
-          "right": {
-            "val": 3,
-            "left": null,
-            "right": {
-              "val": 4,
-              "left": null,
-              "right": null
-            }
-          }
-        }
+        [
+          1,
+          2,
+          3,
+          null,
+          5,
+          null,
+          4
+        ]
       ],
       "expected": [
         1,
@@ -42,15 +55,11 @@
     },
     {
       "input": [
-        {
-          "val": 1,
-          "left": null,
-          "right": {
-            "val": 3,
-            "left": null,
-            "right": null
-          }
-        }
+        [
+          1,
+          null,
+          3
+        ]
       ],
       "expected": [
         1,
@@ -59,34 +68,53 @@
     },
     {
       "input": [
-        null
+        []
       ],
       "expected": []
     },
     {
       "input": [
-        {
-          "val": 1,
-          "left": {
-            "val": 2,
-            "left": {
-              "val": 4,
-              "left": null,
-              "right": null
-            },
-            "right": null
-          },
-          "right": {
-            "val": 3,
-            "left": null,
-            "right": null
-          }
-        }
+        [
+          1,
+          2,
+          3,
+          4
+        ]
       ],
       "expected": [
         1,
         3,
         4
+      ]
+    },
+    {
+      "input": [
+        [
+          1,
+          2,
+          3,
+          null,
+          5,
+          null,
+          null,
+          6
+        ]
+      ],
+      "expected": [
+        1,
+        3,
+        5,
+        6
+      ]
+    },
+    {
+      "input": [
+        [
+          5
+        ]
+      ],
+      "expected": [
+        5
       ]
     }
   ]

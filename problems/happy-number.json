@@ -2,9 +2,28 @@
   "id": "happy-number",
   "title": "Happy Number",
   "difficulty": "Easy",
-  "topic": "math",
-  "description": "Replace a number by the sum of the squares of its digits, repeatedly. It's **happy** if this reaches 1 (otherwise it loops forever). Is `n` happy?\n\n```\n19  →  true   (1+81=82 → 68 → 100 → 1)\n```",
+  "topic": "math-geometry",
+  "order": 7,
+  "core": true,
   "functionName": "is_happy",
+  "params": [
+    "n"
+  ],
+  "description": "A **happy number** is defined by this process: starting with any positive integer, replace the number by the **sum of the squares of its digits**. Repeat until the number equals `1` (where it will stay), or it **loops endlessly** in a cycle that does not include `1`. Numbers for which this process ends in `1` are happy.\n\nGiven `n`, return `true` if it is a happy number, and `false` if not.",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "1² + 9² = 82 → 8² + 2² = 68 → 6² + 8² = 100 → 1² + 0² + 0² = 1."
+    },
+    {
+      "test": 1,
+      "explanation": "2 → 4 → 16 → 37 → 58 → 89 → 145 → 42 → 20 → 4 → … loops forever."
+    }
+  ],
+  "constraints": [
+    "`1 <= n <= 2^31 - 1`"
+  ],
+  "pattern": "Cycle detection: a set of seen numbers, or fast and slow pointers.",
   "starterCode": {
     "python": "def is_happy(n):\n    pass\n",
     "javascript": "function isHappy(n) {\n}\n"
@@ -39,6 +58,12 @@
         4
       ],
       "expected": false
+    },
+    {
+      "input": [
+        100
+      ],
+      "expected": true
     }
   ]
 }

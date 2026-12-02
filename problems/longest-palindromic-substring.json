@@ -2,9 +2,29 @@
   "id": "longest-palindromic-substring",
   "title": "Longest Palindromic Substring",
   "difficulty": "Medium",
-  "topic": "strings",
-  "description": "Return the longest palindromic substring of `s`. If several tie, return the one that starts **first**.\n\n```\n\"babad\"  →  \"bab\"\n\"cbbd\"   →  \"bb\"\n```",
+  "topic": "1d-dp",
+  "order": 5,
+  "core": true,
   "functionName": "longest_palindrome",
+  "params": [
+    "s"
+  ],
+  "description": "Given a string `s`, return the **longest palindromic substring** in `s`. If several have the same maximum length, return any of them.\n\nA palindrome reads the same forward and backward; a substring is a contiguous block of characters.",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "\"aba\" is also a valid answer."
+    },
+    {
+      "test": 1
+    }
+  ],
+  "constraints": [
+    "`1 <= s.length <= 1000`",
+    "`s` consists of only digits and English letters."
+  ],
+  "pattern": "Expand around every centre (each character and each gap between two characters).",
+  "compare": "longest-palindrome",
   "starterCode": {
     "python": "def longest_palindrome(s):\n    pass\n",
     "javascript": "function longestPalindrome(s) {\n}\n"
@@ -45,6 +65,12 @@
         "abacdfgdcaba"
       ],
       "expected": "aba"
+    },
+    {
+      "input": [
+        "aacabdkacaa"
+      ],
+      "expected": "aca"
     }
   ]
 }

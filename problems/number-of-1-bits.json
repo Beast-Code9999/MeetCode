@@ -2,9 +2,29 @@
   "id": "number-of-1-bits",
   "title": "Number of 1 Bits",
   "difficulty": "Easy",
-  "topic": "bits",
-  "description": "Count the `1` bits in the binary form of the non-negative integer `n`.\n\n```\n11 (0b1011)  →  3\n```",
+  "topic": "bit-manipulation",
+  "order": 2,
+  "core": true,
   "functionName": "hamming_weight",
+  "params": [
+    "n"
+  ],
+  "description": "Given a positive integer `n`, return the number of **set bits** (`1`s) in its binary representation (also known as the **Hamming weight**).",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "11 in binary is 1011, which has three 1 bits."
+    },
+    {
+      "test": 1,
+      "explanation": "128 is 10000000: one 1 bit."
+    }
+  ],
+  "constraints": [
+    "`0 <= n <= 2^31 - 1`"
+  ],
+  "followUp": "If this function is called many times, how would you optimise it?",
+  "pattern": "n & (n - 1) clears the lowest set bit; count how many times you can do it.",
   "starterCode": {
     "python": "def hamming_weight(n):\n    pass\n",
     "javascript": "function hammingWeight(n) {\n}\n"
@@ -33,6 +53,18 @@
         0
       ],
       "expected": 0
+    },
+    {
+      "input": [
+        255
+      ],
+      "expected": 8
+    },
+    {
+      "input": [
+        1
+      ],
+      "expected": 1
     }
   ]
 }

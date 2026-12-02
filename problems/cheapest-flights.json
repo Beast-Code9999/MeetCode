@@ -2,9 +2,39 @@
   "id": "cheapest-flights",
   "title": "Cheapest Flights Within K Stops",
   "difficulty": "Medium",
-  "topic": "graphs",
-  "description": "Flights are `[from, to, price]`. Find the cheapest price from `src` to `dst` using **at most `k` stops** (k+1 flights), or `-1`.\n\n```\nn=3, [[0,1,100],[1,2,100],[0,2,500]], 0 → 2, k = 1  →  200\n```",
+  "topic": "advanced-graphs",
+  "order": 6,
+  "core": true,
   "functionName": "find_cheapest_price",
+  "params": [
+    "n",
+    "flights",
+    "src",
+    "dst",
+    "k"
+  ],
+  "description": "There are `n` cities connected by some number of flights. You are given an array `flights` where `flights[i] = [from_i, to_i, price_i]` is a flight from city `from_i` to city `to_i` costing `price_i`.\n\nYou are also given three integers `src`, `dst` and `k`. Return the **cheapest price** from `src` to `dst` with **at most `k` stops**. If there is no such route, return `-1`.",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "0 → 1 → 3 costs 100 + 600 = 700 with one stop. 0 → 1 → 2 → 3 is cheaper (400) but needs two stops."
+    },
+    {
+      "test": 2,
+      "explanation": "With no stops allowed, only the direct flight (500) works."
+    }
+  ],
+  "constraints": [
+    "`1 <= n <= 100`",
+    "`0 <= flights.length <= n * (n - 1) / 2`",
+    "`0 <= from_i, to_i < n`",
+    "`from_i != to_i`",
+    "`1 <= price_i <= 10^4`",
+    "There are no multiple flights between the same two cities.",
+    "`0 <= src, dst, k < n`",
+    "`src != dst`"
+  ],
+  "pattern": "Bellman-Ford limited to k + 1 rounds of relaxation (copy the prices each round).",
   "starterCode": {
     "python": "def find_cheapest_price(n, flights, src, dst, k):\n    pass\n",
     "javascript": "function findCheapestPrice(n, flights, src, dst, k) {\n}\n"
@@ -113,6 +143,78 @@
         5
       ],
       "expected": -1
+    },
+    {
+      "input": [
+        5,
+        [
+          [
+            0,
+            1,
+            5
+          ],
+          [
+            1,
+            2,
+            5
+          ],
+          [
+            0,
+            3,
+            2
+          ],
+          [
+            3,
+            1,
+            2
+          ],
+          [
+            1,
+            4,
+            1
+          ],
+          [
+            4,
+            2,
+            1
+          ]
+        ],
+        0,
+        2,
+        2
+      ],
+      "expected": 7
+    },
+    {
+      "input": [
+        4,
+        [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            2,
+            5
+          ],
+          [
+            1,
+            2,
+            1
+          ],
+          [
+            2,
+            3,
+            1
+          ]
+        ],
+        0,
+        3,
+        1
+      ],
+      "expected": 6
     }
   ]
 }

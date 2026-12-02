@@ -2,9 +2,33 @@
   "id": "contains-duplicate",
   "title": "Contains Duplicate",
   "difficulty": "Easy",
-  "topic": "hash-map",
-  "description": "Return `true` if any value appears **at least twice** in `nums`, otherwise `false`.\n\n```\n[1, 2, 3, 1]  →  true\n[1, 2, 3, 4]  →  false\n```",
+  "topic": "arrays-hashing",
+  "order": 2,
+  "core": true,
   "functionName": "contains_duplicate",
+  "params": [
+    "nums"
+  ],
+  "description": "Given an integer array `nums`, return `true` if any value appears **at least twice**, and `false` if every element is distinct.",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "The value 1 appears at index 0 and index 3."
+    },
+    {
+      "test": 1,
+      "explanation": "All four values are distinct."
+    },
+    {
+      "test": 2
+    }
+  ],
+  "constraints": [
+    "`0 <= nums.length <= 10^5`",
+    "`-10^9 <= nums[i] <= 10^9`"
+  ],
+  "followUp": "Sorting gives O(n log n) time and O(1) extra space; a hash set gives O(n) time. When would you choose each?",
+  "pattern": "Hash set: remember what you have seen; a repeat is an O(1) lookup away.",
   "starterCode": {
     "python": "def contains_duplicate(nums):\n    pass\n",
     "javascript": "function containsDuplicate(nums) {\n}\n"
@@ -69,6 +93,18 @@
           -1,
           5,
           -1
+        ]
+      ],
+      "expected": true
+    },
+    {
+      "input": [
+        [
+          2,
+          14,
+          18,
+          22,
+          22
         ]
       ],
       "expected": true

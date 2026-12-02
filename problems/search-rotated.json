@@ -3,8 +3,31 @@
   "title": "Search in Rotated Sorted Array",
   "difficulty": "Medium",
   "topic": "binary-search",
-  "description": "A sorted array of distinct values was rotated at some pivot (e.g. `[0,1,2,4,5,6,7]` → `[4,5,6,7,0,1,2]`). Return the index of `target`, or `-1`, in O(log n).\n\n```\n[4, 5, 6, 7, 0, 1, 2], 0  →  4\n```",
+  "order": 6,
+  "core": true,
   "functionName": "search_rotated",
+  "params": [
+    "nums",
+    "target"
+  ],
+  "description": "An ascending array of **distinct** integers `nums` may have been rotated at an unknown pivot, e.g. `[0,1,2,4,5,6,7]` → `[4,5,6,7,0,1,2]`.\n\nGiven the array `nums` after the possible rotation and an integer `target`, return the index of `target` if it is in `nums`, or `-1` if it is not. You must write an algorithm with **O(log n)** runtime complexity.",
+  "examples": [
+    {
+      "test": 0
+    },
+    {
+      "test": 1
+    },
+    {
+      "test": 2
+    }
+  ],
+  "constraints": [
+    "`1 <= nums.length <= 5000`",
+    "`-10^4 <= nums[i], target <= 10^4`",
+    "All values of `nums` are unique."
+  ],
+  "pattern": "Binary search where one half is always sorted: decide whether target lies in the sorted half.",
   "starterCode": {
     "python": "def search_rotated(nums, target):\n    pass\n",
     "javascript": "function searchRotated(nums, target) {\n}\n"

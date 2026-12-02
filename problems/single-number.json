@@ -2,9 +2,28 @@
   "id": "single-number",
   "title": "Single Number",
   "difficulty": "Easy",
-  "topic": "bits",
-  "description": "Every element appears twice except one. Find it (O(1) extra space if you can).\n\n```\n[4,1,2,1,2]  →  4\n```",
+  "topic": "bit-manipulation",
+  "order": 1,
+  "core": true,
   "functionName": "single_number",
+  "params": [
+    "nums"
+  ],
+  "description": "Given a **non-empty** array of integers `nums`, every element appears **twice** except for one. Find that single one.\n\nYou must implement a solution with linear runtime complexity and use only **constant extra space**.",
+  "examples": [
+    {
+      "test": 0
+    },
+    {
+      "test": 1
+    }
+  ],
+  "constraints": [
+    "`1 <= nums.length <= 3 * 10^4`",
+    "`-3 * 10^4 <= nums[i] <= 3 * 10^4`",
+    "Each element appears twice except for one, which appears once."
+  ],
+  "pattern": "XOR everything: x ^ x = 0, so the pairs cancel and the single number is left.",
   "starterCode": {
     "python": "def single_number(nums):\n    pass\n",
     "javascript": "function singleNumber(nums) {\n}\n"
@@ -49,6 +68,28 @@
         ]
       ],
       "expected": -3
+    },
+    {
+      "input": [
+        [
+          0,
+          5,
+          5
+        ]
+      ],
+      "expected": 0
+    },
+    {
+      "input": [
+        [
+          100,
+          3,
+          100,
+          4,
+          3
+        ]
+      ],
+      "expected": 4
     }
   ]
 }

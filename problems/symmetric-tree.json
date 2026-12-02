@@ -3,104 +3,101 @@
   "title": "Symmetric Tree",
   "difficulty": "Easy",
   "topic": "trees",
-  "description": "Is the tree a mirror image of itself around its centre?\n\nTrees are plain objects: `{\"val\": 1, \"left\": <node or null>, \"right\": <node or null>}` (a `dict` in Python). An empty tree is `null`/`None`.",
+  "order": 6,
+  "core": false,
   "functionName": "is_symmetric",
+  "params": [
+    "root"
+  ],
+  "description": "Given the `root` of a binary tree, check whether it is a **mirror of itself** (symmetric around its centre).\n\nIn the examples, a tree is written in **level order** (row by row, left to right), with `null` for a missing child, exactly like LeetCode.",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "The left subtree mirrors the right subtree."
+    },
+    {
+      "test": 1,
+      "explanation": "Both 3s are right children, so the two sides do not mirror each other."
+    }
+  ],
+  "constraints": [
+    "The number of nodes is in the range `[0, 1000]`.",
+    "`-100 <= Node.val <= 100`"
+  ],
+  "followUp": "Could you solve it both recursively and iteratively?",
+  "pattern": "Compare the left subtree with the mirrored right subtree: outer pairs and inner pairs.",
+  "spec": {
+    "args": [
+      "tree"
+    ]
+  },
   "starterCode": {
-    "python": "def is_symmetric(root):\n    pass\n",
-    "javascript": "function isSymmetric(root) {\n}\n"
+    "python": "# TreeNode is already defined for you:\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\ndef is_symmetric(root):\n    pass\n",
+    "javascript": "/**\n * TreeNode is already defined for you:\n * class TreeNode { constructor(val = 0, left = null, right = null) { this.val = val; this.left = left; this.right = right } }\n */\nfunction isSymmetric(root) {\n}\n"
   },
   "tests": [
     {
       "input": [
-        {
-          "val": 1,
-          "left": {
-            "val": 2,
-            "left": {
-              "val": 3,
-              "left": null,
-              "right": null
-            },
-            "right": {
-              "val": 4,
-              "left": null,
-              "right": null
-            }
-          },
-          "right": {
-            "val": 2,
-            "left": {
-              "val": 4,
-              "left": null,
-              "right": null
-            },
-            "right": {
-              "val": 3,
-              "left": null,
-              "right": null
-            }
-          }
-        }
+        [
+          1,
+          2,
+          2,
+          3,
+          4,
+          4,
+          3
+        ]
       ],
       "expected": true
     },
     {
       "input": [
-        {
-          "val": 1,
-          "left": {
-            "val": 2,
-            "left": null,
-            "right": {
-              "val": 3,
-              "left": null,
-              "right": null
-            }
-          },
-          "right": {
-            "val": 2,
-            "left": null,
-            "right": {
-              "val": 3,
-              "left": null,
-              "right": null
-            }
-          }
-        }
+        [
+          1,
+          2,
+          2,
+          null,
+          3,
+          null,
+          3
+        ]
       ],
       "expected": false
     },
     {
       "input": [
-        {
-          "val": 1,
-          "left": null,
-          "right": null
-        }
+        [
+          1
+        ]
       ],
       "expected": true
     },
     {
       "input": [
-        null
+        []
       ],
       "expected": true
     },
     {
       "input": [
-        {
-          "val": 1,
-          "left": {
-            "val": 2,
-            "left": null,
-            "right": null
-          },
-          "right": {
-            "val": 3,
-            "left": null,
-            "right": null
-          }
-        }
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "expected": false
+    },
+    {
+      "input": [
+        [
+          1,
+          2,
+          2,
+          2,
+          null,
+          2
+        ]
       ],
       "expected": false
     }

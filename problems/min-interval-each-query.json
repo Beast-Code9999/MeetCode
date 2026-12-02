@@ -3,8 +3,30 @@
   "title": "Minimum Interval to Include Each Query",
   "difficulty": "Hard",
   "topic": "intervals",
-  "description": "🐉 **Boss of the Tiwi Interval Islands.** For each query `q`, return the size (`end - start + 1`) of the smallest interval containing `q`, or `-1`.\n\n```\nintervals [[1,4],[2,4],[3,6],[4,4]], queries [2,3,4,5]  →  [3, 3, 1, 4]\n```",
+  "order": 6,
+  "core": true,
   "functionName": "min_interval",
+  "params": [
+    "intervals",
+    "queries"
+  ],
+  "description": "You are given a 2D integer array `intervals`, where `intervals[i] = [left_i, right_i]` describes the `i`-th interval starting at `left_i` and ending at `right_i` (inclusive). The **size** of an interval is `right_i - left_i + 1`.\n\nYou are also given an integer array `queries`. The answer to the `j`-th query is the **size of the smallest interval** `i` such that `left_i <= queries[j] <= right_i`. If no such interval exists, the answer is `-1`.\n\nReturn an array containing the answers to the queries, in the same order as `queries`.",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "Query 2: the smallest interval containing 2 is [2, 4], size 3. Query 4: [4, 4] has size 1. Query 5: only [3, 6] contains it, size 4."
+    },
+    {
+      "test": 1,
+      "explanation": "No interval contains 19."
+    }
+  ],
+  "constraints": [
+    "`1 <= intervals.length, queries.length <= 10^5`",
+    "`1 <= left_i <= right_i <= 10^7`",
+    "`1 <= queries[j] <= 10^7`"
+  ],
+  "pattern": "Sort intervals and queries; sweep the queries, pushing intervals that have started into a min-heap by size and popping ones that ended.",
   "starterCode": {
     "python": "def min_interval(intervals, queries):\n    pass\n",
     "javascript": "function minInterval(intervals, queries) {\n}\n"
@@ -92,6 +114,96 @@
         ]
       ],
       "expected": [
+        1,
+        -1
+      ]
+    },
+    {
+      "input": [
+        [
+          [
+            1,
+            10
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            5,
+            5
+          ]
+        ],
+        [
+          5,
+          4,
+          11,
+          1
+        ]
+      ],
+      "expected": [
+        1,
+        2,
+        -1,
+        10
+      ]
+    },
+    {
+      "input": [
+        [
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            1,
+            9
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            1,
+            6
+          ]
+        ],
+        [
+          7,
+          9,
+          3,
+          9,
+          3
+        ]
+      ],
+      "expected": [
+        4,
+        3,
+        6,
+        3,
+        6
+      ]
+    },
+    {
+      "input": [
+        [
+          [
+            5,
+            5
+          ]
+        ],
+        [
+          4,
+          5,
+          6
+        ]
+      ],
+      "expected": [
+        -1,
         1,
         -1
       ]

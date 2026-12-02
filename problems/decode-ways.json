@@ -2,9 +2,34 @@
   "id": "decode-ways",
   "title": "Decode Ways",
   "difficulty": "Medium",
-  "topic": "dp",
-  "description": "Letters map to numbers: A → \"1\", B → \"2\", …, Z → \"26\". In how many ways can the digit string `s` be decoded? (`\"06\"` is not valid.)\n\n```\n\"226\"  →  3   (BZ, VF, BBF)\n```",
+  "topic": "1d-dp",
+  "order": 7,
+  "core": true,
   "functionName": "num_decodings",
+  "params": [
+    "s"
+  ],
+  "description": "A message of letters `A`–`Z` is encoded into numbers with the mapping `\"1\" → A`, `\"2\" → B`, …, `\"26\" → Z`. To decode it, the digits must be split into groups that each map to a letter.\n\nFor example, `\"11106\"` can be decoded as `\"AAJF\"` (1 1 10 6) or `\"KJF\"` (11 10 6), but **not** using `\"06\"`, because a group cannot start with `0`.\n\nGiven a string `s` of digits, return the **number of ways** to decode it. If it cannot be decoded at all, return `0`.",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "\"AB\" (1 2) or \"L\" (12)."
+    },
+    {
+      "test": 1,
+      "explanation": "\"BZ\" (2 26), \"VF\" (22 6) or \"BBF\" (2 2 6)."
+    },
+    {
+      "test": 2,
+      "explanation": "\"06\" cannot be decoded: a group cannot start with 0, and \"6\" alone leaves a lone \"0\"."
+    }
+  ],
+  "constraints": [
+    "`1 <= s.length <= 100`",
+    "`s` contains only digits and may have leading zeros.",
+    "The answer fits in a 32-bit integer."
+  ],
+  "pattern": "dp[i] = (one-digit decode valid ? dp[i-1]) + (two-digit decode 10–26 valid ? dp[i-2]).",
   "starterCode": {
     "python": "def num_decodings(s):\n    pass\n",
     "javascript": "function numDecodings(s) {\n}\n"

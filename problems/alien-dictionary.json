@@ -1,0 +1,109 @@
+{
+  "id": "alien-dictionary",
+  "title": "Alien Dictionary",
+  "difficulty": "Hard",
+  "topic": "advanced-graphs",
+  "order": 5,
+  "core": true,
+  "functionName": "alien_order",
+  "params": [
+    "words"
+  ],
+  "description": "There is a new alien language that uses the English alphabet, but the order of the letters is unknown to you.\n\nYou are given a list of strings `words` from the alien language's dictionary, **sorted lexicographically by the rules of this new language**.\n\nReturn a string of the **unique letters** in the new alien language, sorted in lexicographically increasing order by the new language's rules. If there is no valid order, return `\"\"`. If there are multiple valid orders, return **any** of them.\n\n(As in a normal dictionary, a word comes before any longer word it is a prefix of: `\"ab\"` before `\"abc\"`.)",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "\"wrt\" before \"wrf\" gives t < f; \"wrf\" before \"er\" gives w < e; \"er\" before \"ett\" gives r < t; \"ett\" before \"rftt\" gives e < r. So w < e < r < t < f."
+    },
+    {
+      "test": 1
+    },
+    {
+      "test": 2,
+      "explanation": "\"z\" < \"x\" from the first pair, then x < z from the second: a contradiction."
+    }
+  ],
+  "constraints": [
+    "`1 <= words.length <= 100`",
+    "`1 <= words[i].length <= 100`",
+    "`words[i]` consists of lowercase English letters."
+  ],
+  "pattern": "Compare adjacent words to get letter → letter edges, then topologically sort; a cycle or a longer word before its prefix means \"\".",
+  "compare": "alien-order",
+  "starterCode": {
+    "python": "def alien_order(words):\n    pass\n",
+    "javascript": "function alienOrder(words) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        [
+          "wrt",
+          "wrf",
+          "er",
+          "ett",
+          "rftt"
+        ]
+      ],
+      "expected": "wertf"
+    },
+    {
+      "input": [
+        [
+          "z",
+          "x"
+        ]
+      ],
+      "expected": "zx"
+    },
+    {
+      "input": [
+        [
+          "z",
+          "x",
+          "z"
+        ]
+      ],
+      "expected": ""
+    },
+    {
+      "input": [
+        [
+          "abc",
+          "ab"
+        ]
+      ],
+      "expected": ""
+    },
+    {
+      "input": [
+        [
+          "z",
+          "z"
+        ]
+      ],
+      "expected": "z"
+    },
+    {
+      "input": [
+        [
+          "ab",
+          "adc"
+        ]
+      ],
+      "expected": "abdc"
+    },
+    {
+      "input": [
+        [
+          "baa",
+          "abcd",
+          "abca",
+          "cab",
+          "cad"
+        ]
+      ],
+      "expected": "bdac"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { ProblemStatement } from '../components/ProblemStatement'
 import { Link, useParams } from 'react-router-dom'
-import Markdown from 'react-markdown'
 import { AnimatePresence, motion } from 'framer-motion'
 import confetti from 'canvas-confetti'
 import type { RealtimeChannel } from '@supabase/supabase-js'
@@ -212,7 +212,7 @@ function RoundWorkspace({ arenaId, round, problem, onProgress }: { arenaId: stri
   return (
     <section className="grid gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
       <PixelCard title={`Round ${round}: ${problem.title} · ${problem.difficulty}`}>
-        <div className="md max-h-[50vh] overflow-y-auto"><Markdown>{problem.description}</Markdown></div>
+        <div className="max-h-[50vh] overflow-y-auto"><ProblemStatement problem={problem} solved={false} /></div>
       </PixelCard>
       <div className="flex flex-col gap-3">
         <CodeEditor ws={ws} shakeKey={shake} className="h-[45vh]" />
@@ -222,7 +222,7 @@ function RoundWorkspace({ arenaId, round, problem, onProgress }: { arenaId: stri
             {solved ? '✅ Safe this round' : ws.busy === 'submit' ? 'Chomping…' : 'Submit'}
           </PixelButton>
         </div>
-        {ws.run && <div className="max-h-56 overflow-y-auto p-2 text-sm" style={frame(PANEL_DARK, 2)}><TestResults result={ws.run} /></div>}
+        {ws.run && <div className="max-h-56 overflow-y-auto p-2 text-sm" style={frame(PANEL_DARK, 2)}><TestResults result={ws.run} problem={problem} /></div>}
       </div>
     </section>
   )

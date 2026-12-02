@@ -1,102 +1,109 @@
 {
   "id": "count-good-nodes",
-  "title": "Count Good Nodes",
+  "title": "Count Good Nodes in Binary Tree",
   "difficulty": "Medium",
   "topic": "trees",
-  "description": "A node is **good** if no node on the path from the root to it has a greater value. Count the good nodes.\n\nTrees are plain objects: `{\"val\": 1, \"left\": <node or null>, \"right\": <node or null>}` (a `dict` in Python). An empty tree is `null`/`None`.",
+  "order": 12,
+  "core": true,
   "functionName": "good_nodes",
+  "params": [
+    "root"
+  ],
+  "description": "Given a binary tree `root`, a node `X` is **good** if, on the path from the root to `X`, there are no nodes with a value **greater than** `X`.\n\nReturn the number of good nodes in the binary tree.\n\nIn the examples, a tree is written in **level order** (row by row, left to right), with `null` for a missing child, exactly like LeetCode.",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "The good nodes are 3 (the root), 4 (path 3 → 4), 5 (path 3 → 4 → 5) and the lower 3 (path 3 → 1 → 3). The two 1s are not good, because 3 is above them."
+    },
+    {
+      "test": 1
+    }
+  ],
+  "constraints": [
+    "The number of nodes is in the range `[1, 10^5]`.",
+    "`-10^4 <= Node.val <= 10^4`"
+  ],
+  "pattern": "DFS carrying the maximum value seen on the path so far.",
+  "spec": {
+    "args": [
+      "tree"
+    ]
+  },
   "starterCode": {
-    "python": "def good_nodes(root):\n    pass\n",
-    "javascript": "function goodNodes(root) {\n}\n"
+    "python": "# TreeNode is already defined for you:\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\ndef good_nodes(root):\n    pass\n",
+    "javascript": "/**\n * TreeNode is already defined for you:\n * class TreeNode { constructor(val = 0, left = null, right = null) { this.val = val; this.left = left; this.right = right } }\n */\nfunction goodNodes(root) {\n}\n"
   },
   "tests": [
     {
       "input": [
-        {
-          "val": 3,
-          "left": {
-            "val": 1,
-            "left": {
-              "val": 3,
-              "left": null,
-              "right": null
-            },
-            "right": null
-          },
-          "right": {
-            "val": 4,
-            "left": {
-              "val": 1,
-              "left": null,
-              "right": null
-            },
-            "right": {
-              "val": 5,
-              "left": null,
-              "right": null
-            }
-          }
-        }
+        [
+          3,
+          1,
+          4,
+          3,
+          null,
+          1,
+          5
+        ]
       ],
       "expected": 4
     },
     {
       "input": [
-        {
-          "val": 3,
-          "left": {
-            "val": 3,
-            "left": {
-              "val": 4,
-              "left": null,
-              "right": null
-            },
-            "right": {
-              "val": 2,
-              "left": null,
-              "right": null
-            }
-          },
-          "right": null
-        }
+        [
+          3,
+          3,
+          null,
+          4,
+          2
+        ]
       ],
       "expected": 3
     },
     {
       "input": [
-        {
-          "val": 1,
-          "left": null,
-          "right": null
-        }
+        [
+          1
+        ]
       ],
       "expected": 1
     },
     {
       "input": [
-        {
-          "val": 2,
-          "left": null,
-          "right": {
-            "val": 4,
-            "left": {
-              "val": 10,
-              "left": null,
-              "right": null
-            },
-            "right": {
-              "val": 8,
-              "left": {
-                "val": 4,
-                "left": null,
-                "right": null
-              },
-              "right": null
-            }
-          }
-        }
+        [
+          2,
+          null,
+          4,
+          10,
+          8,
+          null,
+          null,
+          4
+        ]
       ],
       "expected": 4
+    },
+    {
+      "input": [
+        [
+          5,
+          4,
+          6,
+          3,
+          8
+        ]
+      ],
+      "expected": 3
+    },
+    {
+      "input": [
+        [
+          -1,
+          -2,
+          -3
+        ]
+      ],
+      "expected": 1
     }
   ]
 }

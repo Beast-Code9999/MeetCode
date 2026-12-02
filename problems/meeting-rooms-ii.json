@@ -3,8 +3,28 @@
   "title": "Meeting Rooms II",
   "difficulty": "Medium",
   "topic": "intervals",
-  "description": "What's the minimum number of rooms needed to hold all the meetings (a meeting ending at `t` frees its room for one starting at `t`)?\n\n```\n[[0,30],[5,10],[15,20]]  →  2\n```",
+  "order": 5,
+  "core": true,
   "functionName": "min_meeting_rooms",
+  "params": [
+    "intervals"
+  ],
+  "description": "Given an array of meeting time intervals `intervals` where `intervals[i] = [start_i, end_i]`, return the **minimum number of conference rooms** required to hold all the meetings.\n\nA room freed at time `t` can be used by a meeting that starts at time `t`.",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "[0, 30] needs its own room; [5, 10] and [15, 20] can share another."
+    },
+    {
+      "test": 2,
+      "explanation": "All three meetings overlap between 3 and 5."
+    }
+  ],
+  "constraints": [
+    "`0 <= intervals.length <= 10^4`",
+    "`0 <= start_i < end_i <= 10^6`"
+  ],
+  "pattern": "Sweep line: sort the starts and ends separately and count how many meetings are running at once.",
   "starterCode": {
     "python": "def min_meeting_rooms(intervals):\n    pass\n",
     "javascript": "function minMeetingRooms(intervals) {\n}\n"
@@ -83,6 +103,33 @@
         []
       ],
       "expected": 0
+    },
+    {
+      "input": [
+        [
+          [
+            1,
+            10
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            9,
+            12
+          ]
+        ]
+      ],
+      "expected": 2
     }
   ]
 }

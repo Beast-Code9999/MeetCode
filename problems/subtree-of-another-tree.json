@@ -1,0 +1,158 @@
+{
+  "id": "subtree-of-another-tree",
+  "title": "Subtree of Another Tree",
+  "difficulty": "Easy",
+  "topic": "trees",
+  "order": 7,
+  "core": true,
+  "functionName": "is_subtree",
+  "params": [
+    "root",
+    "sub_root"
+  ],
+  "description": "Given the roots of two binary trees `root` and `sub_root`, return `true` if there is a subtree of `root` with the **same structure and node values** as `sub_root`, and `false` otherwise.\n\nA subtree of `root` is a node in `root` together with **all** of that node's descendants. The tree `root` also counts as a subtree of itself.\n\nIn the examples, a tree is written in **level order** (row by row, left to right), with `null` for a missing child, exactly like LeetCode.",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "The subtree rooted at 4 in root is exactly [4, 1, 2]."
+    },
+    {
+      "test": 1,
+      "explanation": "The node 4 in root has an extra descendant 0, so its subtree is not the same as [4, 1, 2]."
+    }
+  ],
+  "constraints": [
+    "`root` has between `1` and `2000` nodes.",
+    "`sub_root` has between `1` and `1000` nodes.",
+    "`-10^4 <= Node.val <= 10^4`"
+  ],
+  "pattern": "At every node of root, check Same Tree against sub_root.",
+  "spec": {
+    "args": [
+      "tree",
+      "tree"
+    ]
+  },
+  "starterCode": {
+    "python": "# TreeNode is already defined for you:\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\ndef is_subtree(root, sub_root):\n    pass\n",
+    "javascript": "/**\n * TreeNode is already defined for you:\n * class TreeNode { constructor(val = 0, left = null, right = null) { this.val = val; this.left = left; this.right = right } }\n */\nfunction isSubtree(root, subRoot) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        [
+          3,
+          4,
+          5,
+          1,
+          2
+        ],
+        [
+          4,
+          1,
+          2
+        ]
+      ],
+      "expected": true
+    },
+    {
+      "input": [
+        [
+          3,
+          4,
+          5,
+          1,
+          2,
+          null,
+          null,
+          null,
+          null,
+          0
+        ],
+        [
+          4,
+          1,
+          2
+        ]
+      ],
+      "expected": false
+    },
+    {
+      "input": [
+        [
+          1,
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "expected": true
+    },
+    {
+      "input": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "expected": false
+    },
+    {
+      "input": [
+        [
+          3,
+          4,
+          5,
+          1,
+          2
+        ],
+        [
+          3,
+          4,
+          5,
+          1,
+          2
+        ]
+      ],
+      "expected": true
+    },
+    {
+      "input": [
+        [
+          1,
+          null,
+          2,
+          null,
+          3
+        ],
+        [
+          2,
+          null,
+          3
+        ]
+      ],
+      "expected": true
+    },
+    {
+      "input": [
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          null,
+          2
+        ]
+      ],
+      "expected": false
+    }
+  ]
+}

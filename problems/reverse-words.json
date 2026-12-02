@@ -2,9 +2,34 @@
   "id": "reverse-words",
   "title": "Reverse Words in a String",
   "difficulty": "Medium",
-  "topic": "strings",
-  "description": "Reverse the order of the words. Remove leading/trailing spaces and collapse multiple spaces into one.\n\n```\n\"  the sky   is blue \"  →  \"blue is sky the\"\n```",
+  "topic": "two-pointers",
+  "order": 10,
+  "core": false,
   "functionName": "reverse_words",
+  "params": [
+    "s"
+  ],
+  "description": "Given an input string `s`, reverse the **order of the words**. A word is a sequence of non-space characters, and the words in `s` are separated by at least one space.\n\nReturn a string of the words in reverse order, joined by a **single space**. The result must not contain leading or trailing spaces, or multiple spaces between words, even if `s` does.",
+  "examples": [
+    {
+      "test": 0
+    },
+    {
+      "test": 1,
+      "explanation": "Leading and trailing spaces are removed."
+    },
+    {
+      "test": 2,
+      "explanation": "Multiple spaces between words become one."
+    }
+  ],
+  "constraints": [
+    "`1 <= s.length <= 10^4`",
+    "`s` contains English letters, digits and spaces.",
+    "There is at least one word in `s`."
+  ],
+  "followUp": "If the string were mutable in your language, could you solve it in place with O(1) extra space?",
+  "pattern": "Split on whitespace and reverse (or reverse the whole string, then each word: two pointers).",
   "starterCode": {
     "python": "def reverse_words(s):\n    pass\n",
     "javascript": "function reverseWords(s) {\n}\n"
@@ -33,6 +58,18 @@
         "croc"
       ],
       "expected": "croc"
+    },
+    {
+      "input": [
+        "  x  "
+      ],
+      "expected": "x"
+    },
+    {
+      "input": [
+        "one two"
+      ],
+      "expected": "two one"
     }
   ]
 }

@@ -3,8 +3,30 @@
   "title": "Longest Repeating Character Replacement",
   "difficulty": "Medium",
   "topic": "sliding-window",
-  "description": "`s` is uppercase letters. You may change up to `k` characters to any letter. Return the length of the longest block of identical letters you can get.\n\n```\n\"AABABBA\", k = 1  →  4\n```",
+  "order": 4,
+  "core": true,
   "functionName": "character_replacement",
+  "params": [
+    "s",
+    "k"
+  ],
+  "description": "You are given a string `s` of uppercase English letters and an integer `k`. You may choose any character of the string and change it to any other uppercase letter, at most `k` times in total.\n\nReturn the length of the **longest substring containing one repeated letter** you can get after performing those changes.",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "Replace the two A's with B's (or vice versa): \"BBBB\" or \"AAAA\"."
+    },
+    {
+      "test": 1,
+      "explanation": "Replace the middle A in \"AABABBA\" to get \"AABBBBA\": the substring \"BBBB\" has length 4."
+    }
+  ],
+  "constraints": [
+    "`1 <= s.length <= 10^5`",
+    "`s` consists of uppercase English letters.",
+    "`0 <= k <= s.length`"
+  ],
+  "pattern": "Sliding window is valid while (window length - count of its most common letter) <= k.",
   "starterCode": {
     "python": "def character_replacement(s, k):\n    pass\n",
     "javascript": "function characterReplacement(s, k) {\n}\n"

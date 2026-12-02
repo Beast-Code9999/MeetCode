@@ -1,0 +1,263 @@
+{
+  "id": "detect-squares",
+  "title": "Detect Squares",
+  "difficulty": "Medium",
+  "topic": "math-geometry",
+  "order": 11,
+  "core": true,
+  "functionName": "DetectSquares",
+  "params": [
+    "ops",
+    "args"
+  ],
+  "description": "You are given a stream of points on the X-Y plane. Design an algorithm that:\n\n- **Adds** new points from the stream into a data structure. Duplicate points are allowed and are treated as different points.\n- Given a query point, **counts** the number of ways to choose three points from the data structure such that the three points and the query point form an **axis-aligned square** with **positive area**.\n\nImplement the `DetectSquares` class:\n\n- `DetectSquares()` initialises the object with an empty data structure.\n- `add(point)` adds a new point `point = [x, y]`.\n- `count(point)` counts the ways to form axis-aligned squares with `point = [x, y]` as one corner, as described above.\n\n**How the judge runs it:** a list of method calls and a list of their arguments, starting with the constructor; each call's return value is collected (`null` when nothing is returned).",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "count([11, 10]) finds the square (3,10), (11,2), (3,2). count([14, 8]) finds nothing. After adding (11, 2) a second time, count([11, 10]) finds two squares, one with each copy."
+    }
+  ],
+  "constraints": [
+    "`point.length == 2`",
+    "`0 <= x, y <= 1000`",
+    "At most `3000` calls in total to `add` and `count`."
+  ],
+  "pattern": "Count points in a hash map; for a query, try every stored point as the diagonal corner and multiply the counts of the other two corners.",
+  "spec": {
+    "kind": "design"
+  },
+  "starterCode": {
+    "python": "class DetectSquares:\n    def __init__(self):\n        pass\n\n    def add(self, point):\n        pass\n\n    def count(self, point):\n        pass\n",
+    "javascript": "class DetectSquares {\n  constructor() {\n  }\n\n  add(point) {\n  }\n\n  count(point) {\n  }\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        [
+          "DetectSquares",
+          "add",
+          "add",
+          "add",
+          "count",
+          "count",
+          "add",
+          "count"
+        ],
+        [
+          [],
+          [
+            [
+              3,
+              10
+            ]
+          ],
+          [
+            [
+              11,
+              2
+            ]
+          ],
+          [
+            [
+              3,
+              2
+            ]
+          ],
+          [
+            [
+              11,
+              10
+            ]
+          ],
+          [
+            [
+              14,
+              8
+            ]
+          ],
+          [
+            [
+              11,
+              2
+            ]
+          ],
+          [
+            [
+              11,
+              10
+            ]
+          ]
+        ]
+      ],
+      "expected": [
+        null,
+        null,
+        null,
+        null,
+        1,
+        0,
+        null,
+        2
+      ]
+    },
+    {
+      "input": [
+        [
+          "DetectSquares",
+          "count",
+          "add",
+          "count"
+        ],
+        [
+          [],
+          [
+            [
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ]
+          ]
+        ]
+      ],
+      "expected": [
+        null,
+        0,
+        null,
+        0
+      ]
+    },
+    {
+      "input": [
+        [
+          "DetectSquares",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "add",
+          "count",
+          "count"
+        ],
+        [
+          [],
+          [
+            [
+              1,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              3
+            ]
+          ],
+          [
+            [
+              3,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              5
+            ]
+          ],
+          [
+            [
+              5,
+              1
+            ]
+          ],
+          [
+            [
+              5,
+              5
+            ]
+          ],
+          [
+            [
+              3,
+              3
+            ]
+          ],
+          [
+            [
+              5,
+              5
+            ]
+          ]
+        ]
+      ],
+      "expected": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        1,
+        1
+      ]
+    },
+    {
+      "input": [
+        [
+          "DetectSquares",
+          "add",
+          "add",
+          "add",
+          "count"
+        ],
+        [
+          [],
+          [
+            [
+              2,
+              2
+            ]
+          ],
+          [
+            [
+              2,
+              4
+            ]
+          ],
+          [
+            [
+              4,
+              4
+            ]
+          ],
+          [
+            [
+              4,
+              2
+            ]
+          ]
+        ]
+      ],
+      "expected": [
+        null,
+        null,
+        null,
+        null,
+        1
+      ]
+    }
+  ]
+}

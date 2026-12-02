@@ -1,13 +1,35 @@
 {
   "id": "sort-colors",
-  "title": "Sort Colours",
+  "title": "Sort Colors",
   "difficulty": "Medium",
   "topic": "two-pointers",
-  "description": "`nums` contains only 0s, 1s and 2s (red, white, blue). Return them sorted — try a single pass without a library sort.\n\n```\n[2, 0, 2, 1, 1, 0]  →  [0, 0, 1, 1, 2, 2]\n```",
+  "order": 8,
+  "core": false,
   "functionName": "sort_colors",
+  "params": [
+    "nums"
+  ],
+  "description": "Given an array `nums` with `n` objects coloured red, white or blue (the integers `0`, `1` and `2`), sort them **in place** so that objects of the same colour are adjacent, in the order red, white, blue.\n\nYou must solve this **without** the library's sort function. The judge checks `nums` after your function returns.",
+  "examples": [
+    {
+      "test": 0
+    },
+    {
+      "test": 1
+    }
+  ],
+  "constraints": [
+    "`1 <= nums.length <= 300`",
+    "`nums[i]` is `0`, `1` or `2`."
+  ],
+  "followUp": "Can you do it in a single pass using only constant extra space? (Look up the Dutch national flag problem.)",
+  "pattern": "Dutch national flag: three pointers for the 0-zone, the 1-zone and the 2-zone.",
+  "spec": {
+    "inPlace": 0
+  },
   "starterCode": {
-    "python": "def sort_colors(nums):\n    pass\n",
-    "javascript": "function sortColors(nums) {\n}\n"
+    "python": "def sort_colors(nums):\n    # modify in place; no need to return anything\n    pass\n",
+    "javascript": "function sortColors(nums) {\n  // modify in place; no need to return anything\n}\n"
   },
   "tests": [
     {
@@ -82,6 +104,30 @@
         0,
         0,
         1,
+        2,
+        2
+      ]
+    },
+    {
+      "input": [
+        [
+          1,
+          0,
+          2,
+          1,
+          0,
+          2,
+          2,
+          0
+        ]
+      ],
+      "expected": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        2,
         2,
         2
       ]

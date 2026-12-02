@@ -3,8 +3,35 @@
   "title": "Combination Sum",
   "difficulty": "Medium",
   "topic": "backtracking",
-  "description": "Using the distinct `candidates` (each may be reused any number of times), list every combination adding to `target`. Each combination ascending; return the list **sorted lexicographically** (compare element by element; a shorter list that is a prefix comes first, like Python's `sorted`).\n\n```\n[2, 3, 6, 7], 7  →  [[2, 2, 3], [7]]\n```",
+  "order": 2,
+  "core": true,
   "functionName": "combination_sum",
+  "params": [
+    "candidates",
+    "target"
+  ],
+  "description": "Given an array of **distinct** integers `candidates` and a target integer `target`, return a list of all **unique combinations** of `candidates` where the chosen numbers sum to `target`. You may return the combinations in any order.\n\nThe **same** number may be chosen from `candidates` an **unlimited number of times**. Two combinations are unique if the frequency of at least one of the chosen numbers is different.",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "2 + 2 + 3 = 7 and 7 = 7. These are the only two combinations."
+    },
+    {
+      "test": 1
+    },
+    {
+      "test": 2,
+      "explanation": "No combination of 2s makes 1."
+    }
+  ],
+  "constraints": [
+    "`1 <= candidates.length <= 30`",
+    "`2 <= candidates[i] <= 40`",
+    "All elements of `candidates` are distinct.",
+    "`1 <= target <= 40`"
+  ],
+  "pattern": "Backtracking with a start index; stay on the same index to reuse a number.",
+  "compare": "any-order-nested",
   "starterCode": {
     "python": "def combination_sum(candidates, target):\n    pass\n",
     "javascript": "function combinationSum(candidates, target) {\n}\n"
@@ -135,6 +162,46 @@
           3,
           3,
           3
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          5,
+          10
+        ],
+        10
+      ],
+      "expected": [
+        [
+          5,
+          5
+        ],
+        [
+          10
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          3,
+          4,
+          5
+        ],
+        11
+      ],
+      "expected": [
+        [
+          3,
+          3,
+          5
+        ],
+        [
+          3,
+          4,
+          4
         ]
       ]
     }

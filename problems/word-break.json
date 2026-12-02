@@ -2,9 +2,33 @@
   "id": "word-break",
   "title": "Word Break",
   "difficulty": "Medium",
-  "topic": "dp",
-  "description": "Can `s` be split into a sequence of words from `word_dict` (words may repeat)?\n\n```\n\"applepenapple\", [\"apple\", \"pen\"]  →  true\n\"catsandog\", [\"cats\",\"dog\",\"sand\",\"and\",\"cat\"]  →  false\n```",
+  "topic": "1d-dp",
+  "order": 10,
+  "core": true,
   "functionName": "word_break",
+  "params": [
+    "s",
+    "word_dict"
+  ],
+  "description": "Given a string `s` and a dictionary of strings `word_dict`, return `true` if `s` can be segmented into a space-separated sequence of **one or more** dictionary words.\n\nThe same dictionary word may be **reused** multiple times in the segmentation.",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "\"apple pen apple\", reusing \"apple\"."
+    },
+    {
+      "test": 1,
+      "explanation": "Every split leaves a piece like \"og\" that is not a word."
+    }
+  ],
+  "constraints": [
+    "`1 <= s.length <= 300`",
+    "`1 <= word_dict.length <= 1000`",
+    "`1 <= word_dict[i].length <= 20`",
+    "`s` and `word_dict[i]` consist of lowercase English letters.",
+    "All the strings of `word_dict` are unique."
+  ],
+  "pattern": "dp[i] = some word w ends at i with dp[i - len(w)] true.",
   "starterCode": {
     "python": "def word_break(s, word_dict):\n    pass\n",
     "javascript": "function wordBreak(s, wordDict) {\n}\n"
@@ -62,6 +86,17 @@
         [
           "aaaa",
           "aaa"
+        ]
+      ],
+      "expected": true
+    },
+    {
+      "input": [
+        "cars",
+        [
+          "car",
+          "ca",
+          "rs"
         ]
       ],
       "expected": true

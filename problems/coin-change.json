@@ -2,9 +2,35 @@
   "id": "coin-change",
   "title": "Coin Change",
   "difficulty": "Medium",
-  "topic": "dp",
-  "description": "Fewest coins (unlimited supply of each denomination in `coins`) that sum to `amount`; `-1` if impossible.\n\n```\n[1,2,5], 11  →  3\n```",
+  "topic": "1d-dp",
+  "order": 8,
+  "core": true,
   "functionName": "coin_change",
+  "params": [
+    "coins",
+    "amount"
+  ],
+  "description": "You are given an integer array `coins` of different denominations and an integer `amount`.\n\nReturn the **fewest number of coins** you need to make up that amount. If it cannot be made up by any combination of the coins, return `-1`. You have an **unlimited** number of each kind of coin.",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "11 = 5 + 5 + 1."
+    },
+    {
+      "test": 1,
+      "explanation": "Only 2s can never make an odd amount."
+    },
+    {
+      "test": 2,
+      "explanation": "Zero needs zero coins."
+    }
+  ],
+  "constraints": [
+    "`1 <= coins.length <= 12`",
+    "`1 <= coins[i] <= 2^31 - 1`",
+    "`0 <= amount <= 10^4`"
+  ],
+  "pattern": "dp[a] = 1 + min(dp[a - c]) over coins c (unbounded knapsack, bottom-up from 0).",
   "starterCode": {
     "python": "def coin_change(coins, amount):\n    pass\n",
     "javascript": "function coinChange(coins, amount) {\n}\n"
@@ -60,6 +86,18 @@
         5
       ],
       "expected": -1
+    },
+    {
+      "input": [
+        [
+          2,
+          5,
+          10,
+          1
+        ],
+        27
+      ],
+      "expected": 4
     }
   ]
 }

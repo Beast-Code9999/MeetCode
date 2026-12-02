@@ -2,9 +2,32 @@
   "id": "palindrome-number",
   "title": "Palindrome Number",
   "difficulty": "Easy",
-  "topic": "math",
+  "topic": "math-geometry",
+  "order": 2,
+  "core": false,
   "functionName": "is_palindrome",
-  "description": "Given an integer `x`, return `true` if it reads the same forwards and backwards.\n\n**Example**\n```\n121   →  true\n-121  →  false\n10    →  false\n```",
+  "params": [
+    "x"
+  ],
+  "description": "Given an integer `x`, return `true` if `x` is a **palindrome** (it reads the same backward as forward), and `false` otherwise.",
+  "examples": [
+    {
+      "test": 0
+    },
+    {
+      "test": 1,
+      "explanation": "From left to right it reads -121; from right to left it reads 121-."
+    },
+    {
+      "test": 2,
+      "explanation": "Reads 01 from right to left."
+    }
+  ],
+  "constraints": [
+    "`-2^31 <= x <= 2^31 - 1`"
+  ],
+  "followUp": "Could you solve it without converting the integer to a string?",
+  "pattern": "Reverse the number digit by digit (or only its second half) and compare.",
   "starterCode": {
     "python": "def is_palindrome(x):\n    pass\n",
     "javascript": "function isPalindrome(x) {\n}\n"

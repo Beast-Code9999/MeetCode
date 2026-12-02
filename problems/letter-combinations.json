@@ -3,8 +3,28 @@
   "title": "Letter Combinations of a Phone Number",
   "difficulty": "Medium",
   "topic": "backtracking",
-  "description": "Using the old phone keypad (2 → abc, 3 → def, …, 9 → wxyz), return every letter string `digits` could spell, **sorted**. Empty input → `[]`.\n\n```\n\"23\"  →  [\"ad\",\"ae\",\"af\",\"bd\",\"be\",\"bf\",\"cd\",\"ce\",\"cf\"]\n```",
+  "order": 9,
+  "core": true,
   "functionName": "letter_combinations",
+  "params": [
+    "digits"
+  ],
+  "description": "Given a string containing digits from `2` to `9` inclusive, return all possible letter combinations that the number could represent, using the letters on a phone keypad. Return the answer in **any order**.\n\n`2 → abc`, `3 → def`, `4 → ghi`, `5 → jkl`, `6 → mno`, `7 → pqrs`, `8 → tuv`, `9 → wxyz`. (`1` maps to no letters.) An empty input gives an empty list.",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "2 can be a, b or c; 3 can be d, e or f: 3 × 3 = 9 combinations."
+    },
+    {
+      "test": 1
+    }
+  ],
+  "constraints": [
+    "`0 <= digits.length <= 4`",
+    "`digits[i]` is a digit in the range `[2, 9]`."
+  ],
+  "pattern": "Backtracking over positions: each digit branches into its 3 or 4 letters.",
+  "compare": "any-order",
   "starterCode": {
     "python": "def letter_combinations(digits):\n    pass\n",
     "javascript": "function letterCombinations(digits) {\n}\n"
@@ -63,6 +83,51 @@
         "sx",
         "sy",
         "sz"
+      ]
+    },
+    {
+      "input": [
+        "234"
+      ],
+      "expected": [
+        "adg",
+        "adh",
+        "adi",
+        "aeg",
+        "aeh",
+        "aei",
+        "afg",
+        "afh",
+        "afi",
+        "bdg",
+        "bdh",
+        "bdi",
+        "beg",
+        "beh",
+        "bei",
+        "bfg",
+        "bfh",
+        "bfi",
+        "cdg",
+        "cdh",
+        "cdi",
+        "ceg",
+        "ceh",
+        "cei",
+        "cfg",
+        "cfh",
+        "cfi"
+      ]
+    },
+    {
+      "input": [
+        "9"
+      ],
+      "expected": [
+        "w",
+        "x",
+        "y",
+        "z"
       ]
     }
   ]

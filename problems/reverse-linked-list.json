@@ -3,84 +3,115 @@
   "title": "Reverse Linked List",
   "difficulty": "Easy",
   "topic": "linked-list",
-  "description": "Reverse a singly linked list and return the new head.\n\nLinked lists are plain objects: `{\"val\": 1, \"next\": <node or null>}` (a `dict` in Python). An empty list is `null`/`None`.\n\n```\n1 → 2 → 3 → 4 → 5   becomes   5 → 4 → 3 → 2 → 1\n```",
+  "order": 1,
+  "core": true,
   "functionName": "reverse_list",
+  "params": [
+    "head"
+  ],
+  "description": "Given the `head` of a singly linked list, reverse the list and return the **new head**.",
+  "examples": [
+    {
+      "test": 0
+    },
+    {
+      "test": 1
+    },
+    {
+      "test": 2,
+      "explanation": "An empty list stays empty."
+    }
+  ],
+  "constraints": [
+    "The number of nodes is in the range `[0, 5000]`.",
+    "`-5000 <= Node.val <= 5000`"
+  ],
+  "followUp": "A linked list can be reversed iteratively or recursively. Can you write both?",
+  "pattern": "Walk the list flipping each next pointer: prev, cur, next.",
+  "spec": {
+    "args": [
+      "list"
+    ],
+    "returns": "list"
+  },
   "starterCode": {
-    "python": "def reverse_list(head):\n    pass\n",
-    "javascript": "function reverseList(head) {\n}\n"
+    "python": "# ListNode is already defined for you:\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\ndef reverse_list(head):\n    pass\n",
+    "javascript": "/**\n * ListNode is already defined for you:\n * class ListNode { constructor(val = 0, next = null) { this.val = val; this.next = next } }\n */\nfunction reverseList(head) {\n}\n"
   },
   "tests": [
     {
       "input": [
-        {
-          "val": 1,
-          "next": {
-            "val": 2,
-            "next": {
-              "val": 3,
-              "next": {
-                "val": 4,
-                "next": {
-                  "val": 5,
-                  "next": null
-                }
-              }
-            }
-          }
-        }
+        [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
       ],
-      "expected": {
-        "val": 5,
-        "next": {
-          "val": 4,
-          "next": {
-            "val": 3,
-            "next": {
-              "val": 2,
-              "next": {
-                "val": 1,
-                "next": null
-              }
-            }
-          }
-        }
-      }
+      "expected": [
+        5,
+        4,
+        3,
+        2,
+        1
+      ]
     },
     {
       "input": [
-        {
-          "val": 1,
-          "next": {
-            "val": 2,
-            "next": null
-          }
-        }
+        [
+          1,
+          2
+        ]
       ],
-      "expected": {
-        "val": 2,
-        "next": {
-          "val": 1,
-          "next": null
-        }
-      }
+      "expected": [
+        2,
+        1
+      ]
     },
     {
       "input": [
-        null
+        []
       ],
-      "expected": null
+      "expected": []
     },
     {
       "input": [
-        {
-          "val": 7,
-          "next": null
-        }
+        [
+          7
+        ]
       ],
-      "expected": {
-        "val": 7,
-        "next": null
-      }
+      "expected": [
+        7
+      ]
+    },
+    {
+      "input": [
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "expected": [
+        3,
+        2,
+        1
+      ]
+    },
+    {
+      "input": [
+        [
+          -1,
+          0,
+          1
+        ]
+      ],
+      "expected": [
+        1,
+        0,
+        -1
+      ]
     }
   ]
 }

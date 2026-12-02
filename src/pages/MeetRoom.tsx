@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { ProblemStatement } from '../components/ProblemStatement'
 import { skinPalette } from '../lib/skinPalette'
 import { useParams } from 'react-router-dom'
-import Markdown from 'react-markdown'
 import { AnimatePresence, motion } from 'framer-motion'
 import confetti from 'canvas-confetti'
 import type { RealtimeChannel } from '@supabase/supabase-js'
@@ -226,14 +226,14 @@ function RaceWorkspace({ code, problem, onProgress }: { code: string; problem: P
     <section className="flex min-h-0 flex-col gap-3">
       <details className="p-2 text-sm" style={frame(PANEL_DARK, 2)} open>
         <summary className="cursor-pointer font-ui font-bold">{problem.title} · {problem.difficulty}</summary>
-        <div className="md max-h-48 overflow-y-auto"><Markdown>{problem.description}</Markdown></div>
+        <div className="max-h-48 overflow-y-auto"><ProblemStatement problem={problem} solved={false} /></div>
       </details>
       <CodeEditor ws={ws} shakeKey={shake} className="h-[50vh]" />
       <div className="flex items-center gap-2">
         <PixelButton tone="stone" icon="bolt" onClick={() => void run(false)} disabled={!!ws.busy || !ws.ready}>Run</PixelButton>
         <PixelButton size="lg" onClick={() => void run(true)} disabled={!!ws.busy || !ws.ready || solved}>{solved ? '✓ Finished!' : ws.busy === 'submit' ? 'Chomping…' : 'Submit'}</PixelButton>
       </div>
-      {ws.run && <div className="max-h-60 overflow-y-auto p-2 text-sm" style={frame(PANEL_DARK, 2)}><TestResults result={ws.run} /></div>}
+      {ws.run && <div className="max-h-60 overflow-y-auto p-2 text-sm" style={frame(PANEL_DARK, 2)}><TestResults result={ws.run} problem={problem} /></div>}
     </section>
   )
 }

@@ -1,0 +1,92 @@
+{
+  "id": "sum-of-two-integers",
+  "title": "Sum of Two Integers",
+  "difficulty": "Medium",
+  "topic": "bit-manipulation",
+  "order": 6,
+  "core": true,
+  "functionName": "get_sum",
+  "params": [
+    "a",
+    "b"
+  ],
+  "description": "Given two integers `a` and `b`, return **the sum of the two integers** without using the operators `+` and `-`.\n\n(Results are 32-bit signed integers. Python's integers are unbounded, so mask to 32 bits as you go.)",
+  "examples": [
+    {
+      "test": 0
+    },
+    {
+      "test": 1
+    },
+    {
+      "test": 3,
+      "explanation": "Negative numbers work too, in two's complement."
+    }
+  ],
+  "constraints": [
+    "`-1000 <= a, b <= 1000`"
+  ],
+  "pattern": "a ^ b adds without carrying; (a & b) << 1 is the carry. Repeat until there is no carry.",
+  "starterCode": {
+    "python": "def get_sum(a, b):\n    pass\n",
+    "javascript": "function getSum(a, b) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        1,
+        2
+      ],
+      "expected": 3
+    },
+    {
+      "input": [
+        2,
+        3
+      ],
+      "expected": 5
+    },
+    {
+      "input": [
+        0,
+        0
+      ],
+      "expected": 0
+    },
+    {
+      "input": [
+        -1,
+        1
+      ],
+      "expected": 0
+    },
+    {
+      "input": [
+        -12,
+        -8
+      ],
+      "expected": -20
+    },
+    {
+      "input": [
+        1000,
+        -1000
+      ],
+      "expected": 0
+    },
+    {
+      "input": [
+        -5,
+        3
+      ],
+      "expected": -2
+    },
+    {
+      "input": [
+        999,
+        1
+      ],
+      "expected": 1000
+    }
+  ]
+}

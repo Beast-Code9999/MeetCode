@@ -2,9 +2,29 @@
   "id": "longest-common-prefix",
   "title": "Longest Common Prefix",
   "difficulty": "Easy",
-  "topic": "strings",
-  "description": "Return the longest prefix shared by every string in `strs` (`\"\"` if there isn't one).\n\n```\n[\"flower\", \"flow\", \"flight\"]  →  \"fl\"\n```",
+  "topic": "arrays-hashing",
+  "order": 15,
+  "core": false,
   "functionName": "longest_common_prefix",
+  "params": [
+    "strs"
+  ],
+  "description": "Write a function to find the **longest common prefix** string amongst an array of strings `strs`. If there is no common prefix, return an empty string `\"\"`.",
+  "examples": [
+    {
+      "test": 0
+    },
+    {
+      "test": 1,
+      "explanation": "There is no common prefix among the inputs."
+    }
+  ],
+  "constraints": [
+    "`1 <= strs.length <= 200`",
+    "`0 <= strs[i].length <= 200`",
+    "`strs[i]` consists of lowercase English letters if it is non-empty."
+  ],
+  "pattern": "Compare column by column, stopping at the first mismatch or the end of the shortest word.",
   "starterCode": {
     "python": "def longest_common_prefix(strs):\n    pass\n",
     "javascript": "function longestCommonPrefix(strs) {\n}\n"
@@ -56,6 +76,15 @@
         ]
       ],
       "expected": "inter"
+    },
+    {
+      "input": [
+        [
+          "ab",
+          "a"
+        ]
+      ],
+      "expected": "a"
     }
   ]
 }

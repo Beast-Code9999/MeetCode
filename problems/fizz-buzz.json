@@ -2,9 +2,27 @@
   "id": "fizz-buzz",
   "title": "Fizz Buzz",
   "difficulty": "Easy",
-  "topic": "math",
+  "topic": "math-geometry",
+  "order": 1,
+  "core": false,
   "functionName": "fizz_buzz",
-  "description": "Return a list of strings for `1..n`: `\"FizzBuzz\"` if divisible by 3 and 5, `\"Fizz\"` if by 3, `\"Buzz\"` if by 5, otherwise the number as a string.\n\n**Example**\n```\nn = 5  →  [\"1\",\"2\",\"Fizz\",\"4\",\"Buzz\"]\n```",
+  "params": [
+    "n"
+  ],
+  "description": "Given an integer `n`, return a string array `answer` (1-indexed) where:\n\n- `answer[i] == \"FizzBuzz\"` if `i` is divisible by 3 and 5.\n- `answer[i] == \"Fizz\"` if `i` is divisible by 3.\n- `answer[i] == \"Buzz\"` if `i` is divisible by 5.\n- `answer[i] == i` (as a string) if none of the above conditions are true.",
+  "examples": [
+    {
+      "test": 2
+    },
+    {
+      "test": 3,
+      "explanation": "15 is divisible by both 3 and 5."
+    }
+  ],
+  "constraints": [
+    "`1 <= n <= 10^4`"
+  ],
+  "pattern": "Check the combined case (divisible by 15) first.",
   "starterCode": {
     "python": "def fizz_buzz(n):\n    pass\n",
     "javascript": "function fizzBuzz(n) {\n}\n"
@@ -83,6 +101,15 @@
         "14",
         "FizzBuzz",
         "16"
+      ]
+    },
+    {
+      "input": [
+        2
+      ],
+      "expected": [
+        "1",
+        "2"
       ]
     }
   ]

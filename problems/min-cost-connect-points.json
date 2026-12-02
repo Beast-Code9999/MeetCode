@@ -2,9 +2,30 @@
   "id": "min-cost-connect-points",
   "title": "Min Cost to Connect All Points",
   "difficulty": "Medium",
-  "topic": "graphs",
-  "description": "Connect all `points` so there's a path between any two; joining `a` and `b` costs their Manhattan distance |xa−xb| + |ya−yb|. Return the minimum total cost.\n\n```\n[[0,0],[2,2],[3,10],[5,2],[7,0]]  →  20\n```",
+  "topic": "advanced-graphs",
+  "order": 2,
+  "core": true,
   "functionName": "min_cost_connect_points",
+  "params": [
+    "points"
+  ],
+  "description": "You are given an array `points` representing integer coordinates of some points on a 2D plane, where `points[i] = [xi, yi]`.\n\nThe cost of connecting two points `[xi, yi]` and `[xj, yj]` is the **Manhattan distance** between them: `|xi - xj| + |yi - yj|`.\n\nReturn the minimum cost to make all points connected. All points are connected if there is **exactly one** simple path between any two points.",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "The cheapest set of connections (a minimum spanning tree) costs 20."
+    },
+    {
+      "test": 2,
+      "explanation": "A single point is already connected."
+    }
+  ],
+  "constraints": [
+    "`1 <= points.length <= 1000`",
+    "`-10^6 <= xi, yi <= 10^6`",
+    "All pairs `(xi, yi)` are distinct."
+  ],
+  "pattern": "Minimum spanning tree: Prim's algorithm with a min-heap (or Kruskal with union-find).",
   "starterCode": {
     "python": "def min_cost_connect_points(points):\n    pass\n",
     "javascript": "function minCostConnectPoints(points) {\n}\n"
@@ -89,6 +110,44 @@
         ]
       ],
       "expected": 4
+    },
+    {
+      "input": [
+        [
+          [
+            -1000000,
+            -1000000
+          ],
+          [
+            1000000,
+            1000000
+          ]
+        ]
+      ],
+      "expected": 4000000
+    },
+    {
+      "input": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ]
+      ],
+      "expected": 3
     }
   ]
 }

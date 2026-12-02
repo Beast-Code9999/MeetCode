@@ -1,0 +1,206 @@
+{
+  "id": "copy-random-list",
+  "title": "Copy List with Random Pointer",
+  "difficulty": "Medium",
+  "topic": "linked-list",
+  "order": 7,
+  "core": true,
+  "functionName": "copy_random_list",
+  "params": [
+    "head"
+  ],
+  "description": "A linked list of length `n` is given where each node has an extra pointer `random`, which can point to **any node in the list, or `null`**.\n\nConstruct a **deep copy** of the list: `n` brand-new nodes, where each new node's `val`, `next` and `random` mirror the original. **None of the pointers in the copy may point to nodes in the original list.**\n\nEach node is a `Node` with fields `val`, `next` and `random` (already defined for you). In the examples, a node is written as `[val, random_index]`, where `random_index` is the index of the node `random` points to, or `null`.",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "Node 0 (7) has no random pointer; node 1 (13) points to node 0; node 2 (11) points to node 4; and so on."
+    },
+    {
+      "test": 1
+    }
+  ],
+  "constraints": [
+    "`0 <= n <= 1000`",
+    "`-10^4 <= Node.val <= 10^4`",
+    "`Node.random` is `null` or points to some node in the list."
+  ],
+  "pattern": "Hash map from each old node to its copy, then wire next and random through the map.",
+  "spec": {
+    "args": [
+      "random-list"
+    ],
+    "returns": "random-list"
+  },
+  "starterCode": {
+    "python": "# Node is already defined for you:\n# class Node:\n#     def __init__(self, val=0, next=None, random=None):\n#         self.val = val\n#         self.next = next\n#         self.random = random\ndef copy_random_list(head):\n    pass\n",
+    "javascript": "/**\n * Node is already defined for you:\n * class Node { constructor(val = 0, neighbors = [], next = null, random = null) { … } }\n * Create copies with: const copy = new Node(val)  // then set copy.next and copy.random\n */\nfunction copyRandomList(head) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        [
+          [
+            7,
+            null
+          ],
+          [
+            13,
+            0
+          ],
+          [
+            11,
+            4
+          ],
+          [
+            10,
+            2
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      ],
+      "expected": [
+        [
+          7,
+          null
+        ],
+        [
+          13,
+          0
+        ],
+        [
+          11,
+          4
+        ],
+        [
+          10,
+          2
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      ],
+      "expected": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          [
+            3,
+            null
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            null
+          ]
+        ]
+      ],
+      "expected": [
+        [
+          3,
+          null
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          null
+        ]
+      ]
+    },
+    {
+      "input": [
+        []
+      ],
+      "expected": []
+    },
+    {
+      "input": [
+        [
+          [
+            5,
+            0
+          ]
+        ]
+      ],
+      "expected": [
+        [
+          5,
+          0
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            0
+          ]
+        ]
+      ],
+      "expected": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          0
+        ]
+      ]
+    }
+  ]
+}

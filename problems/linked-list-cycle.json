@@ -1,0 +1,129 @@
+{
+  "id": "linked-list-cycle",
+  "title": "Linked List Cycle",
+  "difficulty": "Easy",
+  "topic": "linked-list",
+  "order": 4,
+  "core": true,
+  "functionName": "has_cycle",
+  "params": [
+    "head"
+  ],
+  "description": "Given `head`, the head of a linked list, determine whether the list has a **cycle** in it: some node can be reached again by continuously following the `next` pointers.\n\nReturn `true` if there is a cycle, otherwise `false`.\n\nIn the examples, the list is written as `[values, pos]`: `pos` is the index of the node the tail's `next` points back to, or `-1` for no cycle. **`pos` is not passed to your function**; you only get `head`.",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "The tail connects back to the node at index 1 (value 2)."
+    },
+    {
+      "test": 2,
+      "explanation": "No cycle: the last node points to null."
+    }
+  ],
+  "constraints": [
+    "The number of nodes is in the range `[0, 10^4]`.",
+    "`-10^5 <= Node.val <= 10^5`"
+  ],
+  "followUp": "Can you solve it using O(1) memory?",
+  "pattern": "Floyd's tortoise and hare: a fast pointer laps a slow one if there is a cycle.",
+  "spec": {
+    "args": [
+      "cycle-list"
+    ]
+  },
+  "starterCode": {
+    "python": "# ListNode is already defined for you:\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\ndef has_cycle(head):\n    pass\n",
+    "javascript": "/**\n * ListNode is already defined for you:\n * class ListNode { constructor(val = 0, next = null) { this.val = val; this.next = next } }\n */\nfunction hasCycle(head) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        [
+          [
+            3,
+            2,
+            0,
+            -4
+          ],
+          1
+        ]
+      ],
+      "expected": true
+    },
+    {
+      "input": [
+        [
+          [
+            1,
+            2
+          ],
+          0
+        ]
+      ],
+      "expected": true
+    },
+    {
+      "input": [
+        [
+          [
+            1
+          ],
+          -1
+        ]
+      ],
+      "expected": false
+    },
+    {
+      "input": [
+        [
+          [],
+          -1
+        ]
+      ],
+      "expected": false
+    },
+    {
+      "input": [
+        [
+          [
+            1
+          ],
+          0
+        ]
+      ],
+      "expected": true
+    },
+    {
+      "input": [
+        [
+          [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          -1
+        ]
+      ],
+      "expected": false
+    },
+    {
+      "input": [
+        [
+          [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          5
+        ]
+      ],
+      "expected": true
+    }
+  ]
+}

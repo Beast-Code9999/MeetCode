@@ -3,8 +3,30 @@
   "title": "Hand of Straights",
   "difficulty": "Medium",
   "topic": "greedy",
-  "description": "Can the cards in `hand` be rearranged into groups of `group_size` **consecutive** values?\n\n```\n[1,2,3,6,2,3,4,7,8], 3  →  true   ([1,2,3] [2,3,4] [6,7,8])\n```",
+  "order": 5,
+  "core": true,
   "functionName": "is_n_straight_hand",
+  "params": [
+    "hand",
+    "group_size"
+  ],
+  "description": "Alice has some number of cards and wants to rearrange them into groups so that each group is of size `group_size` and consists of `group_size` **consecutive** cards.\n\nGiven an integer array `hand` where `hand[i]` is the value written on the `i`-th card and an integer `group_size`, return `true` if she can rearrange the cards, or `false` otherwise.",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "The hand can be rearranged as [1, 2, 3], [2, 3, 4], [6, 7, 8]."
+    },
+    {
+      "test": 1,
+      "explanation": "5 cards cannot be split into groups of 4."
+    }
+  ],
+  "constraints": [
+    "`1 <= hand.length <= 10^4`",
+    "`0 <= hand[i] <= 10^9`",
+    "`1 <= group_size <= hand.length`"
+  ],
+  "pattern": "Greedy from the smallest card: it must start a group, so consume the next group_size values.",
   "starterCode": {
     "python": "def is_n_straight_hand(hand, group_size):\n    pass\n",
     "javascript": "function isNStraightHand(hand, groupSize) {\n}\n"
@@ -73,6 +95,16 @@
         3
       ],
       "expected": false
+    },
+    {
+      "input": [
+        [
+          2,
+          1
+        ],
+        2
+      ],
+      "expected": true
     }
   ]
 }

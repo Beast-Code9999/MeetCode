@@ -1,10 +1,30 @@
 {
   "id": "best-time-stock",
-  "title": "Best Time to Buy & Sell",
+  "title": "Best Time to Buy and Sell Stock",
   "difficulty": "Easy",
-  "topic": "arrays",
-  "description": "`prices[i]` is a stock price on day `i`. Buy once and sell once later. Return the max profit (0 if none).\n\n```\n[7, 1, 5, 3, 6, 4]  →  5\n```",
+  "topic": "sliding-window",
+  "order": 1,
+  "core": true,
   "functionName": "max_profit",
+  "params": [
+    "prices"
+  ],
+  "description": "You are given an array `prices` where `prices[i]` is the price of a given stock on day `i`.\n\nYou want to maximise your profit by choosing **one day to buy** one stock and a **different, later day to sell** it. Return the maximum profit you can achieve. If you cannot make any profit, return `0`.",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "Buy on day 1 (price 1) and sell on day 4 (price 6): profit 6 - 1 = 5. Selling on day 0 is not allowed, because you must buy before you sell."
+    },
+    {
+      "test": 1,
+      "explanation": "Prices only fall, so the best is not to trade: 0."
+    }
+  ],
+  "constraints": [
+    "`1 <= prices.length <= 10^5`",
+    "`0 <= prices[i] <= 10^4`"
+  ],
+  "pattern": "Track the cheapest price so far; the best profit is today minus that minimum.",
   "starterCode": {
     "python": "def max_profit(prices):\n    pass\n",
     "javascript": "function maxProfit(prices) {\n}\n"
@@ -67,6 +87,20 @@
         ]
       ],
       "expected": 4
+    },
+    {
+      "input": [
+        [
+          2,
+          1,
+          2,
+          1,
+          0,
+          1,
+          2
+        ]
+      ],
+      "expected": 2
     }
   ]
 }

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { useBounties } from '../hooks/useBounties'
 import { useCrowns } from '../hooks/useCrowns'
@@ -8,7 +8,9 @@ import { useDaily } from '../hooks/useDaily'
 import { useLeaderboard } from '../hooks/useLeaderboard'
 import { useSolves } from '../hooks/useSolves'
 import { frame, PANEL_DARK } from '../lib/frame'
-import { isBoss, PROBLEMS, questOf, TOPICS } from '../lib/problems'
+import { isBoss, PROBLEMS, questOf } from '../lib/problems'
+import { TOPIC, TOPIC_LIST } from '../lib/roadmap'
+import { Roadmap } from '../components/Roadmap'
 import { BASE_MP, type Difficulty } from '../lib/ranking'
 import { Avatar } from '../components/Avatar'
 import { Chomp } from '../components/pixel/Croc'
@@ -28,7 +30,9 @@ export default function Problems() {
   const { bounties } = useBounties()
   const daily = useDaily()
   const [diff, setDiff] = useState<Difficulty | 'All'>('All')
-  const [topic, setTopic] = useState('all')
+  const [params] = useSearchParams()
+  const [view, setView] = useState<'roadmap' | 'list'>(params.get('topic') ? 'list' : 'roadmap')
+  const [topic, setTopic] = useState(params.get('topic') ?? 'all')
   const [status, setStatus] = useState<Status>('all')
   const [crownF, setCrownF] = useState<CrownFilter>('all')
   const [q, setQ] = useState('')
@@ -62,6 +66,9 @@ export default function Problems() {
         <PixelButton tone="mango" icon="sparkle" onClick={surprise}>Surprise me</PixelButton>
       </div>
 
+      <PixelTabs value={view} onChange={setView} tabs={[{ id: 'roadmap', label: 'Roadmap', icon: 'map' }, { id: 'list', label: 'All problems', icon: 'puzzle' }]} />
+
+      {view === 'roadmap' ? <Roadmap solved={mine} /> : <>
       <div className="grid gap-2 sm:grid-cols-3">
         {byDiff.map(({ d, total, done }) => (
           <div key={d} className="p-2" style={frame(PANEL_DARK, 2)}>
@@ -83,7 +90,7 @@ export default function Problems() {
           <input className={input} placeholder="🔍 Search problems…" value={q} onChange={(e) => setQ(e.target.value)} />
           <select value={topic} onChange={(e) => setTopic(e.target.value)} className={input}>
             <option value="all">All topics</option>
-            {TOPICS.map((t) => <option key={t} value={t}>#{t}</option>)}
+            {TOPIC_LIST.map((t) => <option key={t.id} value={t.id}>{t.emoji} {t.name}</option>)}
           </select>
           <select value={crownF} onChange={(e) => setCrownF(e.target.value as CrownFilter)} className={input}>
             <option value="all">👑 Any crown</option>
@@ -108,7 +115,8 @@ export default function Problems() {
                 <span className="min-w-0 flex-1">
                   <span className="block truncate font-ui font-bold">{isBoss(p.id) && '🐉 '}{p.title}</span>
                   <span className="flex flex-wrap gap-x-2 text-xs text-zinc-400">
-                    {p.topic && <span>#{p.topic}</span>}
+                    {p.topic && <span>{TOPIC.get(p.topic)?.emoji} {TOPIC.get(p.topic)?.name}</span>}
+                    {p.core && <span className="text-billabong-300">NeetCode 150</span>}
                     {quest && <span>{quest.emoji} {quest.name}</span>}
                   </span>
                 </span>
@@ -126,6 +134,7 @@ export default function Problems() {
         })}
         {list.length === 0 && <p className="p-6 text-center font-ui text-zinc-400">Nothing in the swamp matches those filters.</p>}
       </div>
+      </>}
     </main>
   )
 }

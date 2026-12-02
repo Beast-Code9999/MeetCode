@@ -2,9 +2,33 @@
   "id": "coin-change-ii",
   "title": "Coin Change II",
   "difficulty": "Medium",
-  "topic": "dp",
-  "description": "How many **combinations** of coins (unlimited supply of each) make up `amount`? Order doesn't matter.\n\n```\namount 5, coins [1, 2, 5]  →  4\n```",
+  "topic": "2d-dp",
+  "order": 4,
+  "core": true,
   "functionName": "change",
+  "params": [
+    "amount",
+    "coins"
+  ],
+  "description": "You are given an integer array `coins` of different denominations and an integer `amount`.\n\nReturn the **number of combinations** that make up that amount. If that amount cannot be made up by any combination of the coins, return `0`. You have an unlimited number of each kind of coin, and the **order of coins does not matter** (1 + 2 and 2 + 1 are the same combination).",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "5, 2+2+1, 2+1+1+1 and 1+1+1+1+1."
+    },
+    {
+      "test": 1,
+      "explanation": "Only 2s cannot make 3."
+    }
+  ],
+  "constraints": [
+    "`1 <= coins.length <= 300`",
+    "`1 <= coins[i] <= 5000`",
+    "All the values of `coins` are unique.",
+    "`0 <= amount <= 5000`",
+    "The answer fits in a signed 32-bit integer."
+  ],
+  "pattern": "ways[a] += ways[a - c], looping over coins in the OUTER loop so each combination is counted once.",
   "starterCode": {
     "python": "def change(amount, coins):\n    pass\n",
     "javascript": "function change(amount, coins) {\n}\n"
@@ -60,6 +84,16 @@
         ]
       ],
       "expected": 292
+    },
+    {
+      "input": [
+        7,
+        [
+          2,
+          3
+        ]
+      ],
+      "expected": 1
     }
   ]
 }

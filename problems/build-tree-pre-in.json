@@ -1,13 +1,39 @@
 {
   "id": "build-tree-pre-in",
-  "title": "Build Tree from Preorder & Inorder",
+  "title": "Construct Binary Tree from Preorder and Inorder Traversal",
   "difficulty": "Medium",
   "topic": "trees",
-  "description": "Rebuild the binary tree from its preorder and inorder traversals (all values distinct) and return the root.\n\nTrees are plain objects: `{\"val\": 1, \"left\": <node or null>, \"right\": <node or null>}` (a `dict` in Python). An empty tree is `null`/`None`.",
+  "order": 15,
+  "core": true,
   "functionName": "build_tree",
+  "params": [
+    "preorder",
+    "inorder"
+  ],
+  "description": "Given two integer arrays `preorder` and `inorder`, where `preorder` is the preorder traversal of a binary tree and `inorder` is the inorder traversal of the **same** tree, construct and return the binary tree.\n\nAll values are **unique**.\n\nIn the examples, a tree is written in **level order** (row by row, left to right), with `null` for a missing child, exactly like LeetCode.",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "Preorder starts with the root, 3. In the inorder list, 9 is left of 3 and 15, 20, 7 are right of it, so 9 is the left subtree."
+    },
+    {
+      "test": 1
+    }
+  ],
+  "constraints": [
+    "`1 <= preorder.length <= 3000`",
+    "`inorder.length == preorder.length`",
+    "`-3000 <= preorder[i], inorder[i] <= 3000`",
+    "All values are unique.",
+    "`inorder` is the inorder traversal of the same tree as `preorder`."
+  ],
+  "pattern": "The first preorder value is the root; its position in inorder splits the left and right subtrees.",
+  "spec": {
+    "returns": "tree"
+  },
   "starterCode": {
-    "python": "def build_tree(preorder, inorder):\n    pass\n",
-    "javascript": "function buildTree(preorder, inorder) {\n}\n"
+    "python": "# TreeNode is already defined for you:\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\ndef build_tree(preorder, inorder):\n    pass\n",
+    "javascript": "/**\n * TreeNode is already defined for you:\n * class TreeNode { constructor(val = 0, left = null, right = null) { this.val = val; this.left = left; this.right = right } }\n */\nfunction buildTree(preorder, inorder) {\n}\n"
   },
   "tests": [
     {
@@ -27,27 +53,15 @@
           7
         ]
       ],
-      "expected": {
-        "val": 3,
-        "left": {
-          "val": 9,
-          "left": null,
-          "right": null
-        },
-        "right": {
-          "val": 20,
-          "left": {
-            "val": 15,
-            "left": null,
-            "right": null
-          },
-          "right": {
-            "val": 7,
-            "left": null,
-            "right": null
-          }
-        }
-      }
+      "expected": [
+        3,
+        9,
+        20,
+        null,
+        null,
+        15,
+        7
+      ]
     },
     {
       "input": [
@@ -58,11 +72,9 @@
           -1
         ]
       ],
-      "expected": {
-        "val": -1,
-        "left": null,
-        "right": null
-      }
+      "expected": [
+        -1
+      ]
     },
     {
       "input": [
@@ -75,15 +87,10 @@
           1
         ]
       ],
-      "expected": {
-        "val": 1,
-        "left": {
-          "val": 2,
-          "left": null,
-          "right": null
-        },
-        "right": null
-      }
+      "expected": [
+        1,
+        2
+      ]
     },
     {
       "input": [
@@ -98,19 +105,61 @@
           3
         ]
       ],
-      "expected": {
-        "val": 1,
-        "left": null,
-        "right": {
-          "val": 2,
-          "left": null,
-          "right": {
-            "val": 3,
-            "left": null,
-            "right": null
-          }
-        }
-      }
+      "expected": [
+        1,
+        null,
+        2,
+        null,
+        3
+      ]
+    },
+    {
+      "input": [
+        [
+          1,
+          2,
+          4,
+          5,
+          3,
+          6
+        ],
+        [
+          4,
+          2,
+          5,
+          1,
+          6,
+          3
+        ]
+      ],
+      "expected": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "input": [
+        [
+          3,
+          2,
+          1
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "expected": [
+        3,
+        2,
+        null,
+        1
+      ]
     }
   ]
 }

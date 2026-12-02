@@ -2,9 +2,35 @@
   "id": "interleaving-string",
   "title": "Interleaving String",
   "difficulty": "Medium",
-  "topic": "dp",
-  "description": "Is `s3` formed by interleaving `s1` and `s2` (keeping the order of characters within each)?\n\n```\n\"aabcc\", \"dbbca\", \"aadbbcbcac\"  →  true\n```",
+  "topic": "2d-dp",
+  "order": 6,
+  "core": true,
   "functionName": "is_interleave",
+  "params": [
+    "s1",
+    "s2",
+    "s3"
+  ],
+  "description": "Given strings `s1`, `s2` and `s3`, find whether `s3` is formed by an **interleaving** of `s1` and `s2`.\n\nAn interleaving splits `s1` and `s2` into pieces and alternates between them, **keeping the order of characters within each string**. Every character of `s1` and `s2` is used exactly once.",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "Split s1 = \"aa\" + \"bc\" + \"c\" and s2 = \"dbbc\" + \"a\"; alternating gives \"aa\"+\"dbbc\"+\"bc\"+\"a\"+\"c\"."
+    },
+    {
+      "test": 1
+    },
+    {
+      "test": 2
+    }
+  ],
+  "constraints": [
+    "`0 <= s1.length, s2.length <= 100`",
+    "`0 <= s3.length <= 200`",
+    "The strings consist of lowercase English letters."
+  ],
+  "followUp": "Could you solve it using only O(s2.length) additional memory?",
+  "pattern": "dp[i][j]: can s1[:i] and s2[:j] form s3[:i + j]? Each cell looks up or left.",
   "starterCode": {
     "python": "def is_interleave(s1, s2, s3):\n    pass\n",
     "javascript": "function isInterleave(s1, s2, s3) {\n}\n"
@@ -49,6 +75,22 @@
         "acdb"
       ],
       "expected": true
+    },
+    {
+      "input": [
+        "a",
+        "b",
+        "ab"
+      ],
+      "expected": true
+    },
+    {
+      "input": [
+        "ab",
+        "c",
+        "abcd"
+      ],
+      "expected": false
     }
   ]
 }

@@ -2,9 +2,33 @@
   "id": "first-missing-positive",
   "title": "First Missing Positive",
   "difficulty": "Hard",
-  "topic": "arrays",
-  "description": "🐉 **Boss of the Arrays Cave.** Return the smallest positive integer not in `nums`. Aim for O(n) time and O(1) extra space.\n\n```\n[3, 4, -1, 1]  →  2\n[7, 8, 9]      →  1\n```",
+  "topic": "arrays-hashing",
+  "order": 14,
+  "core": false,
   "functionName": "first_missing_positive",
+  "params": [
+    "nums"
+  ],
+  "description": "Given an unsorted integer array `nums`, return the **smallest positive integer** that does **not** appear in `nums`.\n\nYou must implement an algorithm that runs in **O(n)** time and uses **O(1)** auxiliary space.",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "1 and 2 are present, so the answer is 3."
+    },
+    {
+      "test": 1,
+      "explanation": "1 is present but 2 is missing."
+    },
+    {
+      "test": 2,
+      "explanation": "Even 1 is missing."
+    }
+  ],
+  "constraints": [
+    "`0 <= nums.length <= 10^5`",
+    "`-2^31 <= nums[i] <= 2^31 - 1`"
+  ],
+  "pattern": "Cyclic sort: place each value v in 1..n at index v - 1, then scan for the first misplaced index.",
   "starterCode": {
     "python": "def first_missing_positive(nums):\n    pass\n",
     "javascript": "function firstMissingPositive(nums) {\n}\n"

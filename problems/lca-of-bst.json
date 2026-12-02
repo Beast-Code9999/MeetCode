@@ -1,54 +1,63 @@
 {
   "id": "lca-of-bst",
-  "title": "Lowest Common Ancestor of a BST",
+  "title": "Lowest Common Ancestor of a Binary Search Tree",
   "difficulty": "Medium",
   "topic": "trees",
-  "description": "Given a binary **search** tree and two values `p` and `q` that are both in it, return the value of their lowest common ancestor (a node counts as its own ancestor).\n\nTrees are plain objects: `{\"val\": 1, \"left\": <node or null>, \"right\": <node or null>}` (a `dict` in Python). An empty tree is `null`/`None`.",
+  "order": 9,
+  "core": true,
   "functionName": "lowest_common_ancestor",
+  "params": [
+    "root",
+    "p",
+    "q"
+  ],
+  "description": "Given a binary search tree (BST) and two of its nodes `p` and `q`, find their **lowest common ancestor (LCA)**: the lowest node in the tree that has both `p` and `q` as descendants. A node is allowed to be a descendant of **itself**.\n\nReturn the LCA **node**. (`p` and `q` are `TreeNode`s inside `root`; the examples show their values.)\n\nIn the examples, a tree is written in **level order** (row by row, left to right), with `null` for a missing child, exactly like LeetCode.",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "The LCA of nodes 2 and 8 is the root, 6."
+    },
+    {
+      "test": 1,
+      "explanation": "The LCA of 2 and 4 is 2, since a node can be a descendant of itself."
+    }
+  ],
+  "constraints": [
+    "The number of nodes is in the range `[2, 10^5]`.",
+    "`-10^9 <= Node.val <= 10^9`",
+    "All `Node.val` are unique.",
+    "`p != q`",
+    "`p` and `q` exist in the BST."
+  ],
+  "pattern": "Use the BST order: if both values are smaller go left, both larger go right, otherwise you are at the split point.",
+  "spec": {
+    "args": [
+      "tree",
+      "tree-node",
+      "tree-node"
+    ],
+    "returns": "node-val"
+  },
   "starterCode": {
-    "python": "def lowest_common_ancestor(root, p, q):\n    pass\n",
-    "javascript": "function lowestCommonAncestor(root, p, q) {\n}\n"
+    "python": "# TreeNode is already defined for you:\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\ndef lowest_common_ancestor(root, p, q):\n    pass\n",
+    "javascript": "/**\n * TreeNode is already defined for you:\n * class TreeNode { constructor(val = 0, left = null, right = null) { this.val = val; this.left = left; this.right = right } }\n */\nfunction lowestCommonAncestor(root, p, q) {\n}\n"
   },
   "tests": [
     {
       "input": [
-        {
-          "val": 6,
-          "left": {
-            "val": 2,
-            "left": {
-              "val": 0,
-              "left": null,
-              "right": null
-            },
-            "right": {
-              "val": 4,
-              "left": {
-                "val": 3,
-                "left": null,
-                "right": null
-              },
-              "right": {
-                "val": 5,
-                "left": null,
-                "right": null
-              }
-            }
-          },
-          "right": {
-            "val": 8,
-            "left": {
-              "val": 7,
-              "left": null,
-              "right": null
-            },
-            "right": {
-              "val": 9,
-              "left": null,
-              "right": null
-            }
-          }
-        },
+        [
+          6,
+          2,
+          8,
+          0,
+          4,
+          7,
+          9,
+          null,
+          null,
+          3,
+          5
+        ],
         2,
         8
       ],
@@ -56,43 +65,19 @@
     },
     {
       "input": [
-        {
-          "val": 6,
-          "left": {
-            "val": 2,
-            "left": {
-              "val": 0,
-              "left": null,
-              "right": null
-            },
-            "right": {
-              "val": 4,
-              "left": {
-                "val": 3,
-                "left": null,
-                "right": null
-              },
-              "right": {
-                "val": 5,
-                "left": null,
-                "right": null
-              }
-            }
-          },
-          "right": {
-            "val": 8,
-            "left": {
-              "val": 7,
-              "left": null,
-              "right": null
-            },
-            "right": {
-              "val": 9,
-              "left": null,
-              "right": null
-            }
-          }
-        },
+        [
+          6,
+          2,
+          8,
+          0,
+          4,
+          7,
+          9,
+          null,
+          null,
+          3,
+          5
+        ],
         2,
         4
       ],
@@ -100,15 +85,10 @@
     },
     {
       "input": [
-        {
-          "val": 2,
-          "left": {
-            "val": 1,
-            "left": null,
-            "right": null
-          },
-          "right": null
-        },
+        [
+          2,
+          1
+        ],
         2,
         1
       ],
@@ -116,43 +96,19 @@
     },
     {
       "input": [
-        {
-          "val": 6,
-          "left": {
-            "val": 2,
-            "left": {
-              "val": 0,
-              "left": null,
-              "right": null
-            },
-            "right": {
-              "val": 4,
-              "left": {
-                "val": 3,
-                "left": null,
-                "right": null
-              },
-              "right": {
-                "val": 5,
-                "left": null,
-                "right": null
-              }
-            }
-          },
-          "right": {
-            "val": 8,
-            "left": {
-              "val": 7,
-              "left": null,
-              "right": null
-            },
-            "right": {
-              "val": 9,
-              "left": null,
-              "right": null
-            }
-          }
-        },
+        [
+          6,
+          2,
+          8,
+          0,
+          4,
+          7,
+          9,
+          null,
+          null,
+          3,
+          5
+        ],
         3,
         5
       ],
@@ -160,47 +116,43 @@
     },
     {
       "input": [
-        {
-          "val": 6,
-          "left": {
-            "val": 2,
-            "left": {
-              "val": 0,
-              "left": null,
-              "right": null
-            },
-            "right": {
-              "val": 4,
-              "left": {
-                "val": 3,
-                "left": null,
-                "right": null
-              },
-              "right": {
-                "val": 5,
-                "left": null,
-                "right": null
-              }
-            }
-          },
-          "right": {
-            "val": 8,
-            "left": {
-              "val": 7,
-              "left": null,
-              "right": null
-            },
-            "right": {
-              "val": 9,
-              "left": null,
-              "right": null
-            }
-          }
-        },
+        [
+          6,
+          2,
+          8,
+          0,
+          4,
+          7,
+          9,
+          null,
+          null,
+          3,
+          5
+        ],
         7,
         9
       ],
       "expected": 8
+    },
+    {
+      "input": [
+        [
+          6,
+          2,
+          8,
+          0,
+          4,
+          7,
+          9,
+          null,
+          null,
+          3,
+          5
+        ],
+        0,
+        5
+      ],
+      "expected": 2
     }
   ]
 }

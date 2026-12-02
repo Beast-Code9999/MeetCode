@@ -2,9 +2,34 @@
   "id": "group-anagrams",
   "title": "Group Anagrams",
   "difficulty": "Medium",
-  "topic": "hash-map",
-  "description": "Group the words that are anagrams of each other. **Sort each group alphabetically, then sort the groups by their first word.**\n\n```\n[\"eat\",\"tea\",\"tan\",\"ate\",\"nat\",\"bat\"]\n→ [[\"ate\",\"eat\",\"tea\"],[\"bat\"],[\"nat\",\"tan\"]]\n```",
+  "topic": "arrays-hashing",
+  "order": 7,
+  "core": true,
   "functionName": "group_anagrams",
+  "params": [
+    "strs"
+  ],
+  "description": "Given an array of strings `strs`, group the **anagrams** together. You may return the groups in any order, and the words inside each group in any order.\n\nTwo words are anagrams when they use the same letters the same number of times.",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "\"eat\", \"tea\" and \"ate\" share the letters a, e, t; \"tan\" and \"nat\" share a, n, t; \"bat\" is alone."
+    },
+    {
+      "test": 1
+    },
+    {
+      "test": 2
+    }
+  ],
+  "constraints": [
+    "`1 <= strs.length <= 10^4`",
+    "`0 <= strs[i].length <= 100`",
+    "`strs[i]` consists of lowercase English letters."
+  ],
+  "followUp": "Sorting each word costs O(k log k). Can you build the group key in O(k) using letter counts instead?",
+  "pattern": "Hash map from a canonical key (sorted word, or 26 letter counts) → list of words.",
+  "compare": "any-order-nested",
   "starterCode": {
     "python": "def group_anagrams(strs):\n    pass\n",
     "javascript": "function groupAnagrams(strs) {\n}\n"
@@ -83,6 +108,50 @@
         [
           "xyz",
           "zyx"
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          "ab",
+          "ba",
+          "abc",
+          "cab",
+          "bca",
+          "xy"
+        ]
+      ],
+      "expected": [
+        [
+          "ab",
+          "ba"
+        ],
+        [
+          "abc",
+          "cab",
+          "bca"
+        ],
+        [
+          "xy"
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          "",
+          "",
+          "a"
+        ]
+      ],
+      "expected": [
+        [
+          "",
+          ""
+        ],
+        [
+          "a"
         ]
       ]
     }

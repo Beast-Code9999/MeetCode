@@ -3,8 +3,29 @@
   "title": "Squares of a Sorted Array",
   "difficulty": "Easy",
   "topic": "two-pointers",
-  "description": "`nums` is sorted ascending (may include negatives). Return the squares, also sorted ascending, in O(n).\n\n```\n[-4, -1, 0, 3, 10]  →  [0, 1, 9, 16, 100]\n```",
+  "order": 3,
+  "core": false,
   "functionName": "sorted_squares",
+  "params": [
+    "nums"
+  ],
+  "description": "Given an integer array `nums` sorted in **non-decreasing** order, return an array of the **squares of each number**, also sorted in non-decreasing order.",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "Squared: [16, 1, 0, 9, 100]. Sorted: [0, 1, 9, 16, 100]."
+    },
+    {
+      "test": 1
+    }
+  ],
+  "constraints": [
+    "`1 <= nums.length <= 10^4`",
+    "`-10^4 <= nums[i] <= 10^4`",
+    "`nums` is sorted in non-decreasing order."
+  ],
+  "followUp": "Squaring then sorting is O(n log n). Can you find an O(n) solution?",
+  "pattern": "Two pointers from both ends: the largest square is always at one of the ends.",
   "starterCode": {
     "python": "def sorted_squares(nums):\n    pass\n",
     "javascript": "function sortedSquares(nums) {\n}\n"
@@ -80,6 +101,22 @@
       "expected": [
         0,
         0
+      ]
+    },
+    {
+      "input": [
+        [
+          -3,
+          -3,
+          2,
+          2
+        ]
+      ],
+      "expected": [
+        4,
+        4,
+        9,
+        9
       ]
     }
   ]

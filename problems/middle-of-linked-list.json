@@ -3,102 +3,119 @@
   "title": "Middle of the Linked List",
   "difficulty": "Easy",
   "topic": "linked-list",
-  "description": "Return the middle node of the list (the **second** middle if there are two) — i.e. the list from that node onward.\n\nLinked lists are plain objects: `{\"val\": 1, \"next\": <node or null>}` (a `dict` in Python). An empty list is `null`/`None`.\n\n```\n1→2→3→4→5      →  3→4→5\n1→2→3→4→5→6    →  4→5→6\n```",
+  "order": 3,
+  "core": false,
   "functionName": "middle_node",
+  "params": [
+    "head"
+  ],
+  "description": "Given the `head` of a singly linked list, return the **middle node** of the list. If there are two middle nodes, return the **second** one.\n\nThe judge reads the list from the node you return, so `[3,4,5]` means you returned the node with value 3.",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "The middle node is 3."
+    },
+    {
+      "test": 1,
+      "explanation": "There are two middle nodes, 3 and 4; return the second one."
+    }
+  ],
+  "constraints": [
+    "The number of nodes is in the range `[1, 100]`.",
+    "`1 <= Node.val <= 100`"
+  ],
+  "pattern": "Fast and slow pointers: when fast reaches the end, slow is in the middle.",
+  "spec": {
+    "args": [
+      "list"
+    ],
+    "returns": "list"
+  },
   "starterCode": {
-    "python": "def middle_node(head):\n    pass\n",
-    "javascript": "function middleNode(head) {\n}\n"
+    "python": "# ListNode is already defined for you:\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\ndef middle_node(head):\n    pass\n",
+    "javascript": "/**\n * ListNode is already defined for you:\n * class ListNode { constructor(val = 0, next = null) { this.val = val; this.next = next } }\n */\nfunction middleNode(head) {\n}\n"
   },
   "tests": [
     {
       "input": [
-        {
-          "val": 1,
-          "next": {
-            "val": 2,
-            "next": {
-              "val": 3,
-              "next": {
-                "val": 4,
-                "next": {
-                  "val": 5,
-                  "next": null
-                }
-              }
-            }
-          }
-        }
+        [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
       ],
-      "expected": {
-        "val": 3,
-        "next": {
-          "val": 4,
-          "next": {
-            "val": 5,
-            "next": null
-          }
-        }
-      }
+      "expected": [
+        3,
+        4,
+        5
+      ]
     },
     {
       "input": [
-        {
-          "val": 1,
-          "next": {
-            "val": 2,
-            "next": {
-              "val": 3,
-              "next": {
-                "val": 4,
-                "next": {
-                  "val": 5,
-                  "next": {
-                    "val": 6,
-                    "next": null
-                  }
-                }
-              }
-            }
-          }
-        }
+        [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
       ],
-      "expected": {
-        "val": 4,
-        "next": {
-          "val": 5,
-          "next": {
-            "val": 6,
-            "next": null
-          }
-        }
-      }
+      "expected": [
+        4,
+        5,
+        6
+      ]
     },
     {
       "input": [
-        {
-          "val": 1,
-          "next": null
-        }
+        [
+          1
+        ]
       ],
-      "expected": {
-        "val": 1,
-        "next": null
-      }
+      "expected": [
+        1
+      ]
     },
     {
       "input": [
-        {
-          "val": 1,
-          "next": {
-            "val": 2,
-            "next": null
-          }
-        }
+        [
+          1,
+          2
+        ]
       ],
-      "expected": {
-        "val": 2,
-        "next": null
-      }
+      "expected": [
+        2
+      ]
+    },
+    {
+      "input": [
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "expected": [
+        2,
+        3
+      ]
+    },
+    {
+      "input": [
+        [
+          5,
+          6,
+          7,
+          8
+        ]
+      ],
+      "expected": [
+        7,
+        8
+      ]
     }
   ]
 }

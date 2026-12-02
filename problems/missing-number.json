@@ -2,9 +2,32 @@
   "id": "missing-number",
   "title": "Missing Number",
   "difficulty": "Easy",
-  "topic": "bits",
-  "description": "`nums` has `n` distinct numbers from the range 0…n. Which one is missing?\n\n```\n[3, 0, 1]  →  2\n```",
+  "topic": "bit-manipulation",
+  "order": 5,
+  "core": true,
   "functionName": "missing_number",
+  "params": [
+    "nums"
+  ],
+  "description": "Given an array `nums` containing `n` **distinct** numbers in the range `[0, n]`, return the **only number in the range that is missing** from the array.",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "n = 3, so the range is 0–3; 2 is missing."
+    },
+    {
+      "test": 1,
+      "explanation": "n = 2; 2 is missing."
+    }
+  ],
+  "constraints": [
+    "`n == nums.length`",
+    "`1 <= n <= 10^4`",
+    "`0 <= nums[i] <= n`",
+    "All the numbers of `nums` are unique."
+  ],
+  "followUp": "Could you implement a solution using only O(1) extra space and O(n) runtime?",
+  "pattern": "XOR every index and every value (or subtract the sum from n(n + 1) / 2).",
   "starterCode": {
     "python": "def missing_number(nums):\n    pass\n",
     "javascript": "function missingNumber(nums) {\n}\n"
@@ -57,6 +80,16 @@
       "input": [
         [
           1
+        ]
+      ],
+      "expected": 0
+    },
+    {
+      "input": [
+        [
+          1,
+          2,
+          3
         ]
       ],
       "expected": 0

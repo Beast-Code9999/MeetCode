@@ -2,9 +2,31 @@
   "id": "subarray-sum-equals-k",
   "title": "Subarray Sum Equals K",
   "difficulty": "Medium",
-  "topic": "hash-map",
-  "description": "Count the contiguous subarrays of `nums` whose elements add up to exactly `k`. Values can be negative.\n\n```\nnums = [1, 1, 1], k = 2  →  2\n```",
+  "topic": "arrays-hashing",
+  "order": 13,
+  "core": false,
   "functionName": "subarray_sum",
+  "params": [
+    "nums",
+    "k"
+  ],
+  "description": "Given an integer array `nums` and an integer `k`, return the **number of contiguous subarrays** whose elements sum to exactly `k`.\n\nThe array can contain negative numbers, so a sliding window will not work here.",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "The subarrays [1, 1] at indices 0–1 and 1–2."
+    },
+    {
+      "test": 1,
+      "explanation": "[1, 2] and [3]."
+    }
+  ],
+  "constraints": [
+    "`1 <= nums.length <= 2 * 10^4`",
+    "`-1000 <= nums[i] <= 1000`",
+    "`-10^7 <= k <= 10^7`"
+  ],
+  "pattern": "Prefix sums + hash map: count earlier prefixes equal to (current prefix - k).",
   "starterCode": {
     "python": "def subarray_sum(nums, k):\n    pass\n",
     "javascript": "function subarraySum(nums, k) {\n}\n"

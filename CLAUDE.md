@@ -23,20 +23,26 @@ order in SPEC.md §22 and stop after each phase.
 - `src/pages/` — Home/Leaderboard, Problems, Problem, Duel, Arena, Quests, Pass, Shop, Profile, Settings, Admin, Login, Chat, Meet, Bugle
 - `src/components/` — UI (TierBadge, StreakFlame, EvolutionOverlay, Podium, ChatPanel...); `src/components/pixel/` — the kit (Sprite, Critter/CritterAvatar + Chomp mascot, PixelCard/Button/Bar, SwampScene)
 - `src/lib/critters.ts` (the 9 playable species), `src/lib/croc.ts` (Chomp), `src/lib/draw.ts`, `src/lib/sprites.ts` — all pixel art (preview: `node scripts/sprite-sheet.ts out.png [roo,frog]`); `src/lib/frame.ts` — rounded "modern pixel" surfaces; `src/lib/sky.ts`, `biomes.ts`, `themes.ts` — the living billabong (SPEC §26)
-- `src/runners/` — workers plus runner API (`runPython`, `runJS`)
+- `src/runners/` — workers plus runner API (`runPython`, `runJS`); the judge is `harness.py` (Python, also used by the verifier) and `judge.ts` (JS); `src/lib/roadmap.ts` — NeetCode topic order + readiness
 - `src/lib/` — supabase client, ranking helpers (tier from MP, etc.)
 - `problems/` — one JSON per problem (schema below)
 - `supabase/` — `schema.sql`, `functions.sql` (award_points, duel resolution, weekly reset via pg_cron)
 
 ## Problem JSON schema
+LeetCode-style, verified by `npm run verify:problems` (SPEC §27). Reference solutions live in `problems/solutions/<id>.py`.
 ```json
 {
-  "id": "two-sum", "title": "Two Sum", "difficulty": "Easy",
-  "description": "Markdown...", "functionName": "two_sum",
+  "id": "two-sum", "title": "Two Sum", "difficulty": "Easy", "topic": "arrays-hashing", "order": 4, "core": true,
+  "functionName": "two_sum", "params": ["nums", "target"],
+  "description": "Markdown statement (own words)...",
+  "examples": [{ "test": 0, "explanation": "..." }], "constraints": ["`2 <= nums.length <= 10^4`"],
+  "followUp": "...", "pattern": "Hash map of value → index",
+  "spec": { "args": ["tree"], "returns": "tree", "inPlace": 0, "kind": "design" }, "compare": "any-order",
   "starterCode": { "python": "def two_sum(nums, target):\n    pass", "javascript": "function twoSum(nums, target) {\n}" },
   "tests": [{ "input": [[2,7,11,15], 9], "expected": [0,1] }]
 }
 ```
+`spec` and `compare` are optional. Trees/lists are LeetCode arrays; the judge builds `TreeNode`/`ListNode`.
 
 ## Database
 Full schema, server functions, RLS and Realtime channels: SPEC.md §20.

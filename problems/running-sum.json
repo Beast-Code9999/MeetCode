@@ -1,10 +1,29 @@
 {
   "id": "running-sum",
-  "title": "Running Sum",
+  "title": "Running Sum of 1D Array",
   "difficulty": "Easy",
-  "topic": "arrays",
-  "description": "Return the running sum of `nums`: element `i` is `nums[0] + … + nums[i]`.\n\n```\n[1, 2, 3, 4]  →  [1, 3, 6, 10]\n```",
+  "topic": "arrays-hashing",
+  "order": 1,
+  "core": false,
   "functionName": "running_sum",
+  "params": [
+    "nums"
+  ],
+  "description": "Given an integer array `nums`, return its **running sum**: an array `result` where `result[i] = nums[0] + nums[1] + … + nums[i]`.\n\nA warm-up for the *prefix sum* idea, which shows up again in Subarray Sum Equals K and many range-query problems.",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "Running sum: [1, 1+2, 1+2+3, 1+2+3+4] = [1, 3, 6, 10]."
+    },
+    {
+      "test": 2
+    }
+  ],
+  "constraints": [
+    "`0 <= nums.length <= 1000`",
+    "`-10^6 <= nums[i] <= 10^6`"
+  ],
+  "pattern": "Prefix sum: carry a running total as you walk the array.",
   "starterCode": {
     "python": "def running_sum(nums):\n    pass\n",
     "javascript": "function runningSum(nums) {\n}\n"
@@ -80,6 +99,30 @@
         -5,
         0,
         -5
+      ]
+    },
+    {
+      "input": [
+        [
+          0
+        ]
+      ],
+      "expected": [
+        0
+      ]
+    },
+    {
+      "input": [
+        [
+          1000000,
+          1000000,
+          -2000000
+        ]
+      ],
+      "expected": [
+        1000000,
+        2000000,
+        0
       ]
     }
   ]

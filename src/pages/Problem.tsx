@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
-import Markdown from 'react-markdown'
 import { useAuth } from '../hooks/useAuth'
 import { useBounties } from '../hooks/useBounties'
 import { useCrowns } from '../hooks/useCrowns'
@@ -13,7 +12,9 @@ import { useToasts } from '../hooks/useToasts'
 import { useWorkspace } from '../hooks/useWorkspace'
 import { frame, PANEL_DARK } from '../lib/frame'
 import { checkModifier, type ModifierKey } from '../lib/modifiers'
-import { functionNameFor, getProblem, isBoss, questOf, type Problem as ProblemT } from '../lib/problems'
+import { ProblemStatement } from '../components/ProblemStatement'
+import { TOPIC, topicName } from '../lib/roadmap'
+import { getProblem, isBoss, questOf, type Problem as ProblemT } from '../lib/problems'
 import { BASE_MP } from '../lib/ranking'
 import { play } from '../lib/sfx'
 import { supabase } from '../lib/supabase'
@@ -142,7 +143,8 @@ function Workspace({ problem }: { problem: ProblemT }) {
         <div className="mt-2 flex flex-wrap items-center gap-1.5">
           <Chip tone={DIFF_TONE[problem.difficulty]}>{problem.difficulty}</Chip>
           <Chip tone="stone">{Math.round(BASE_MP[problem.difficulty] * (boss ? 1.5 : 1))} MP base{boss && ' · boss ×1.5'}</Chip>
-          {problem.topic && <Chip tone="ink">#{problem.topic}</Chip>}
+          {problem.topic && <Link to={`/problems?topic=${problem.topic}`}><Chip tone="ink">{TOPIC.get(problem.topic)?.emoji} {topicName(problem.topic)}</Chip></Link>}
+          {problem.core && <Chip tone="billabong">NeetCode 150</Chip>}
           {solved && <Chip tone="croc">✓ Chomped</Chip>}
           {isDaily && <Chip tone="mango">📅 Daily +50%</Chip>}
           <span className="font-ui text-xs text-zinc-400">{solvers ? `${solvers} critter${solvers === 1 ? '' : 's'} solved it` : '🩸 First Blood up for grabs (+50%)'}</span>
@@ -198,9 +200,7 @@ function Workspace({ problem }: { problem: ProblemT }) {
 
         {tab === 'description' ? (
           <>
-            <div className="md mt-3">
-              <Markdown>{problem.description}</Markdown>
-            </div>
+            <ProblemStatement problem={problem} solved={solved} />
             <div className="mt-3 p-2 text-sm" style={frame(PANEL_DARK, 2)}>
               {hint ? (
                 <p><span className="font-ui font-bold text-amber-300">💡 Hint:</span> {hint}</p>
@@ -208,14 +208,6 @@ function Workspace({ problem }: { problem: ProblemT }) {
                 <button onClick={() => void unlockHint()} className="font-ui text-amber-300 hover:underline">💡 Use a Hint power-up (keeps all bonuses)</button>
               )}
             </div>
-            <h2 className="mt-4 mb-2 font-ui text-sm font-bold text-zinc-300">Test cases</h2>
-            <ul className="space-y-1 font-mono text-xs">
-              {problem.tests.map((t, i) => (
-                <li key={i} className="overflow-x-auto px-2 py-1.5 whitespace-nowrap text-zinc-200" style={frame(PANEL_DARK, 1.5)}>
-                  {functionNameFor(problem, ws.lang)}({t.input.map((v) => JSON.stringify(v)).join(', ')}) → {JSON.stringify(t.expected)}
-                </li>
-              ))}
-            </ul>
           </>
         ) : (
           <div className="mt-3">
@@ -240,7 +232,7 @@ function Workspace({ problem }: { problem: ProblemT }) {
         </div>
         <PixelCard variant="dark" className="min-h-[8rem] overflow-y-auto lg:flex-[2]" bodyClass="space-y-3 pt-3 text-sm">
           {ws.result && <AcBreakdown result={ws.result} />}
-          {ws.run ? <TestResults result={ws.run} /> : !ws.result && <p className="font-ui text-zinc-400">Run your code to see test results here.</p>}
+          {ws.run ? <TestResults result={ws.run} problem={problem} /> : !ws.result && <p className="font-ui text-zinc-400">Run your code to see test results here.</p>}
         </PixelCard>
       </section>
 

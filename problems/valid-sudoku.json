@@ -2,9 +2,30 @@
   "id": "valid-sudoku",
   "title": "Valid Sudoku",
   "difficulty": "Medium",
-  "topic": "hash-map",
-  "description": "Is this partially filled 9×9 board valid so far? Each row, each column and each 3×3 box may contain the digits `\"1\"`–`\"9\"` at most once. Empty cells are `\".\"`. (You don't need to check that it's solvable.)",
+  "topic": "arrays-hashing",
+  "order": 11,
+  "core": true,
   "functionName": "is_valid_sudoku",
+  "params": [
+    "board"
+  ],
+  "description": "Determine if a 9 × 9 Sudoku `board` is **valid so far**. Only the filled cells need to be checked:\n\n1. Each **row** contains the digits `1`–`9` at most once.\n2. Each **column** contains the digits `1`–`9` at most once.\n3. Each of the nine **3 × 3 boxes** contains the digits `1`–`9` at most once.\n\nEmpty cells are `\".\"`. A valid board is not necessarily solvable; you only check the rules above.",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "No row, column or box repeats a digit."
+    },
+    {
+      "test": 1,
+      "explanation": "Changing the top-left cell to 8 puts two 8s in the top-left 3 × 3 box (and two in the first column)."
+    }
+  ],
+  "constraints": [
+    "`board.length == 9`",
+    "`board[i].length == 9`",
+    "`board[i][j]` is a digit `1`–`9` or `\".\"`."
+  ],
+  "pattern": "Hash sets per row, column and box; box index = (r // 3) * 3 + c // 3.",
   "starterCode": {
     "python": "def is_valid_sudoku(board):\n    pass\n",
     "javascript": "function isValidSudoku(board) {\n}\n"
@@ -491,6 +512,112 @@
             ".",
             ".",
             "7"
+          ],
+          [
+            ".",
+            ".",
+            ".",
+            ".",
+            ".",
+            ".",
+            ".",
+            ".",
+            "."
+          ],
+          [
+            ".",
+            ".",
+            ".",
+            ".",
+            ".",
+            ".",
+            ".",
+            ".",
+            "."
+          ],
+          [
+            ".",
+            ".",
+            ".",
+            ".",
+            ".",
+            ".",
+            ".",
+            ".",
+            "."
+          ],
+          [
+            ".",
+            ".",
+            ".",
+            ".",
+            ".",
+            ".",
+            ".",
+            ".",
+            "."
+          ]
+        ]
+      ],
+      "expected": false
+    },
+    {
+      "input": [
+        [
+          [
+            "1",
+            ".",
+            ".",
+            ".",
+            ".",
+            ".",
+            ".",
+            ".",
+            "1"
+          ],
+          [
+            ".",
+            ".",
+            ".",
+            ".",
+            ".",
+            ".",
+            ".",
+            ".",
+            "."
+          ],
+          [
+            ".",
+            ".",
+            ".",
+            ".",
+            ".",
+            ".",
+            ".",
+            ".",
+            "."
+          ],
+          [
+            ".",
+            ".",
+            ".",
+            ".",
+            ".",
+            ".",
+            ".",
+            ".",
+            "."
+          ],
+          [
+            ".",
+            ".",
+            ".",
+            ".",
+            ".",
+            ".",
+            ".",
+            ".",
+            "."
           ],
           [
             ".",

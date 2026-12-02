@@ -1,0 +1,199 @@
+{
+  "id": "clone-graph",
+  "title": "Clone Graph",
+  "difficulty": "Medium",
+  "topic": "graphs",
+  "order": 4,
+  "core": true,
+  "functionName": "clone_graph",
+  "params": [
+    "node"
+  ],
+  "description": "Given a reference to a node in a **connected undirected graph**, return a **deep copy** (clone) of the graph.\n\nEach node has a value `val` (an integer) and a list of its neighbours `neighbors`. The graph's nodes are numbered `1` to `n`, and `val` equals the node's number. You are given the node with `val = 1` (or `null` for an empty graph).\n\nIn the examples, the graph is written as an **adjacency list**: entry `i` lists the neighbours of the node with `val = i + 1`.",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "Node 1 neighbours 2 and 4; node 2 neighbours 1 and 3; node 3 neighbours 2 and 4; node 4 neighbours 1 and 3. Return a copy of node 1 in a brand-new graph."
+    },
+    {
+      "test": 1,
+      "explanation": "A single node with no neighbours."
+    },
+    {
+      "test": 2,
+      "explanation": "An empty graph."
+    }
+  ],
+  "constraints": [
+    "The number of nodes is in the range `[0, 100]`.",
+    "`1 <= Node.val <= 100`",
+    "`Node.val` is unique for each node.",
+    "There are no repeated edges and no self-loops.",
+    "The graph is connected."
+  ],
+  "pattern": "DFS/BFS with a hash map from each original node to its clone (it also stops you revisiting).",
+  "spec": {
+    "args": [
+      "graph"
+    ],
+    "returns": "graph"
+  },
+  "starterCode": {
+    "python": "# Node is already defined for you:\n# class Node:\n#     def __init__(self, val=0, neighbors=None):\n#         self.val = val\n#         self.neighbors = neighbors if neighbors is not None else []\ndef clone_graph(node):\n    pass\n",
+    "javascript": "/**\n * Node is already defined for you:\n * class Node { constructor(val = 0, neighbors = []) { this.val = val; this.neighbors = neighbors } }\n */\nfunction cloneGraph(node) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        [
+          [
+            2,
+            4
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            1,
+            3
+          ]
+        ]
+      ],
+      "expected": [
+        [
+          2,
+          4
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          []
+        ]
+      ],
+      "expected": [
+        []
+      ]
+    },
+    {
+      "input": [
+        []
+      ],
+      "expected": []
+    },
+    {
+      "input": [
+        [
+          [
+            2
+          ],
+          [
+            1
+          ]
+        ]
+      ],
+      "expected": [
+        [
+          2
+        ],
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          [
+            2,
+            3
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      ],
+      "expected": [
+        [
+          2,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          [
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            4
+          ]
+        ]
+      ],
+      "expected": [
+        [
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4
+        ]
+      ]
+    }
+  ]
+}

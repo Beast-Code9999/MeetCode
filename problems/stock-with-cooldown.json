@@ -1,10 +1,29 @@
 {
   "id": "stock-with-cooldown",
-  "title": "Best Time to Trade with Cooldown",
+  "title": "Best Time to Buy and Sell Stock with Cooldown",
   "difficulty": "Medium",
-  "topic": "dp",
-  "description": "Trade as many times as you like (one share at a time), but after selling you must skip the next day. Return the maximum profit.\n\n```\n[1, 2, 3, 0, 2]  →  3   (buy, sell, cooldown, buy, sell)\n```",
+  "topic": "2d-dp",
+  "order": 3,
+  "core": true,
   "functionName": "max_profit_cooldown",
+  "params": [
+    "prices"
+  ],
+  "description": "You are given an array `prices` where `prices[i]` is the price of a given stock on day `i`.\n\nFind the maximum profit you can achieve. You may complete as many transactions as you like, with these restrictions:\n\n- You can hold at most **one share** at a time (sell before you buy again).\n- After you sell, you **cannot buy on the next day** (a one-day cooldown).",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "Buy day 0, sell day 1, cooldown day 2, buy day 3, sell day 4: profit (2 - 1) + (2 - 0) = 3."
+    },
+    {
+      "test": 1
+    }
+  ],
+  "constraints": [
+    "`1 <= prices.length <= 5000`",
+    "`0 <= prices[i] <= 1000`"
+  ],
+  "pattern": "State machine DP: holding, just sold (cooling down), and resting; update all three each day.",
   "starterCode": {
     "python": "def max_profit_cooldown(prices):\n    pass\n",
     "javascript": "function maxProfitCooldown(prices) {\n}\n"
@@ -61,6 +80,19 @@
         ]
       ],
       "expected": 3
+    },
+    {
+      "input": [
+        [
+          3,
+          2,
+          6,
+          5,
+          0,
+          3
+        ]
+      ],
+      "expected": 7
     }
   ]
 }

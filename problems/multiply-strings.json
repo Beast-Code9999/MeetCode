@@ -2,9 +2,29 @@
   "id": "multiply-strings",
   "title": "Multiply Strings",
   "difficulty": "Medium",
-  "topic": "math",
-  "description": "Multiply two non-negative integers given as strings and return the product as a string — no big-integer library or converting the whole number.\n\n```\n\"123\", \"456\"  →  \"56088\"\n```",
+  "topic": "math-geometry",
+  "order": 10,
+  "core": true,
   "functionName": "multiply",
+  "params": [
+    "num1",
+    "num2"
+  ],
+  "description": "Given two non-negative integers `num1` and `num2` represented as strings, return their product, also as a string.\n\nYou must not use any built-in big-integer library or convert the inputs to integers directly.",
+  "examples": [
+    {
+      "test": 0
+    },
+    {
+      "test": 1
+    }
+  ],
+  "constraints": [
+    "`1 <= num1.length, num2.length <= 200`",
+    "`num1` and `num2` consist of digits only.",
+    "Neither number has leading zeros, except the number `0` itself."
+  ],
+  "pattern": "Grade-school multiplication: digit i × digit j adds into position i + j + 1 of the result array.",
   "starterCode": {
     "python": "def multiply(num1, num2):\n    pass\n",
     "javascript": "function multiply(num1, num2) {\n}\n"
@@ -44,6 +64,13 @@
         "987654321"
       ],
       "expected": "121932631112635269"
+    },
+    {
+      "input": [
+        "9",
+        "9"
+      ],
+      "expected": "81"
     }
   ]
 }

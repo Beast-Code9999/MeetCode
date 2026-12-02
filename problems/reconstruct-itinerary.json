@@ -1,0 +1,194 @@
+{
+  "id": "reconstruct-itinerary",
+  "title": "Reconstruct Itinerary",
+  "difficulty": "Hard",
+  "topic": "advanced-graphs",
+  "order": 1,
+  "core": true,
+  "functionName": "find_itinerary",
+  "params": [
+    "tickets"
+  ],
+  "description": "You are given a list of airline `tickets` where `tickets[i] = [from_i, to_i]` is a flight from airport `from_i` to airport `to_i`. Reconstruct the itinerary in order and return it.\n\nAll of the tickets belong to a man who departs from `\"JFK\"`, so the itinerary must begin with `\"JFK\"`. You must **use every ticket exactly once**. If there are multiple valid itineraries, return the one that has the **smallest lexical order** when read as a single string (for example, `[\"JFK\", \"LGA\"]` comes before `[\"JFK\", \"LGB\"]`).\n\nYou may assume all tickets form at least one valid itinerary.",
+  "examples": [
+    {
+      "test": 0
+    },
+    {
+      "test": 1,
+      "explanation": "[\"JFK\",\"SFO\",\"ATL\",\"JFK\",\"ATL\",\"SFO\"] also uses every ticket, but it is lexically larger."
+    }
+  ],
+  "constraints": [
+    "`1 <= tickets.length <= 300`",
+    "`tickets[i].length == 2`",
+    "Airport codes are 3 uppercase letters.",
+    "At least one valid itinerary exists."
+  ],
+  "pattern": "Hierholzer's algorithm for an Eulerian path: DFS visiting the smallest destination first, appending airports on the way back out.",
+  "starterCode": {
+    "python": "def find_itinerary(tickets):\n    pass\n",
+    "javascript": "function findItinerary(tickets) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        [
+          [
+            "MUC",
+            "LHR"
+          ],
+          [
+            "JFK",
+            "MUC"
+          ],
+          [
+            "SFO",
+            "SJC"
+          ],
+          [
+            "LHR",
+            "SFO"
+          ]
+        ]
+      ],
+      "expected": [
+        "JFK",
+        "MUC",
+        "LHR",
+        "SFO",
+        "SJC"
+      ]
+    },
+    {
+      "input": [
+        [
+          [
+            "JFK",
+            "SFO"
+          ],
+          [
+            "JFK",
+            "ATL"
+          ],
+          [
+            "SFO",
+            "ATL"
+          ],
+          [
+            "ATL",
+            "JFK"
+          ],
+          [
+            "ATL",
+            "SFO"
+          ]
+        ]
+      ],
+      "expected": [
+        "JFK",
+        "ATL",
+        "JFK",
+        "SFO",
+        "ATL",
+        "SFO"
+      ]
+    },
+    {
+      "input": [
+        [
+          [
+            "JFK",
+            "KUL"
+          ],
+          [
+            "JFK",
+            "NRT"
+          ],
+          [
+            "NRT",
+            "JFK"
+          ]
+        ]
+      ],
+      "expected": [
+        "JFK",
+        "NRT",
+        "JFK",
+        "KUL"
+      ]
+    },
+    {
+      "input": [
+        [
+          [
+            "JFK",
+            "AAA"
+          ]
+        ]
+      ],
+      "expected": [
+        "JFK",
+        "AAA"
+      ]
+    },
+    {
+      "input": [
+        [
+          [
+            "JFK",
+            "A"
+          ],
+          [
+            "A",
+            "JFK"
+          ],
+          [
+            "JFK",
+            "B"
+          ],
+          [
+            "B",
+            "JFK"
+          ]
+        ]
+      ],
+      "expected": [
+        "JFK",
+        "A",
+        "JFK",
+        "B",
+        "JFK"
+      ]
+    },
+    {
+      "input": [
+        [
+          [
+            "JFK",
+            "DRW"
+          ],
+          [
+            "DRW",
+            "SYD"
+          ],
+          [
+            "SYD",
+            "DRW"
+          ],
+          [
+            "DRW",
+            "BNE"
+          ]
+        ]
+      ],
+      "expected": [
+        "JFK",
+        "DRW",
+        "SYD",
+        "DRW",
+        "BNE"
+      ]
+    }
+  ]
+}

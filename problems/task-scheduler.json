@@ -3,8 +3,33 @@
   "title": "Task Scheduler",
   "difficulty": "Medium",
   "topic": "heap",
-  "description": "A CPU runs one task per interval (or idles). Identical tasks must be at least `n` intervals apart. What's the minimum number of intervals to finish everything?\n\n```\n[\"A\",\"A\",\"A\",\"B\",\"B\",\"B\"], n = 2  →  8   (A B _ A B _ A B)\n```",
+  "order": 5,
+  "core": true,
   "functionName": "least_interval",
+  "params": [
+    "tasks",
+    "n"
+  ],
+  "description": "You are given an array of CPU `tasks`, each labelled with a letter from A to Z, and a number `n`. Each CPU interval can either complete one task or be idle. Tasks can be done in any order, but two tasks with the **same label** must be separated by at least `n` intervals.\n\nReturn the **minimum number of intervals** required to complete all tasks.",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "A → B → idle → A → B → idle → A → B: 8 intervals. Each A is 3 intervals after the previous A."
+    },
+    {
+      "test": 1,
+      "explanation": "With n = 0 no cooling is needed: 6 intervals."
+    },
+    {
+      "test": 2
+    }
+  ],
+  "constraints": [
+    "`1 <= tasks.length <= 10^4`",
+    "`tasks[i]` is an uppercase English letter.",
+    "`0 <= n <= 100`"
+  ],
+  "pattern": "The most frequent task sets the frame: (maxCount - 1) × (n + 1) + (number of tasks tied at maxCount), at least len(tasks).",
   "starterCode": {
     "python": "def least_interval(tasks, n):\n    pass\n",
     "javascript": "function leastInterval(tasks, n) {\n}\n"
@@ -71,6 +96,35 @@
         1
       ],
       "expected": 6
+    },
+    {
+      "input": [
+        [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        4
+      ],
+      "expected": 10
+    },
+    {
+      "input": [
+        [
+          "A",
+          "A",
+          "A"
+        ],
+        3
+      ],
+      "expected": 9
     }
   ]
 }

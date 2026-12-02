@@ -3,8 +3,31 @@
   "title": "Daily Temperatures",
   "difficulty": "Medium",
   "topic": "stack",
-  "description": "For each day, how many days until a warmer temperature? Use 0 if never.\n\n```\n[73,74,75,71,69,72,76,73]  →  [1,1,4,2,1,1,0,0]\n```",
+  "order": 5,
+  "core": true,
   "functionName": "daily_temperatures",
+  "params": [
+    "temperatures"
+  ],
+  "description": "Given an array of integers `temperatures` (the daily temperatures), return an array `answer` such that `answer[i]` is the **number of days you have to wait** after day `i` to get a warmer temperature.\n\nIf there is no future day that is warmer, `answer[i] = 0`.",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "Day 2 (75°) waits until day 6 (76°): 4 days."
+    },
+    {
+      "test": 1
+    },
+    {
+      "test": 3,
+      "explanation": "It only gets colder."
+    }
+  ],
+  "constraints": [
+    "`1 <= temperatures.length <= 10^5`",
+    "`30 <= temperatures[i] <= 100`"
+  ],
+  "pattern": "Monotonic decreasing stack of indices still waiting for a warmer day.",
   "starterCode": {
     "python": "def daily_temperatures(temperatures):\n    pass\n",
     "javascript": "function dailyTemperatures(temperatures) {\n}\n"
@@ -85,6 +108,20 @@
         ]
       ],
       "expected": [
+        0
+      ]
+    },
+    {
+      "input": [
+        [
+          70,
+          70,
+          71
+        ]
+      ],
+      "expected": [
+        2,
+        1,
         0
       ]
     }

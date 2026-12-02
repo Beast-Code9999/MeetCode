@@ -1,0 +1,88 @@
+{
+  "id": "reverse-integer",
+  "title": "Reverse Integer",
+  "difficulty": "Medium",
+  "topic": "bit-manipulation",
+  "order": 7,
+  "core": true,
+  "functionName": "reverse",
+  "params": [
+    "x"
+  ],
+  "description": "Given a signed 32-bit integer `x`, return `x` with its **digits reversed**. If reversing `x` causes the value to go outside the signed 32-bit integer range `[-2^31, 2^31 - 1]`, return `0`.\n\nAssume the environment does not allow you to store 64-bit integers (signed or unsigned).",
+  "examples": [
+    {
+      "test": 0
+    },
+    {
+      "test": 1,
+      "explanation": "The sign stays in front."
+    },
+    {
+      "test": 2,
+      "explanation": "Trailing zeros disappear."
+    },
+    {
+      "test": 4,
+      "explanation": "9646324351 is larger than 2^31 - 1."
+    }
+  ],
+  "constraints": [
+    "`-2^31 <= x <= 2^31 - 1`"
+  ],
+  "pattern": "Pop digits with % 10 and push them onto the result, checking for overflow before each push.",
+  "starterCode": {
+    "python": "def reverse(x):\n    pass\n",
+    "javascript": "function reverse(x) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        123
+      ],
+      "expected": 321
+    },
+    {
+      "input": [
+        -123
+      ],
+      "expected": -321
+    },
+    {
+      "input": [
+        120
+      ],
+      "expected": 21
+    },
+    {
+      "input": [
+        0
+      ],
+      "expected": 0
+    },
+    {
+      "input": [
+        1534236469
+      ],
+      "expected": 0
+    },
+    {
+      "input": [
+        -2147483648
+      ],
+      "expected": 0
+    },
+    {
+      "input": [
+        1463847412
+      ],
+      "expected": 2147483641
+    },
+    {
+      "input": [
+        -2147483412
+      ],
+      "expected": -2143847412
+    }
+  ]
+}

@@ -3,8 +3,34 @@
   "title": "Word Ladder",
   "difficulty": "Hard",
   "topic": "graphs",
-  "description": "🐉 **Boss of the Graph Jungle.** Transform `begin_word` into `end_word` changing one letter at a time; every intermediate word must be in `word_list`. Return the number of words in the shortest sequence (including both ends), or 0.\n\n```\n\"hit\", \"cog\", [\"hot\",\"dot\",\"dog\",\"lot\",\"log\",\"cog\"]  →  5\n```",
+  "order": 14,
+  "core": true,
   "functionName": "ladder_length",
+  "params": [
+    "begin_word",
+    "end_word",
+    "word_list"
+  ],
+  "description": "A **transformation sequence** from `begin_word` to `end_word` using a dictionary `word_list` is a sequence of words `begin_word → s1 → s2 → … → sk` such that:\n\n- Every adjacent pair of words differs by **exactly one letter**.\n- Every `si` is in `word_list`. (`begin_word` does not need to be.)\n- `sk == end_word`.\n\nReturn the **number of words** in the **shortest** transformation sequence, or `0` if no such sequence exists.",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "\"hit\" → \"hot\" → \"dot\" → \"dog\" → \"cog\" is 5 words long."
+    },
+    {
+      "test": 1,
+      "explanation": "\"cog\" is not in the word list, so it cannot be reached."
+    }
+  ],
+  "constraints": [
+    "`1 <= begin_word.length <= 10`",
+    "`end_word.length == begin_word.length`",
+    "`1 <= word_list.length <= 5000`",
+    "All words have the same length and consist of lowercase English letters.",
+    "`begin_word != end_word`",
+    "All the words in `word_list` are unique."
+  ],
+  "pattern": "BFS where each word is a node; neighbours differ by one letter (use wildcard patterns like \"h*t\" to find them fast).",
   "starterCode": {
     "python": "def ladder_length(begin_word, end_word, word_list):\n    pass\n",
     "javascript": "function ladderLength(beginWord, endWord, wordList) {\n}\n"
@@ -78,6 +104,20 @@
         ]
       ],
       "expected": 4
+    },
+    {
+      "input": [
+        "lost",
+        "cost",
+        [
+          "most",
+          "fist",
+          "lost",
+          "cost",
+          "fish"
+        ]
+      ],
+      "expected": 2
     }
   ]
 }

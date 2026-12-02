@@ -3,8 +3,29 @@
   "title": "Candy",
   "difficulty": "Hard",
   "topic": "greedy",
-  "description": "🐉 **Boss of Katherine Gorge.** Kids stand in a line with `ratings`. Everyone gets at least one candy, and a kid with a higher rating than a neighbour must get more candy than that neighbour. Minimum total?\n\n```\n[1, 0, 2]  →  5\n```",
+  "order": 9,
+  "core": false,
   "functionName": "candy",
+  "params": [
+    "ratings"
+  ],
+  "description": "There are `n` children standing in a line, each with a rating value given in the integer array `ratings`. You are giving candies to these children with two rules:\n\n- Each child must have **at least one** candy.\n- A child with a **higher rating** gets **more candies** than each neighbour with a lower rating.\n\nReturn the **minimum number of candies** you need to have to distribute them.",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "Give 2, 1 and 2 candies."
+    },
+    {
+      "test": 1,
+      "explanation": "Give 1, 2 and 1. The third child has the same rating as the second, so only needs 1."
+    }
+  ],
+  "constraints": [
+    "`n == ratings.length`",
+    "`1 <= n <= 2 * 10^4`",
+    "`0 <= ratings[i] <= 2 * 10^4`"
+  ],
+  "pattern": "Two passes: left-to-right for the left neighbour rule, right-to-left for the right neighbour rule.",
   "starterCode": {
     "python": "def candy(ratings):\n    pass\n",
     "javascript": "function candy(ratings) {\n}\n"
@@ -58,6 +79,18 @@
           3,
           4,
           5
+        ]
+      ],
+      "expected": 15
+    },
+    {
+      "input": [
+        [
+          5,
+          4,
+          3,
+          2,
+          1
         ]
       ],
       "expected": 15

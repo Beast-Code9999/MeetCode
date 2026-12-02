@@ -3,8 +3,32 @@
   "title": "Word Search",
   "difficulty": "Medium",
   "topic": "backtracking",
-  "description": "Can `word` be traced through the letter grid by moving up/down/left/right, using each cell at most once?",
+  "order": 7,
+  "core": true,
   "functionName": "exist",
+  "params": [
+    "board",
+    "word"
+  ],
+  "description": "Given an `m x n` grid of characters `board` and a string `word`, return `true` if `word` exists in the grid.\n\nThe word can be constructed from letters of sequentially **adjacent** cells, where adjacent cells are horizontally or vertically neighbouring. The same letter cell may **not** be used more than once.",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "A → B → C → C → E → D along neighbouring cells."
+    },
+    {
+      "test": 2,
+      "explanation": "The path would need the B twice."
+    }
+  ],
+  "constraints": [
+    "`m == board.length`, `n == board[i].length`",
+    "`1 <= m, n <= 6`",
+    "`1 <= word.length <= 15`",
+    "`board` and `word` consist of English letters."
+  ],
+  "followUp": "Could you use search pruning to make your solution faster with a larger board?",
+  "pattern": "DFS from each cell, marking the cell visited on the way down and restoring it on the way back.",
   "starterCode": {
     "python": "def exist(board, word):\n    pass\n",
     "javascript": "function exist(board, word) {\n}\n"
@@ -114,6 +138,18 @@
         "abdc"
       ],
       "expected": true
+    },
+    {
+      "input": [
+        [
+          [
+            "A",
+            "A"
+          ]
+        ],
+        "AAA"
+      ],
+      "expected": false
     }
   ]
 }

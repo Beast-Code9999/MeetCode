@@ -2,9 +2,29 @@
   "id": "reverse-bits",
   "title": "Reverse Bits",
   "difficulty": "Easy",
-  "topic": "bits",
-  "description": "Reverse the bits of the **32-bit unsigned** integer `n` and return the result (as an unsigned number).\n\n```\n43261596  →  964176192\n```",
+  "topic": "bit-manipulation",
+  "order": 4,
+  "core": true,
   "functionName": "reverse_bits",
+  "params": [
+    "n"
+  ],
+  "description": "Reverse the bits of a given **32-bit unsigned** integer `n` and return the result as an unsigned integer.\n\nThe input is given as a number. Treat it as exactly 32 bits, including leading zeros. (In JavaScript, use `>>> 0` to keep the result unsigned.)",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "00000010100101000001111010011100 reversed is 00111001011110000010100101000000, which is 964176192."
+    },
+    {
+      "test": 3,
+      "explanation": "The lowest bit moves to the highest position: 2^31."
+    }
+  ],
+  "constraints": [
+    "`0 <= n <= 2^32 - 1`"
+  ],
+  "followUp": "If this function is called many times, how would you optimise it?",
+  "pattern": "Take the lowest bit of n 32 times, shifting it into the answer from the other end.",
   "starterCode": {
     "python": "def reverse_bits(n):\n    pass\n",
     "javascript": "function reverseBits(n) {\n}\n"
@@ -33,6 +53,18 @@
         1
       ],
       "expected": 2147483648
+    },
+    {
+      "input": [
+        4294967295
+      ],
+      "expected": 4294967295
+    },
+    {
+      "input": [
+        2
+      ],
+      "expected": 1073741824
     }
   ]
 }

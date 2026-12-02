@@ -2,9 +2,28 @@
   "id": "counting-bits",
   "title": "Counting Bits",
   "difficulty": "Easy",
-  "topic": "bits",
-  "description": "For every `i` from 0 to `n`, count the 1 bits in `i`. Return the list.\n\n```\n5  →  [0, 1, 1, 2, 1, 2]\n```",
+  "topic": "bit-manipulation",
+  "order": 3,
+  "core": true,
   "functionName": "count_bits",
+  "params": [
+    "n"
+  ],
+  "description": "Given an integer `n`, return an array `ans` of length `n + 1` such that for each `i` (`0 <= i <= n`), `ans[i]` is the **number of `1`s** in the binary representation of `i`.",
+  "examples": [
+    {
+      "test": 1,
+      "explanation": "0 → 0, 1 → 1, 2 → 10, 3 → 11, 4 → 100, 5 → 101."
+    },
+    {
+      "test": 0
+    }
+  ],
+  "constraints": [
+    "`0 <= n <= 10^5`"
+  ],
+  "followUp": "It is easy to do in O(n log n). Can you do it in O(n), in a single pass, without a built-in popcount?",
+  "pattern": "DP on bits: bits[i] = bits[i >> 1] + (i & 1).",
   "starterCode": {
     "python": "def count_bits(n):\n    pass\n",
     "javascript": "function countBits(n) {\n}\n"
@@ -62,6 +81,31 @@
         3,
         3,
         4,
+        1
+      ]
+    },
+    {
+      "input": [
+        1
+      ],
+      "expected": [
+        0,
+        1
+      ]
+    },
+    {
+      "input": [
+        8
+      ],
+      "expected": [
+        0,
+        1,
+        1,
+        2,
+        1,
+        2,
+        2,
+        3,
         1
       ]
     }

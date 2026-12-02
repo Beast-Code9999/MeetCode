@@ -1,10 +1,32 @@
 {
   "id": "find-min-rotated",
-  "title": "Minimum in Rotated Sorted Array",
+  "title": "Find Minimum in Rotated Sorted Array",
   "difficulty": "Medium",
   "topic": "binary-search",
-  "description": "Return the smallest value of a rotated sorted array of distinct numbers in O(log n).\n\n```\n[3, 4, 5, 1, 2]  →  1\n```",
+  "order": 5,
+  "core": true,
   "functionName": "find_min",
+  "params": [
+    "nums"
+  ],
+  "description": "An array sorted in ascending order has been **rotated** between `1` and `n` times. For example, `[0,1,2,4,5,6,7]` might become `[4,5,6,7,0,1,2]` (rotated 4 times) or stay `[0,1,2,4,5,6,7]` (rotated 7 times).\n\nGiven the rotated array `nums` of **unique** elements, return the **minimum element**. You must write an algorithm that runs in **O(log n)** time.",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "The original array was [1,2,3,4,5], rotated 3 times."
+    },
+    {
+      "test": 2,
+      "explanation": "Rotated all the way round: the array is sorted again."
+    }
+  ],
+  "constraints": [
+    "`n == nums.length`",
+    "`1 <= n <= 5000`",
+    "`-5000 <= nums[i] <= 5000`",
+    "All the integers of `nums` are unique."
+  ],
+  "pattern": "Compare mid with the right end: if nums[mid] > nums[hi], the minimum is to the right.",
   "starterCode": {
     "python": "def find_min(nums):\n    pass\n",
     "javascript": "function findMin(nums) {\n}\n"
@@ -60,6 +82,18 @@
       "input": [
         [
           1
+        ]
+      ],
+      "expected": 1
+    },
+    {
+      "input": [
+        [
+          5,
+          1,
+          2,
+          3,
+          4
         ]
       ],
       "expected": 1

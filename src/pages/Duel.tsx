@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { ProblemStatement } from '../components/ProblemStatement'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import Markdown from 'react-markdown'
 import { AnimatePresence, animate, motion, useReducedMotion } from 'framer-motion'
 import confetti from 'canvas-confetti'
 import type { RealtimeChannel } from '@supabase/supabase-js'
@@ -274,7 +274,7 @@ function Arena({ duel, problem }: { duel: DuelT; problem: Problem }) {
           </div>
           <details className="p-2 text-sm" style={frame(PANEL_DARK, 2)} open>
             <summary className="cursor-pointer font-ui font-bold">Problem</summary>
-            <div className="md max-h-40 overflow-y-auto"><Markdown>{problem.description}</Markdown></div>
+            <div className="max-h-40 overflow-y-auto"><ProblemStatement problem={problem} solved={false} /></div>
           </details>
           <CodeEditor ws={ws} shakeKey={shake} blurred={active('fog')} className="h-[48vh] lg:h-auto lg:flex-1" />
           <div className="flex items-center gap-2">
@@ -284,7 +284,7 @@ function Arena({ duel, problem }: { duel: DuelT; problem: Problem }) {
             </PixelButton>
           </div>
           <div className="max-h-56 overflow-y-auto p-2 text-sm" style={frame(PANEL_DARK, 2)}>
-            {active('shuffle') ? <p className="text-center font-ui text-xl">🔀 Test panel shuffled away… {Math.ceil(((effects.shuffle ?? 0) - now) / 1000)}s</p> : ws.run ? <TestResults result={ws.run} /> : <p className="font-ui text-zinc-400">Run your code to see results.</p>}
+            {active('shuffle') ? <p className="text-center font-ui text-xl">🔀 Test panel shuffled away… {Math.ceil(((effects.shuffle ?? 0) - now) / 1000)}s</p> : ws.run ? <TestResults result={ws.run} problem={problem} /> : <p className="font-ui text-zinc-400">Run your code to see results.</p>}
           </div>
         </section>
 

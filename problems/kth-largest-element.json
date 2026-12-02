@@ -1,10 +1,31 @@
 {
   "id": "kth-largest-element",
-  "title": "Kth Largest Element",
+  "title": "Kth Largest Element in an Array",
   "difficulty": "Medium",
   "topic": "heap",
-  "description": "Return the `k`-th largest element in sorted order (not the k-th distinct). Try not to sort the whole array.\n\n```\n[3, 2, 1, 5, 6, 4], k = 2  →  5\n```",
+  "order": 4,
+  "core": true,
   "functionName": "find_kth_largest",
+  "params": [
+    "nums",
+    "k"
+  ],
+  "description": "Given an integer array `nums` and an integer `k`, return the `k`-th largest element in the array.\n\nNote that it is the k-th largest element in **sorted order**, not the k-th distinct element. Can you solve it without sorting?",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "Sorted descending: 6, 5, 4, … The 2nd largest is 5."
+    },
+    {
+      "test": 1,
+      "explanation": "Sorted descending: 6, 5, 5, 4, … The 4th largest is 4."
+    }
+  ],
+  "constraints": [
+    "`1 <= k <= nums.length <= 10^5`",
+    "`-10^4 <= nums[i] <= 10^4`"
+  ],
+  "pattern": "Min-heap of size k (O(n log k)), or quickselect (O(n) average).",
   "starterCode": {
     "python": "def find_kth_largest(nums, k):\n    pass\n",
     "javascript": "function findKthLargest(nums, k) {\n}\n"
@@ -74,6 +95,16 @@
         5
       ],
       "expected": 3
+    },
+    {
+      "input": [
+        [
+          2,
+          1
+        ],
+        1
+      ],
+      "expected": 2
     }
   ]
 }

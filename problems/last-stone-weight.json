@@ -3,8 +3,27 @@
   "title": "Last Stone Weight",
   "difficulty": "Easy",
   "topic": "heap",
-  "description": "Repeatedly smash the two heaviest stones: equal stones both vanish, otherwise the lighter vanishes and the heavier loses that weight. Return the last stone's weight (0 if none).\n\n```\n[2, 7, 4, 1, 8, 1]  →  1\n```",
+  "order": 2,
+  "core": true,
   "functionName": "last_stone_weight",
+  "params": [
+    "stones"
+  ],
+  "description": "You are given an array of integers `stones`, where `stones[i]` is the weight of the `i`-th stone.\n\nEach turn, choose the **two heaviest** stones and smash them together. Say their weights are `x <= y`:\n\n- If `x == y`, both stones are destroyed.\n- If `x != y`, the stone of weight `x` is destroyed and the stone of weight `y` gets new weight `y - x`.\n\nAt the end there is at most one stone left. Return its weight, or `0` if there are no stones left.",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "Smash 7 and 8 → 1; smash 2 and 4 → 2; smash 2 and 1 → 1; smash 1 and 1 → nothing; 1 is left."
+    },
+    {
+      "test": 1
+    }
+  ],
+  "constraints": [
+    "`1 <= stones.length <= 30`",
+    "`1 <= stones[i] <= 1000`"
+  ],
+  "pattern": "Max-heap (negate values for Python's min-heap): pop two, push the difference.",
   "starterCode": {
     "python": "def last_stone_weight(stones):\n    pass\n",
     "javascript": "function lastStoneWeight(stones) {\n}\n"
@@ -60,6 +79,17 @@
         ]
       ],
       "expected": 2
+    },
+    {
+      "input": [
+        [
+          9,
+          3,
+          2,
+          10
+        ]
+      ],
+      "expected": 0
     }
   ]
 }

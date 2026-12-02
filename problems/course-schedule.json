@@ -3,8 +3,32 @@
   "title": "Course Schedule",
   "difficulty": "Medium",
   "topic": "graphs",
-  "description": "`prerequisites[i] = [a, b]` means take `b` before `a`. Can you finish all `num_courses` courses?\n\n```\n2, [[1,0]]        →  true\n2, [[1,0],[0,1]]  →  false\n```",
+  "order": 9,
+  "core": true,
   "functionName": "can_finish",
+  "params": [
+    "num_courses",
+    "prerequisites"
+  ],
+  "description": "There are `num_courses` courses labelled `0` to `num_courses - 1`. You are given an array `prerequisites` where `prerequisites[i] = [a, b]` means you **must take course `b` first** if you want to take course `a`.\n\nReturn `true` if you can finish all courses, or `false` otherwise.",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "Take course 0, then course 1."
+    },
+    {
+      "test": 1,
+      "explanation": "Course 1 needs 0 and course 0 needs 1: a cycle."
+    }
+  ],
+  "constraints": [
+    "`1 <= num_courses <= 2000`",
+    "`0 <= prerequisites.length <= 5000`",
+    "`prerequisites[i].length == 2`",
+    "`0 <= a, b < num_courses`",
+    "All the pairs are unique."
+  ],
+  "pattern": "Detect a cycle in the directed graph: DFS with visiting/visited states, or Kahn's topological sort.",
   "starterCode": {
     "python": "def can_finish(num_courses, prerequisites):\n    pass\n",
     "javascript": "function canFinish(numCourses, prerequisites) {\n}\n"
@@ -88,6 +112,26 @@
           [
             4,
             3
+          ]
+        ]
+      ],
+      "expected": true
+    },
+    {
+      "input": [
+        3,
+        [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
           ]
         ]
       ],

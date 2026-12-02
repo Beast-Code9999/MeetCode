@@ -3,8 +3,33 @@
   "title": "Rotting Oranges",
   "difficulty": "Medium",
   "topic": "graphs",
-  "description": "`0` empty, `1` fresh, `2` rotten. Each minute rotten oranges rot their 4-directional fresh neighbours. Return the minutes until no fresh orange remains, or `-1` if impossible.\n\n```\n[[2,1,1],[1,1,0],[0,1,1]]  →  4\n```",
+  "order": 6,
+  "core": true,
   "functionName": "oranges_rotting",
+  "params": [
+    "grid"
+  ],
+  "description": "You are given an `m x n` grid where each cell can have one of three values:\n\n- `0`: an empty cell,\n- `1`: a fresh orange,\n- `2`: a rotten orange.\n\nEvery minute, any fresh orange that is **4-directionally adjacent** to a rotten orange becomes rotten. Return the **minimum number of minutes** that must elapse until no cell has a fresh orange. If this is impossible, return `-1`.",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "The rot spreads one step each minute and reaches the far corner after 4 minutes."
+    },
+    {
+      "test": 1,
+      "explanation": "The orange in the bottom-left corner is never reached."
+    },
+    {
+      "test": 2,
+      "explanation": "There are no fresh oranges at minute 0, so the answer is 0."
+    }
+  ],
+  "constraints": [
+    "`m == grid.length`, `n == grid[i].length`",
+    "`1 <= m, n <= 10`",
+    "`grid[i][j]` is `0`, `1` or `2`."
+  ],
+  "pattern": "Multi-source BFS from every rotten orange, one level per minute; count the fresh ones left.",
   "starterCode": {
     "python": "def oranges_rotting(grid):\n    pass\n",
     "javascript": "function orangesRotting(grid) {\n}\n"
@@ -97,6 +122,20 @@
         ]
       ],
       "expected": 1
+    },
+    {
+      "input": [
+        [
+          [
+            2,
+            1,
+            1,
+            1,
+            1
+          ]
+        ]
+      ],
+      "expected": 4
     }
   ]
 }

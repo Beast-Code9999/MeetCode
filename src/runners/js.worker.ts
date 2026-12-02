@@ -1,8 +1,12 @@
 /// <reference lib="webworker" />
-import type { RunRequest, RawTestOutput, WorkerMessage } from './types'
+import { callJS, ListNode, Node, TreeNode } from './judge'
+import type { RawTestOutput, RunRequest, WorkerMessage } from './types'
 
 const MAX_STDOUT = 10_000
 const post = (m: WorkerMessage) => self.postMessage(m)
+
+// LeetCode predefines these; player code can use them directly.
+Object.assign(self, { ListNode, TreeNode, Node })
 
 const fmt = (v: unknown) => {
   if (typeof v === 'string') return v
@@ -14,30 +18,27 @@ const fmt = (v: unknown) => {
 }
 
 self.onmessage = (e: MessageEvent<RunRequest>) => {
-  const { code, functionName, tests } = e.data
+  const { code, functionName, tests, spec = {} } = e.data
   let stdout = ''
   const log = (...args: unknown[]) => {
     if (stdout.length < MAX_STDOUT) stdout += args.map(fmt).join(' ') + '\n'
   }
   console.log = console.info = console.warn = console.error = log
 
-  let fn: (...args: unknown[]) => unknown
+  let symbol: unknown
   try {
-    fn = new Function(`"use strict";\n${code}\n;return typeof ${functionName} === "function" ? ${functionName} : undefined;`)()
-    if (typeof fn !== 'function') throw new Error(`Function "${functionName}" is not defined`)
+    symbol = new Function(`"use strict";\n${code}\n;return typeof ${functionName} !== "undefined" ? ${functionName} : undefined;`)()
+    if (typeof symbol !== 'function') throw new Error(`${spec.kind && spec.kind !== 'function' ? 'Class' : 'Function'} "${functionName}" is not defined`)
   } catch (err) {
     post({ type: 'result', ok: false, error: String(err), stdout })
     return
   }
 
   const outputs: RawTestOutput[] = tests.map((t) => {
-    const args = structuredClone(t.input)
     const t0 = performance.now()
     try {
-      const actual = fn(...args)
-      const ms = performance.now() - t0
-      // JSON round-trip: normalises undefined → null and guarantees postMessage-able data.
-      return { actual: actual === undefined ? null : JSON.parse(JSON.stringify(actual)), ms }
+      const actual = callJS(symbol, functionName, spec, structuredClone(t.input))
+      return { actual, ms: performance.now() - t0 }
     } catch (err) {
       return { error: err instanceof Error ? `${err.name}: ${err.message}` : String(err), ms: performance.now() - t0 }
     }

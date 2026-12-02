@@ -1,11 +1,11 @@
 import { frame } from '../lib/frame'
+import { formatArgs, show } from '../lib/display'
+import type { Problem } from '../lib/problems'
 import type { RunResult } from '../runners/runner'
-
-const show = (v: unknown) => JSON.stringify(v)
 const OK = { edge: '#1f4a10', fill: '#13261a', light: '#183020', dark: '#102016' }
 const BAD = { edge: '#5a0f12', fill: '#2a1214', light: '#34171a', dark: '#220e10' }
 
-export function TestResults({ result }: { result: RunResult }) {
+export function TestResults({ result, problem }: { result: RunResult; problem?: Pick<Problem, 'params' | 'spec'> }) {
   if (result.status !== 'ok') {
     return (
       <div className="space-y-2">
@@ -30,7 +30,7 @@ export function TestResults({ result }: { result: RunResult }) {
         {result.results.map((r, i) => (
           <li key={i} className="overflow-x-auto px-2 py-1.5 font-mono text-xs" style={frame(r.passed ? OK : BAD, 1.5)}>
             <span className="mr-2">{r.passed ? '✅' : '❌'}</span>
-            <span className="text-zinc-300">({r.input.map(show).join(', ')})</span>
+            <span className="text-zinc-300">{problem ? formatArgs(problem, r.input) : `(${r.input.map(show).join(', ')})`}</span>
             {!r.passed && (
               <div className="mt-1 pl-6">
                 <div><span className="text-zinc-400">expected </span><span className="text-croc-300">{show(r.expected)}</span></div>

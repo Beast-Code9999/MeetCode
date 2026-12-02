@@ -5,8 +5,7 @@ import { useDaily } from '../hooks/useDaily'
 import { useCrocLook } from '../hooks/useEquipped'
 import { useLeaderboard } from '../hooks/useLeaderboard'
 import { useSolves } from '../hooks/useSolves'
-import { shownHandle } from '../lib/guest'
-import { greeting } from '../lib/quips'
+import { useBanter } from '../hooks/useBanter'
 import type { LeaderRow } from '../lib/types'
 import { BountyBoard } from '../components/BountyBoard'
 import { ChatPanel } from '../components/ChatPanel'
@@ -49,7 +48,7 @@ export default function Home() {
   const look = useCrocLook(profile)
   const [tab, setTab] = useState<Tab>('all')
   const [social, setSocial] = useState<'feed' | 'chat'>('feed')
-  const [hello] = useState(() => greeting(shownHandle(profile?.username) ?? 'mate'))
+  const banter = useBanter({ profile, rows, loading, solved: solves.loading ? null : solves.mine, daily })
   const current = TABS.find((t) => t.id === tab)!
 
   const sorted = useMemo(
@@ -93,9 +92,11 @@ export default function Home() {
             <div className="hidden sm:block">
               <Chomp pose="happy" scale={2} walk />
             </div>
-            <SpeechBubble tail="left" className="max-w-[16rem] sm:mb-6 sm:max-w-xs">
-              {hello}
-            </SpeechBubble>
+            <button type="button" onClick={banter.next} className="text-left" aria-label={`Chomp says: ${banter.line}. Tap for another.`} title="Tap Chomp's bubble for another">
+              <SpeechBubble tail="left" className="max-w-[16rem] cursor-pointer sm:mb-6 sm:max-w-xs">
+                {banter.line}
+              </SpeechBubble>
+            </button>
           </div>
           <div className="flex flex-col gap-2 sm:mb-1 sm:items-end">
             <div className="flex flex-wrap gap-1.5 sm:justify-end">

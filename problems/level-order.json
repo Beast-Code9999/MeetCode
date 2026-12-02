@@ -1,38 +1,49 @@
 {
   "id": "level-order",
-  "title": "Level Order Traversal",
+  "title": "Binary Tree Level Order Traversal",
   "difficulty": "Medium",
   "topic": "trees",
-  "description": "Return the node values level by level, left to right, as a list of lists.\n\nTrees are plain objects: `{\"val\": 1, \"left\": <node or null>, \"right\": <node or null>}` (a `dict` in Python), and an empty tree is `null`/`None`.\n\n```\n3 / (9, 20 / (15, 7))  →  [[3],[9,20],[15,7]]\n```",
+  "order": 10,
+  "core": true,
   "functionName": "level_order",
+  "params": [
+    "root"
+  ],
+  "description": "Given the `root` of a binary tree, return the **level order traversal** of its nodes' values: level by level, and left to right within each level.\n\nIn the examples, a tree is written in **level order** (row by row, left to right), with `null` for a missing child, exactly like LeetCode.",
+  "examples": [
+    {
+      "test": 0
+    },
+    {
+      "test": 2
+    }
+  ],
+  "constraints": [
+    "The number of nodes is in the range `[0, 2000]`.",
+    "`-1000 <= Node.val <= 1000`"
+  ],
+  "pattern": "BFS with a queue, processing one whole level (len(queue) nodes) at a time.",
+  "spec": {
+    "args": [
+      "tree"
+    ]
+  },
   "starterCode": {
-    "python": "def level_order(root):\n    pass\n",
-    "javascript": "function levelOrder(root) {\n}\n"
+    "python": "# TreeNode is already defined for you:\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\ndef level_order(root):\n    pass\n",
+    "javascript": "/**\n * TreeNode is already defined for you:\n * class TreeNode { constructor(val = 0, left = null, right = null) { this.val = val; this.left = left; this.right = right } }\n */\nfunction levelOrder(root) {\n}\n"
   },
   "tests": [
     {
       "input": [
-        {
-          "val": 3,
-          "left": {
-            "val": 9,
-            "left": null,
-            "right": null
-          },
-          "right": {
-            "val": 20,
-            "left": {
-              "val": 15,
-              "left": null,
-              "right": null
-            },
-            "right": {
-              "val": 7,
-              "left": null,
-              "right": null
-            }
-          }
-        }
+        [
+          3,
+          9,
+          20,
+          null,
+          null,
+          15,
+          7
+        ]
       ],
       "expected": [
         [
@@ -50,11 +61,9 @@
     },
     {
       "input": [
-        {
-          "val": 1,
-          "left": null,
-          "right": null
-        }
+        [
+          1
+        ]
       ],
       "expected": [
         [
@@ -64,41 +73,21 @@
     },
     {
       "input": [
-        null
+        []
       ],
       "expected": []
     },
     {
       "input": [
-        {
-          "val": 1,
-          "left": {
-            "val": 2,
-            "left": {
-              "val": 4,
-              "left": null,
-              "right": null
-            },
-            "right": {
-              "val": 5,
-              "left": null,
-              "right": null
-            }
-          },
-          "right": {
-            "val": 3,
-            "left": {
-              "val": 6,
-              "left": null,
-              "right": null
-            },
-            "right": {
-              "val": 7,
-              "left": null,
-              "right": null
-            }
-          }
-        }
+        [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
       ],
       "expected": [
         [
@@ -113,6 +102,53 @@
           5,
           6,
           7
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          1,
+          2,
+          null,
+          3,
+          null,
+          4
+        ]
+      ],
+      "expected": [
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          1,
+          null,
+          2,
+          3
+        ]
+      ],
+      "expected": [
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
         ]
       ]
     }

@@ -3,8 +3,29 @@
   "title": "Permutation in String",
   "difficulty": "Medium",
   "topic": "sliding-window",
-  "description": "Return `true` if some permutation of `s1` appears as a contiguous substring of `s2`.\n\n```\n\"ab\", \"eidbaooo\"  →  true   (\"ba\")\n\"ab\", \"eidboaoo\"  →  false\n```",
+  "order": 5,
+  "core": true,
   "functionName": "check_inclusion",
+  "params": [
+    "s1",
+    "s2"
+  ],
+  "description": "Given two strings `s1` and `s2`, return `true` if `s2` contains a **permutation** of `s1` as a contiguous substring, or `false` otherwise.\n\nIn other words, return `true` if some rearrangement of `s1`'s letters appears somewhere in `s2`.",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "s2 contains \"ba\", a permutation of \"ab\"."
+    },
+    {
+      "test": 1,
+      "explanation": "The letters a and b are never next to each other."
+    }
+  ],
+  "constraints": [
+    "`1 <= s1.length, s2.length <= 10^4`",
+    "`s1` and `s2` consist of lowercase English letters."
+  ],
+  "pattern": "Fixed-size window of length len(s1); compare letter counts as it slides.",
   "starterCode": {
     "python": "def check_inclusion(s1, s2):\n    pass\n",
     "javascript": "function checkInclusion(s1, s2) {\n}\n"
@@ -44,6 +65,13 @@
         "a"
       ],
       "expected": true
+    },
+    {
+      "input": [
+        "hello",
+        "ooolleoooleh"
+      ],
+      "expected": false
     }
   ]
 }

@@ -3,8 +3,29 @@
   "title": "K Closest Points to Origin",
   "difficulty": "Medium",
   "topic": "heap",
-  "description": "Return the `k` points closest to `(0, 0)` by Euclidean distance, ordered by distance (ties broken by x, then y).\n\n```\n[[3,3], [5,-1], [-2,4]], k = 2  →  [[3,3], [-2,4]]\n```",
+  "order": 3,
+  "core": true,
   "functionName": "k_closest",
+  "params": [
+    "points",
+    "k"
+  ],
+  "description": "Given an array of `points` where `points[i] = [xi, yi]` is a point on the X-Y plane and an integer `k`, return the `k` **closest points** to the origin `(0, 0)`.\n\nDistance is the Euclidean distance `√((x1 - x2)² + (y1 - y2)²)`. You may return the answer in **any order**; the test cases are designed so the answer is unique.",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "(1, 3) is √10 from the origin and (-2, 2) is √8, so (-2, 2) is closer."
+    },
+    {
+      "test": 1
+    }
+  ],
+  "constraints": [
+    "`1 <= k <= points.length <= 10^4`",
+    "`-10^4 <= xi, yi <= 10^4`"
+  ],
+  "pattern": "Max-heap of size k by squared distance (no square roots needed), or quickselect.",
+  "compare": "any-order",
   "starterCode": {
     "python": "def k_closest(points, k):\n    pass\n",
     "javascript": "function kClosest(points, k) {\n}\n"
@@ -107,6 +128,76 @@
         [
           1,
           1
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          [
+            1,
+            1
+          ],
+          [
+            -1,
+            -1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            -3,
+            0
+          ]
+        ],
+        3
+      ],
+      "expected": [
+        [
+          1,
+          1
+        ],
+        [
+          -1,
+          -1
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          [
+            10,
+            10
+          ],
+          [
+            -9,
+            -9
+          ],
+          [
+            1,
+            -1
+          ]
+        ],
+        2
+      ],
+      "expected": [
+        [
+          1,
+          -1
+        ],
+        [
+          -9,
+          -9
         ]
       ]
     }

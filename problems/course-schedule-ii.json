@@ -3,8 +3,37 @@
   "title": "Course Schedule II",
   "difficulty": "Medium",
   "topic": "graphs",
-  "description": "`prerequisites[i] = [a, b]` means take `b` before `a`. Return an order to take all `num_courses` courses — when several courses are available, **always take the smallest number first**. Return `[]` if it's impossible.\n\n```\n4, [[1,0],[2,0],[3,1],[3,2]]  →  [0, 1, 2, 3]\n```",
+  "order": 10,
+  "core": true,
   "functionName": "find_order",
+  "params": [
+    "num_courses",
+    "prerequisites"
+  ],
+  "description": "There are `num_courses` courses labelled `0` to `num_courses - 1`, and `prerequisites[i] = [a, b]` means you must take course `b` before course `a`.\n\nReturn **an ordering of courses** you should take to finish all of them. If there are many valid answers, return **any** of them. If it is impossible to finish all courses, return an **empty array**.",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "Course 1 needs course 0, so [0, 1] is the only order."
+    },
+    {
+      "test": 1,
+      "explanation": "Both [0, 1, 2, 3] and [0, 2, 1, 3] are correct."
+    },
+    {
+      "test": 3,
+      "explanation": "The two courses need each other."
+    }
+  ],
+  "constraints": [
+    "`1 <= num_courses <= 2000`",
+    "`0 <= prerequisites.length <= num_courses * (num_courses - 1)`",
+    "`0 <= a, b < num_courses`",
+    "`a != b`",
+    "All the pairs are distinct."
+  ],
+  "pattern": "Topological sort (Kahn's algorithm): repeatedly take a course with no remaining prerequisites.",
+  "compare": "topo-order",
   "starterCode": {
     "python": "def find_order(num_courses, prerequisites):\n    pass\n",
     "javascript": "function findOrder(numCourses, prerequisites) {\n}\n"
@@ -107,6 +136,61 @@
         0,
         1,
         2
+      ]
+    },
+    {
+      "input": [
+        3,
+        [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      ],
+      "expected": []
+    },
+    {
+      "input": [
+        6,
+        [
+          [
+            5,
+            4
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      ],
+      "expected": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
       ]
     }
   ]

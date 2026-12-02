@@ -1,0 +1,133 @@
+{
+  "id": "encode-decode-strings",
+  "title": "Encode and Decode Strings",
+  "difficulty": "Medium",
+  "topic": "arrays-hashing",
+  "order": 9,
+  "core": true,
+  "functionName": "Codec",
+  "params": [
+    "strs"
+  ],
+  "description": "Design a `Codec` that turns a **list of strings** into a **single string** and back again, so the list can be sent over a network as one message.\n\n- `encode(strs)` takes a list of strings and returns one string.\n- `decode(s)` takes that string and returns the original list, exactly.\n\nThe strings can contain **any** characters, including the delimiter you might be tempted to use (commas, `#`, spaces…), and some may be empty. The judge calls `decode(encode(strs))` and checks you get `strs` back.",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "Any encoding works as long as decode(encode(strs)) gives back [\"neet\", \"code\", \"love\", \"you\"]."
+    },
+    {
+      "test": 1
+    }
+  ],
+  "constraints": [
+    "`0 <= strs.length < 100`",
+    "`0 <= strs[i].length < 200`",
+    "`strs[i]` may contain any printable characters, including `#` and digits."
+  ],
+  "followUp": "Can you do it without escaping characters, and without assuming any character never appears?",
+  "pattern": "Length-prefix each string (\"4#neet\") so the decoder always knows how far to read.",
+  "spec": {
+    "kind": "codec",
+    "of": "strings"
+  },
+  "starterCode": {
+    "python": "class Codec:\n    def encode(self, strs):\n        \"\"\"List of strings -> one string.\"\"\"\n        pass\n\n    def decode(self, s):\n        \"\"\"One string -> the original list of strings.\"\"\"\n        pass\n",
+    "javascript": "class Codec {\n  /** @param {string[]} strs @return {string} */\n  encode(strs) {\n  }\n\n  /** @param {string} s @return {string[]} */\n  decode(s) {\n  }\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        [
+          "neet",
+          "code",
+          "love",
+          "you"
+        ]
+      ],
+      "expected": [
+        "neet",
+        "code",
+        "love",
+        "you"
+      ]
+    },
+    {
+      "input": [
+        [
+          "we",
+          "say",
+          ":",
+          "yes"
+        ]
+      ],
+      "expected": [
+        "we",
+        "say",
+        ":",
+        "yes"
+      ]
+    },
+    {
+      "input": [
+        []
+      ],
+      "expected": []
+    },
+    {
+      "input": [
+        [
+          ""
+        ]
+      ],
+      "expected": [
+        ""
+      ]
+    },
+    {
+      "input": [
+        [
+          "",
+          "",
+          "a"
+        ]
+      ],
+      "expected": [
+        "",
+        "",
+        "a"
+      ]
+    },
+    {
+      "input": [
+        [
+          "12#ab",
+          "#",
+          "3#3#",
+          "  "
+        ]
+      ],
+      "expected": [
+        "12#ab",
+        "#",
+        "3#3#",
+        "  "
+      ]
+    },
+    {
+      "input": [
+        [
+          "a,b",
+          "c,d",
+          "\"quoted\"",
+          "new\nline"
+        ]
+      ],
+      "expected": [
+        "a,b",
+        "c,d",
+        "\"quoted\"",
+        "new\nline"
+      ]
+    }
+  ]
+}

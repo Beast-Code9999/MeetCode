@@ -3,8 +3,33 @@
   "title": "Flood Fill",
   "difficulty": "Easy",
   "topic": "graphs",
-  "description": "Starting at `image[sr][sc]`, recolour that pixel and every 4-directionally connected pixel of the same original colour to `color`. Return the image.\n\n```\n[[1,1,1],[1,1,0],[1,0,1]], 1, 1, 2  →  [[2,2,2],[2,2,0],[2,0,1]]\n```",
+  "order": 1,
+  "core": false,
   "functionName": "flood_fill",
+  "params": [
+    "image",
+    "sr",
+    "sc",
+    "color"
+  ],
+  "description": "An image is represented by an `m x n` integer grid `image`, where `image[i][j]` is the pixel value.\n\nPerform a **flood fill** starting from the pixel `image[sr][sc]`: recolour that pixel, then every pixel **4-directionally connected** to it that has the **same original colour**, then their such neighbours, and so on, to `color`. Return the modified image.",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "Starting at the centre (1, 1), every connected 1 becomes 2. The bottom-right 1 is not connected (only diagonally), so it stays."
+    },
+    {
+      "test": 1,
+      "explanation": "The new colour equals the old one, so nothing changes."
+    }
+  ],
+  "constraints": [
+    "`m == image.length`, `n == image[i].length`",
+    "`1 <= m, n <= 50`",
+    "`0 <= image[i][j], color < 2^16`",
+    "`0 <= sr < m`, `0 <= sc < n`"
+  ],
+  "pattern": "DFS/BFS from the start cell over neighbours with the original colour (watch out when the colour does not change).",
   "starterCode": {
     "python": "def flood_fill(image, sr, sc, color):\n    pass\n",
     "javascript": "function floodFill(image, sr, sc, color) {\n}\n"
@@ -127,6 +152,78 @@
       "expected": [
         [
           7
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        0,
+        0,
+        3
+      ],
+      "expected": [
+        [
+          3,
+          3,
+          3
+        ],
+        [
+          3,
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ],
+        1,
+        1,
+        9
+      ],
+      "expected": [
+        [
+          0,
+          9,
+          0
+        ],
+        [
+          9,
+          9,
+          9
+        ],
+        [
+          0,
+          9,
+          0
         ]
       ]
     }

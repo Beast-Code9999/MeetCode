@@ -1,10 +1,28 @@
 {
   "id": "sqrt-x",
-  "title": "Square Root (Integer)",
+  "title": "Sqrt(x)",
   "difficulty": "Easy",
   "topic": "binary-search",
-  "description": "Return ⌊√x⌋ for a non-negative integer `x` — without a built-in sqrt or power function.\n\n```\n8  →  2\n```",
+  "order": 2,
+  "core": false,
   "functionName": "my_sqrt",
+  "params": [
+    "x"
+  ],
+  "description": "Given a non-negative integer `x`, return the **square root of `x` rounded down** to the nearest integer. The returned integer should be non-negative as well.\n\nYou **must not** use any built-in exponent function or operator (no `pow(x, 0.5)`, `x ** 0.5`, `Math.sqrt`, etc.).",
+  "examples": [
+    {
+      "test": 0
+    },
+    {
+      "test": 1,
+      "explanation": "The square root of 8 is 2.828…, which rounds down to 2."
+    }
+  ],
+  "constraints": [
+    "`0 <= x <= 2^31 - 1`"
+  ],
+  "pattern": "Binary search on the answer: the largest m with m * m <= x.",
   "starterCode": {
     "python": "def my_sqrt(x):\n    pass\n",
     "javascript": "function mySqrt(x) {\n}\n"
@@ -39,6 +57,18 @@
         2147395599
       ],
       "expected": 46339
+    },
+    {
+      "input": [
+        15
+      ],
+      "expected": 3
+    },
+    {
+      "input": [
+        16
+      ],
+      "expected": 4
     }
   ]
 }

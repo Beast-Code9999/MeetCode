@@ -3,8 +3,30 @@
   "title": "Median of Two Sorted Arrays",
   "difficulty": "Hard",
   "topic": "binary-search",
-  "description": "🐉 **Boss of Binary Search Billabong.** Return the median of the two sorted arrays combined. Target O(log(m+n)).\n\n```\n[1, 3], [2]     →  2\n[1, 2], [3, 4]  →  2.5\n```",
+  "order": 8,
+  "core": true,
   "functionName": "find_median_sorted_arrays",
+  "params": [
+    "nums1",
+    "nums2"
+  ],
+  "description": "Given two sorted arrays `nums1` and `nums2` of size `m` and `n` respectively, return the **median** of the two arrays combined.\n\nThe overall run time complexity should be **O(log(m + n))**. When the combined length is even, the median is the average of the two middle values.",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "Merged: [1, 2, 3]. The median is 2."
+    },
+    {
+      "test": 1,
+      "explanation": "Merged: [1, 2, 3, 4]. The median is (2 + 3) / 2 = 2.5."
+    }
+  ],
+  "constraints": [
+    "`0 <= m, n <= 1000`",
+    "`1 <= m + n <= 2000`",
+    "`-10^6 <= nums1[i], nums2[i] <= 10^6`"
+  ],
+  "pattern": "Binary search the partition of the smaller array so the left halves together hold exactly half the elements.",
   "starterCode": {
     "python": "def find_median_sorted_arrays(nums1, nums2):\n    pass\n",
     "javascript": "function findMedianSortedArrays(nums1, nums2) {\n}\n"

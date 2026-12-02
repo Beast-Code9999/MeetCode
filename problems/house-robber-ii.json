@@ -2,9 +2,29 @@
   "id": "house-robber-ii",
   "title": "House Robber II",
   "difficulty": "Medium",
-  "topic": "dp",
-  "description": "Same as House Robber, but the houses are in a **circle**: the first and last are neighbours. Return the most you can take without robbing two adjacent houses.\n\n```\n[2, 3, 2]  →  3\n```",
+  "topic": "1d-dp",
+  "order": 4,
+  "core": true,
   "functionName": "rob_circle",
+  "params": [
+    "nums"
+  ],
+  "description": "You are robbing houses again, but this time they are arranged in a **circle**: the first house is the neighbour of the last one. As before, robbing two adjacent houses on the same night alerts the police.\n\nGiven an integer array `nums` of the money in each house, return the **maximum amount of money** you can rob without alerting the police.",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "You cannot rob house 0 and house 2, because they are neighbours in the circle."
+    },
+    {
+      "test": 1,
+      "explanation": "Rob house 0 and house 2: 1 + 3 = 4."
+    }
+  ],
+  "constraints": [
+    "`1 <= nums.length <= 100`",
+    "`0 <= nums[i] <= 1000`"
+  ],
+  "pattern": "Run House Robber twice: once without the first house, once without the last.",
   "starterCode": {
     "python": "def rob_circle(nums):\n    pass\n",
     "javascript": "function robCircle(nums) {\n}\n"
@@ -60,6 +80,18 @@
         ]
       ],
       "expected": 340
+    },
+    {
+      "input": [
+        [
+          1,
+          3,
+          1,
+          3,
+          100
+        ]
+      ],
+      "expected": 103
     }
   ]
 }

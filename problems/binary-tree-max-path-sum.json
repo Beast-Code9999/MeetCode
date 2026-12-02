@@ -1,124 +1,114 @@
 {
   "id": "binary-tree-max-path-sum",
-  "title": "Binary Tree Max Path Sum",
+  "title": "Binary Tree Maximum Path Sum",
   "difficulty": "Hard",
   "topic": "trees",
-  "description": "🐉 **Boss of the Tree Temple.** A path is any sequence of connected nodes (no repeats, needn't pass the root). Return the maximum path sum. The tree is non-empty.\n\nTrees are plain objects: `{\"val\": 1, \"left\": <node or null>, \"right\": <node or null>}` (a `dict` in Python), and an empty tree is `null`/`None`.",
+  "order": 16,
+  "core": true,
   "functionName": "max_path_sum",
+  "params": [
+    "root"
+  ],
+  "description": "A **path** in a binary tree is a sequence of nodes where each pair of adjacent nodes has an edge connecting them. A node can appear in the sequence **at most once**, and the path does **not** need to pass through the root.\n\nThe **path sum** is the sum of the node values in the path. Given the `root` of a binary tree, return the **maximum path sum** of any non-empty path.\n\nIn the examples, a tree is written in **level order** (row by row, left to right), with `null` for a missing child, exactly like LeetCode.",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "The path 2 → 1 → 3 sums to 6."
+    },
+    {
+      "test": 1,
+      "explanation": "The path 15 → 20 → 7 sums to 42."
+    },
+    {
+      "test": 2,
+      "explanation": "A path must contain at least one node, even a negative one."
+    }
+  ],
+  "constraints": [
+    "The number of nodes is in the range `[1, 3 * 10^4]`.",
+    "`-1000 <= Node.val <= 1000`"
+  ],
+  "pattern": "DFS returning the best single downward branch (ignoring negatives); at each node, left + node + right is a candidate.",
+  "spec": {
+    "args": [
+      "tree"
+    ]
+  },
   "starterCode": {
-    "python": "def max_path_sum(root):\n    pass\n",
-    "javascript": "function maxPathSum(root) {\n}\n"
+    "python": "# TreeNode is already defined for you:\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\ndef max_path_sum(root):\n    pass\n",
+    "javascript": "/**\n * TreeNode is already defined for you:\n * class TreeNode { constructor(val = 0, left = null, right = null) { this.val = val; this.left = left; this.right = right } }\n */\nfunction maxPathSum(root) {\n}\n"
   },
   "tests": [
     {
       "input": [
-        {
-          "val": 1,
-          "left": {
-            "val": 2,
-            "left": null,
-            "right": null
-          },
-          "right": {
-            "val": 3,
-            "left": null,
-            "right": null
-          }
-        }
+        [
+          1,
+          2,
+          3
+        ]
       ],
       "expected": 6
     },
     {
       "input": [
-        {
-          "val": -10,
-          "left": {
-            "val": 9,
-            "left": null,
-            "right": null
-          },
-          "right": {
-            "val": 20,
-            "left": {
-              "val": 15,
-              "left": null,
-              "right": null
-            },
-            "right": {
-              "val": 7,
-              "left": null,
-              "right": null
-            }
-          }
-        }
+        [
+          -10,
+          9,
+          20,
+          null,
+          null,
+          15,
+          7
+        ]
       ],
       "expected": 42
     },
     {
       "input": [
-        {
-          "val": -3,
-          "left": null,
-          "right": null
-        }
+        [
+          -3
+        ]
       ],
       "expected": -3
     },
     {
       "input": [
-        {
-          "val": 2,
-          "left": {
-            "val": -1,
-            "left": null,
-            "right": null
-          },
-          "right": null
-        }
+        [
+          2,
+          -1
+        ]
       ],
       "expected": 2
     },
     {
       "input": [
-        {
-          "val": 5,
-          "left": {
-            "val": 4,
-            "left": {
-              "val": 11,
-              "left": {
-                "val": 7,
-                "left": null,
-                "right": null
-              },
-              "right": {
-                "val": 2,
-                "left": null,
-                "right": null
-              }
-            },
-            "right": null
-          },
-          "right": {
-            "val": 8,
-            "left": {
-              "val": 13,
-              "left": null,
-              "right": null
-            },
-            "right": {
-              "val": 4,
-              "left": null,
-              "right": {
-                "val": 1,
-                "left": null,
-                "right": null
-              }
-            }
-          }
-        }
+        [
+          5,
+          4,
+          8,
+          11,
+          null,
+          13,
+          4,
+          7,
+          2,
+          null,
+          null,
+          null,
+          1
+        ]
       ],
       "expected": 48
+    },
+    {
+      "input": [
+        [
+          -1,
+          -2,
+          -3
+        ]
+      ],
+      "expected": -1
     }
   ]
 }

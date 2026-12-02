@@ -1,0 +1,173 @@
+{
+  "id": "merge-triplets",
+  "title": "Merge Triplets to Form Target Triplet",
+  "difficulty": "Medium",
+  "topic": "greedy",
+  "order": 6,
+  "core": true,
+  "functionName": "merge_triplets",
+  "params": [
+    "triplets",
+    "target"
+  ],
+  "description": "A **triplet** is an array of three integers. You are given a 2D integer array `triplets`, where `triplets[i] = [ai, bi, ci]`, and an integer array `target = [x, y, z]` describing the triplet you want to obtain.\n\nTo obtain `target`, you may apply this operation any number of times (possibly zero): choose two indices `i` and `j` (`i != j`) and **update** `triplets[j]` to `[max(ai, aj), max(bi, bj), max(ci, cj)]`.\n\nReturn `true` if it is possible to obtain the `target` triplet as an **element** of `triplets`, or `false` otherwise.",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "Merge [2,5,3] with [1,7,5]: [max(2,1), max(5,7), max(3,5)] = [2,7,5], the target."
+    },
+    {
+      "test": 1,
+      "explanation": "Every triplet has a 3 in the middle, which can never shrink to the 2 that target needs."
+    }
+  ],
+  "constraints": [
+    "`1 <= triplets.length <= 10^5`",
+    "`triplets[i].length == target.length == 3`",
+    "`1 <= ai, bi, ci, x, y, z <= 1000`"
+  ],
+  "pattern": "Ignore any triplet with a value above the target; check the rest can supply each target value.",
+  "starterCode": {
+    "python": "def merge_triplets(triplets, target):\n    pass\n",
+    "javascript": "function mergeTriplets(triplets, target) {\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        [
+          [
+            2,
+            5,
+            3
+          ],
+          [
+            1,
+            8,
+            4
+          ],
+          [
+            1,
+            7,
+            5
+          ]
+        ],
+        [
+          2,
+          7,
+          5
+        ]
+      ],
+      "expected": true
+    },
+    {
+      "input": [
+        [
+          [
+            3,
+            4,
+            5
+          ],
+          [
+            4,
+            5,
+            6
+          ]
+        ],
+        [
+          3,
+          2,
+          5
+        ]
+      ],
+      "expected": false
+    },
+    {
+      "input": [
+        [
+          [
+            2,
+            5,
+            3
+          ],
+          [
+            2,
+            3,
+            4
+          ],
+          [
+            1,
+            2,
+            5
+          ],
+          [
+            5,
+            2,
+            3
+          ]
+        ],
+        [
+          5,
+          5,
+          5
+        ]
+      ],
+      "expected": true
+    },
+    {
+      "input": [
+        [
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "expected": true
+    },
+    {
+      "input": [
+        [
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          1,
+          2,
+          4
+        ]
+      ],
+      "expected": false
+    },
+    {
+      "input": [
+        [
+          [
+            1,
+            3,
+            1
+          ],
+          [
+            1,
+            1,
+            5
+          ]
+        ],
+        [
+          1,
+          3,
+          5
+        ]
+      ],
+      "expected": true
+    }
+  ]
+}

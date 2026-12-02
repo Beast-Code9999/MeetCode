@@ -10,7 +10,8 @@
     "test": "vitest run",
     "gen:problems": "node scripts/gen-problems-sql.ts",
     "gen:sfx": "node scripts/gen-sfx.ts",
-    "seed": "node scripts/seed.ts"
+    "seed": "node scripts/seed.ts",
+    "verify:problems": "python3 scripts/verify-problems.py"
   },
   "repository": {
     "type": "git",

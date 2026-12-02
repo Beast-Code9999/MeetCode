@@ -1,132 +1,108 @@
 {
   "id": "validate-bst",
-  "title": "Validate BST",
+  "title": "Validate Binary Search Tree",
   "difficulty": "Medium",
   "topic": "trees",
-  "description": "Is this a valid binary search tree (left subtree < node < right subtree, recursively, strictly)?\n\nTrees are plain objects: `{\"val\": 1, \"left\": <node or null>, \"right\": <node or null>}` (a `dict` in Python), and an empty tree is `null`/`None`.",
+  "order": 13,
+  "core": true,
   "functionName": "is_valid_bst",
+  "params": [
+    "root"
+  ],
+  "description": "Given the `root` of a binary tree, determine if it is a valid **binary search tree (BST)**:\n\n- The left subtree of a node contains only nodes with values **strictly less** than the node's value.\n- The right subtree of a node contains only nodes with values **strictly greater** than the node's value.\n- Both the left and right subtrees must also be binary search trees.\n\nIn the examples, a tree is written in **level order** (row by row, left to right), with `null` for a missing child, exactly like LeetCode.",
+  "examples": [
+    {
+      "test": 0
+    },
+    {
+      "test": 1,
+      "explanation": "The root is 5 but its right child is 4."
+    },
+    {
+      "test": 3,
+      "explanation": "The 3 sits in the right subtree of 5, so it would have to be greater than 5."
+    }
+  ],
+  "constraints": [
+    "The number of nodes is in the range `[0, 10^4]`.",
+    "`-2^31 <= Node.val <= 2^31 - 1`"
+  ],
+  "pattern": "DFS passing down the allowed (low, high) range for each node.",
+  "spec": {
+    "args": [
+      "tree"
+    ]
+  },
   "starterCode": {
-    "python": "def is_valid_bst(root):\n    pass\n",
-    "javascript": "function isValidBst(root) {\n}\n"
+    "python": "# TreeNode is already defined for you:\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\ndef is_valid_bst(root):\n    pass\n",
+    "javascript": "/**\n * TreeNode is already defined for you:\n * class TreeNode { constructor(val = 0, left = null, right = null) { this.val = val; this.left = left; this.right = right } }\n */\nfunction isValidBst(root) {\n}\n"
   },
   "tests": [
     {
       "input": [
-        {
-          "val": 2,
-          "left": {
-            "val": 1,
-            "left": null,
-            "right": null
-          },
-          "right": {
-            "val": 3,
-            "left": null,
-            "right": null
-          }
-        }
+        [
+          2,
+          1,
+          3
+        ]
       ],
       "expected": true
     },
     {
       "input": [
-        {
-          "val": 5,
-          "left": {
-            "val": 1,
-            "left": null,
-            "right": null
-          },
-          "right": {
-            "val": 4,
-            "left": {
-              "val": 3,
-              "left": null,
-              "right": null
-            },
-            "right": {
-              "val": 6,
-              "left": null,
-              "right": null
-            }
-          }
-        }
+        [
+          5,
+          1,
+          4,
+          null,
+          null,
+          3,
+          6
+        ]
       ],
       "expected": false
     },
     {
       "input": [
-        null
+        []
       ],
       "expected": true
     },
     {
       "input": [
-        {
-          "val": 5,
-          "left": {
-            "val": 4,
-            "left": null,
-            "right": null
-          },
-          "right": {
-            "val": 6,
-            "left": {
-              "val": 3,
-              "left": null,
-              "right": null
-            },
-            "right": {
-              "val": 7,
-              "left": null,
-              "right": null
-            }
-          }
-        }
+        [
+          5,
+          4,
+          6,
+          null,
+          null,
+          3,
+          7
+        ]
       ],
       "expected": false
     },
     {
       "input": [
-        {
-          "val": 2,
-          "left": {
-            "val": 2,
-            "left": null,
-            "right": null
-          },
-          "right": {
-            "val": 2,
-            "left": null,
-            "right": null
-          }
-        }
+        [
+          2,
+          2,
+          2
+        ]
       ],
       "expected": false
     },
     {
       "input": [
-        {
-          "val": 10,
-          "left": {
-            "val": 5,
-            "left": null,
-            "right": null
-          },
-          "right": {
-            "val": 15,
-            "left": {
-              "val": 11,
-              "left": null,
-              "right": null
-            },
-            "right": {
-              "val": 20,
-              "left": null,
-              "right": null
-            }
-          }
-        }
+        [
+          10,
+          5,
+          15,
+          null,
+          null,
+          11,
+          20
+        ]
       ],
       "expected": true
     }

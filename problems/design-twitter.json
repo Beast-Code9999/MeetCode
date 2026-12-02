@@ -1,0 +1,292 @@
+{
+  "id": "design-twitter",
+  "title": "Design Twitter",
+  "difficulty": "Medium",
+  "topic": "heap",
+  "order": 6,
+  "core": true,
+  "functionName": "Twitter",
+  "params": [
+    "ops",
+    "args"
+  ],
+  "description": "Design a simplified version of Twitter where users can post tweets, follow and unfollow each other, and see the **10 most recent tweets** in their news feed.\n\nImplement the `Twitter` class:\n\n- `Twitter()` initialises your twitter object.\n- `postTweet(userId, tweetId)` composes a new tweet with ID `tweetId` by the user `userId`. Each call uses a unique `tweetId`.\n- `getNewsFeed(userId)` returns the IDs of the **10 most recent** tweets in the user's news feed: tweets posted by the user themself or by users they follow. Order them **from most recent to least recent**.\n- `follow(followerId, followeeId)` makes `followerId` start following `followeeId`.\n- `unfollow(followerId, followeeId)` makes `followerId` stop following `followeeId`.\n\n**How the judge runs it:** a list of method calls and a list of their arguments, starting with the constructor; each call's return value is collected (`null` when nothing is returned).",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "User 1 posts 5; follows user 2, who posts 6; user 1's feed is [6, 5]. After unfollowing, it is [5]."
+    }
+  ],
+  "constraints": [
+    "`1 <= userId, followerId, followeeId <= 500`",
+    "`0 <= tweetId <= 10^4`",
+    "All tweet IDs are unique.",
+    "At most `3 * 10^4` calls in total.",
+    "A user never follows themself."
+  ],
+  "pattern": "Each user keeps a list of (time, tweetId); merge the newest from the user and their followees with a heap.",
+  "spec": {
+    "kind": "design"
+  },
+  "starterCode": {
+    "python": "class Twitter:\n    def __init__(self):\n        pass\n\n    def postTweet(self, userId, tweetId):\n        pass\n\n    def getNewsFeed(self, userId):\n        pass\n\n    def follow(self, followerId, followeeId):\n        pass\n\n    def unfollow(self, followerId, followeeId):\n        pass\n",
+    "javascript": "class Twitter {\n  constructor() {\n  }\n\n  postTweet(userId, tweetId) {\n  }\n\n  getNewsFeed(userId) {\n  }\n\n  follow(followerId, followeeId) {\n  }\n\n  unfollow(followerId, followeeId) {\n  }\n}\n"
+  },
+  "tests": [
+    {
+      "input": [
+        [
+          "Twitter",
+          "postTweet",
+          "getNewsFeed",
+          "follow",
+          "postTweet",
+          "getNewsFeed",
+          "unfollow",
+          "getNewsFeed"
+        ],
+        [
+          [],
+          [
+            1,
+            5
+          ],
+          [
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1
+          ]
+        ]
+      ],
+      "expected": [
+        null,
+        null,
+        [
+          5
+        ],
+        null,
+        null,
+        [
+          6,
+          5
+        ],
+        null,
+        [
+          5
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          "Twitter",
+          "postTweet",
+          "postTweet",
+          "postTweet",
+          "postTweet",
+          "postTweet",
+          "postTweet",
+          "postTweet",
+          "postTweet",
+          "postTweet",
+          "postTweet",
+          "postTweet",
+          "getNewsFeed"
+        ],
+        [
+          [],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            1,
+            9
+          ],
+          [
+            1,
+            10
+          ],
+          [
+            1,
+            11
+          ],
+          [
+            1
+          ]
+        ]
+      ],
+      "expected": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        [
+          11,
+          10,
+          9,
+          8,
+          7,
+          6,
+          5,
+          4,
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          "Twitter",
+          "postTweet",
+          "postTweet",
+          "follow",
+          "follow",
+          "getNewsFeed",
+          "getNewsFeed"
+        ],
+        [
+          [],
+          [
+            2,
+            20
+          ],
+          [
+            3,
+            30
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ]
+      ],
+      "expected": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        [
+          30,
+          20
+        ],
+        [
+          20
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          "Twitter",
+          "getNewsFeed",
+          "unfollow",
+          "postTweet",
+          "follow",
+          "follow",
+          "getNewsFeed"
+        ],
+        [
+          [],
+          [
+            7
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            1
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            7
+          ]
+        ]
+      ],
+      "expected": [
+        null,
+        [],
+        null,
+        null,
+        null,
+        null,
+        [
+          1
+        ]
+      ]
+    }
+  ]
+}

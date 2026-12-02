@@ -1,98 +1,117 @@
 {
   "id": "kth-smallest-bst",
-  "title": "Kth Smallest in a BST",
+  "title": "Kth Smallest Element in a BST",
   "difficulty": "Medium",
   "topic": "trees",
-  "description": "Return the `k`-th smallest value (1-indexed) in a binary search tree.\n\nTrees are plain objects: `{\"val\": 1, \"left\": <node or null>, \"right\": <node or null>}` (a `dict` in Python). An empty tree is `null`/`None`.",
+  "order": 14,
+  "core": true,
   "functionName": "kth_smallest",
+  "params": [
+    "root",
+    "k"
+  ],
+  "description": "Given the `root` of a binary search tree and an integer `k`, return the `k`-th smallest value (**1-indexed**) of all the values of the nodes in the tree.\n\nIn the examples, a tree is written in **level order** (row by row, left to right), with `null` for a missing child, exactly like LeetCode.",
+  "examples": [
+    {
+      "test": 0,
+      "explanation": "The values in sorted order are 1, 2, 3, 4; the 1st smallest is 1."
+    },
+    {
+      "test": 1
+    }
+  ],
+  "constraints": [
+    "The number of nodes is `n`.",
+    "`1 <= k <= n <= 10^4`",
+    "`0 <= Node.val <= 10^4`"
+  ],
+  "followUp": "If the BST is modified often (inserts and deletes) and you need the k-th smallest frequently, how would you optimise?",
+  "pattern": "In-order traversal visits a BST in sorted order; stop at the k-th node.",
+  "spec": {
+    "args": [
+      "tree"
+    ]
+  },
   "starterCode": {
-    "python": "def kth_smallest(root, k):\n    pass\n",
-    "javascript": "function kthSmallest(root, k) {\n}\n"
+    "python": "# TreeNode is already defined for you:\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\ndef kth_smallest(root, k):\n    pass\n",
+    "javascript": "/**\n * TreeNode is already defined for you:\n * class TreeNode { constructor(val = 0, left = null, right = null) { this.val = val; this.left = left; this.right = right } }\n */\nfunction kthSmallest(root, k) {\n}\n"
   },
   "tests": [
     {
       "input": [
-        {
-          "val": 3,
-          "left": {
-            "val": 1,
-            "left": null,
-            "right": {
-              "val": 2,
-              "left": null,
-              "right": null
-            }
-          },
-          "right": {
-            "val": 4,
-            "left": null,
-            "right": null
-          }
-        },
+        [
+          3,
+          1,
+          4,
+          null,
+          2
+        ],
         1
       ],
       "expected": 1
     },
     {
       "input": [
-        {
-          "val": 5,
-          "left": {
-            "val": 3,
-            "left": {
-              "val": 2,
-              "left": {
-                "val": 1,
-                "left": null,
-                "right": null
-              },
-              "right": null
-            },
-            "right": {
-              "val": 4,
-              "left": null,
-              "right": null
-            }
-          },
-          "right": {
-            "val": 6,
-            "left": null,
-            "right": null
-          }
-        },
+        [
+          5,
+          3,
+          6,
+          2,
+          4,
+          null,
+          null,
+          1
+        ],
         3
       ],
       "expected": 3
     },
     {
       "input": [
-        {
-          "val": 2,
-          "left": {
-            "val": 1,
-            "left": null,
-            "right": null
-          },
-          "right": {
-            "val": 3,
-            "left": null,
-            "right": null
-          }
-        },
+        [
+          2,
+          1,
+          3
+        ],
         3
       ],
       "expected": 3
     },
     {
       "input": [
-        {
-          "val": 1,
-          "left": null,
-          "right": null
-        },
+        [
+          1
+        ],
         1
       ],
       "expected": 1
+    },
+    {
+      "input": [
+        [
+          5,
+          3,
+          6,
+          2,
+          4,
+          null,
+          null,
+          1
+        ],
+        6
+      ],
+      "expected": 6
+    },
+    {
+      "input": [
+        [
+          2,
+          1,
+          3
+        ],
+        2
+      ],
+      "expected": 2
     }
   ]
 }
