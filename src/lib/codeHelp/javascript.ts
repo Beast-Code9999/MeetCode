@@ -1,0 +1,81 @@
+// SPEC §29 Code hints for JavaScript. Monaco already completes JS (VS Code's engine); these entries add
+// plain-English notes, Big-O and gotchas on hover, and fill the Reference panel.
+import { entry, type RefEntry } from './types'
+
+const A = 'Array', S = 'String', M = 'Map', ST = 'Set', G = 'global'
+
+export const JS_REF: RefEntry[] = [
+  // ── Array
+  entry(A, 'push(...items)', 'Adds to the END. Returns the new length.', { cost: 'O(1) amortised', ex: 'stack.push(x)', tags: ['append', 'add', 'stack'] }),
+  entry(A, 'pop()', 'Removes and returns the LAST item (undefined if empty).', { cost: 'O(1)', ex: 'const top = stack.pop()', tags: ['remove', 'stack'] }),
+  entry(A, 'shift()', 'Removes and returns the FIRST item.', { cost: 'O(n)', ex: 'const first = queue.shift()', warn: 'O(n): every item moves. For a big BFS queue, keep a head index instead: q[head++].', tags: ['queue', 'front'] }),
+  entry(A, 'unshift(...items)', 'Adds to the FRONT.', { cost: 'O(n)', warn: 'O(n): every item moves.' }),
+  entry(A, 'slice(start, end)', 'A shallow copy of part of the array (end excluded). Negative indexes count from the end.', { cost: 'O(k)', ex: 'arr.slice(1, 3)\narr.slice()   // copy\narr.slice(-1) // [last]', tags: ['copy', 'subarray'] }),
+  entry(A, 'splice(start, deleteCount, ...items)', 'Removes and/or inserts items IN PLACE. Returns the removed items.', { cost: 'O(n)', ex: 'arr.splice(i, 1)  // remove index i', warn: 'Mutates the array (slice does not).' }),
+  entry(A, 'sort(compareFn)', 'Sorts IN PLACE and returns the same array.', { cost: 'O(n log n)', ex: 'nums.sort((a, b) => a - b)\nintervals.sort((a, b) => a[0] - b[0])', warn: 'Without a compare function it sorts as STRINGS: [10, 9, 1].sort() gives [1, 10, 9].', tags: ['order', 'compare'] }),
+  entry(A, 'reverse()', 'Reverses IN PLACE.', { cost: 'O(n)', ex: '[...arr].reverse()  // copy first to keep arr' }),
+  entry(A, 'map(fn)', 'A NEW array with fn applied to every item.', { cost: 'O(n)', ex: 'nums.map((x) => x * x)', tags: ['transform'] }),
+  entry(A, 'filter(fn)', 'A NEW array with only the items where fn is truthy.', { cost: 'O(n)', ex: 'nums.filter((x) => x > 0)', tags: ['keep'] }),
+  entry(A, 'reduce(fn, initial)', 'Folds the array into one value.', { cost: 'O(n)', ex: 'nums.reduce((s, x) => s + x, 0)', warn: 'Always pass an initial value, or empty arrays throw.', tags: ['sum', 'fold'] }),
+  entry(A, 'forEach(fn)', 'Runs fn for every item (returns nothing).', { cost: 'O(n)', warn: 'You cannot break out of forEach; use a for…of loop instead.' }),
+  entry(A, 'indexOf(x)', 'Index of the first x, or -1.', { cost: 'O(n)', ex: 'arr.indexOf(7)', tags: ['find', 'search'] }),
+  entry(A, 'includes(x)', 'True if x is in the array.', { cost: 'O(n)', warn: 'O(n): use a Set for fast lookups.', tags: ['contains'] }),
+  entry(A, 'find(fn) / findIndex(fn)', 'The first item (or its index) where fn is truthy.', { cost: 'O(n)', ex: 'arr.findIndex((x) => x > 3)' }, 'find'),
+  entry(A, 'some(fn) / every(fn)', 'True if any / all items pass the test.', { cost: 'O(n)' }, 'some'),
+  entry(A, 'join(sep = ",")', 'Glues items into a string.', { cost: 'O(n)', ex: "chars.join('')", tags: ['string'] }),
+  entry(A, 'concat(...arrays)', 'A NEW array with the others appended.', { cost: 'O(n + m)' }),
+  entry(A, 'fill(value, start, end)', 'Fills IN PLACE with one value.', { cost: 'O(n)', ex: 'new Array(n).fill(0)', warn: 'new Array(r).fill([]) shares ONE inner array. Use Array.from({ length: r }, () => []).', tags: ['init'] }),
+  entry(A, 'Array.from(iterable, mapFn)', 'Builds an array (from a Set, a string, or { length: n }).', { cost: 'O(n)', ex: 'Array.from({ length: rows }, () => new Array(cols).fill(0))\nArray.from(set)', tags: ['grid', '2d', 'matrix', 'init'] }, 'from'),
+  entry(A, 'at(i)', 'The item at i; negative i counts from the end.', { cost: 'O(1)', ex: 'arr.at(-1)  // last item', tags: ['last'] }),
+  entry(A, 'flat(depth = 1)', 'Flattens nested arrays.', { cost: 'O(n)' }),
+  entry(A, 'length', 'Number of items.', { cost: 'O(1)', tags: ['size'] }),
+
+  // ── String
+  entry(S, 'split(sep)', 'Splits into an array of strings.', { cost: 'O(n)', ex: "'a b'.split(' ')\n[...s]  // characters", tags: ['words', 'chars'] }),
+  entry(S, 'slice(start, end)', 'A substring (end excluded). Negative indexes count from the end.', { cost: 'O(k)', ex: 's.slice(1, 3)', tags: ['substring'] }),
+  entry(S, 'substring(start, end)', 'Like slice but no negative indexes.', { cost: 'O(k)' }),
+  entry(S, 'charAt(i) / s[i]', 'The character at i.', { cost: 'O(1)' }, 'charAt'),
+  entry(S, 'charCodeAt(i)', 'The character code at i (like Python ord).', { cost: 'O(1)', ex: "s.charCodeAt(i) - 97  // 'a' → 0", tags: ['ord', 'ascii'] }),
+  entry(S, 'String.fromCharCode(code)', 'The character for a code (like Python chr).', { cost: 'O(1)', ex: 'String.fromCharCode(97)  // "a"', tags: ['chr', 'ascii'] }, 'fromCharCode'),
+  entry(S, 'indexOf(sub, from)', 'Index of sub, or -1.', { cost: 'O(n·m)', tags: ['find', 'search'] }),
+  entry(S, 'includes(sub)', 'True if the string contains sub.', { cost: 'O(n·m)', tags: ['contains'] }),
+  entry(S, 'startsWith(p) / endsWith(s)', 'Prefix / suffix test.', { cost: 'O(k)' }, 'startsWith'),
+  entry(S, 'toLowerCase() / toUpperCase()', 'Case-converted copy.', { cost: 'O(n)' }, 'toLowerCase'),
+  entry(S, 'trim()', 'Removes whitespace from both ends.', { cost: 'O(n)' }),
+  entry(S, 'repeat(n)', 'The string repeated n times.', { cost: 'O(n·len)', ex: "'ab'.repeat(3)  // 'ababab'" }),
+  entry(S, 'replaceAll(a, b)', 'Replaces every a with b.', { cost: 'O(n)' }),
+  entry(S, 'padStart(len, ch)', 'Pads on the left to a length.', { ex: "'5'.padStart(3, '0')  // '005'" }),
+  entry(S, 'length', 'Number of characters.', { cost: 'O(1)' }),
+
+  // ── Map / Set
+  entry(M, 'new Map()', 'A hash map with ANY keys, keeping insertion order. Prefer it over plain objects for counting.', { cost: 'O(1) get/set', ex: 'const count = new Map()\ncount.set(c, (count.get(c) ?? 0) + 1)', tags: ['dict', 'hash', 'frequency'] }, 'Map'),
+  entry(M, 'get(key)', 'The value, or undefined.', { cost: 'O(1)', ex: 'm.get(k) ?? 0' }),
+  entry(M, 'set(key, value)', 'Stores a value (returns the map, so calls can chain).', { cost: 'O(1)' }),
+  entry(M, 'has(key)', 'True if the key exists.', { cost: 'O(1)', tags: ['contains'] }),
+  entry(M, 'delete(key)', 'Removes a key.', { cost: 'O(1)' }),
+  entry(M, 'size', 'Number of entries.', { cost: 'O(1)' }),
+  entry(M, 'keys() / values() / entries()', 'Iterators in insertion order.', { ex: 'for (const [k, v] of m) { }\nm.keys().next().value  // oldest key (LRU!)', tags: ['loop', 'lru'] }, 'entries'),
+  entry(ST, 'new Set(iterable)', 'Unique values with O(1) membership.', { cost: 'O(n)', ex: 'const seen = new Set()\nnew Set(nums).size  // count distinct', tags: ['unique', 'dedupe'] }, 'Set'),
+  entry(ST, 'add(x)', 'Adds x.', { cost: 'O(1)' }),
+  entry(ST, 'has(x)', 'True if x is in the set.', { cost: 'O(1)', tags: ['contains'] }),
+  entry(ST, 'delete(x)', 'Removes x.', { cost: 'O(1)' }),
+  entry(ST, 'size', 'Number of items.', { cost: 'O(1)' }),
+
+  // ── Math / Number / Object / globals
+  entry('Math', 'Math.max(...nums) / Math.min(...nums)', 'Largest / smallest of the arguments.', { cost: 'O(n)', ex: 'Math.max(best, cur)\nMath.max(...arr)', warn: 'Spreading a huge array (~100k+) can overflow the stack; loop instead.' }, 'max'),
+  entry('Math', 'Math.floor(x) / Math.ceil(x) / Math.trunc(x)', 'Round down / up / toward zero.', { ex: 'Math.floor((lo + hi) / 2)\nMath.trunc(-7 / 2)  // -3', tags: ['round', 'divide'] }, 'floor'),
+  entry('Math', 'Math.abs(x)', 'Absolute value.', { cost: 'O(1)' }, 'abs'),
+  entry('Math', 'Math.sqrt(x) / x ** y', 'Square root / power.', {}, 'sqrt'),
+  entry('Number', 'Infinity / -Infinity', 'Handy starting values for min/max.', { ex: 'let best = Infinity' }, 'Infinity'),
+  entry('Number', 'Number.MAX_SAFE_INTEGER', 'Largest exact integer (2^53 - 1). Beyond it, use BigInt.', {}, 'MAX_SAFE_INTEGER'),
+  entry('Object', 'Object.keys(o) / Object.values(o) / Object.entries(o)', 'Arrays of a plain object\'s keys / values / pairs.', { cost: 'O(n)' }, 'keys'),
+  entry(G, 'parseInt(s, radix)', 'Parses an integer from a string.', { ex: "parseInt('42', 10)\nparseInt('101', 2)  // 5" }, 'parseInt'),
+  entry(G, 'String(x) / Number(x)', 'Converts to a string / number.', {}, 'String'),
+  entry(G, 'JSON.stringify(x)', 'Turns a value into a string; handy as a Map/Set key for arrays.', { ex: 'seen.add(JSON.stringify([r, c]))  // or `${r},${c}`', tags: ['key', 'hash'] }, 'stringify'),
+  entry(G, 'console.log(...values)', 'Prints to the console under your test results.', { tags: ['debug'] }, 'log'),
+  entry('syntax', '[...a]  {...o}  (spread)', 'Copies or expands arrays and objects.', { ex: 'const copy = [...arr]\nMath.max(...arr)' }, 'spread'),
+  entry('syntax', 'const [a, b] = pair  (destructuring)', 'Pulls values out of arrays or objects; also swaps.', { ex: '[a[i], a[j]] = [a[j], a[i]]' }, 'destructure'),
+  entry('syntax', '(x) => x * 2  (arrow functions)', 'Short function syntax, great for sort/map/filter callbacks.', {}, 'arrow'),
+  entry('syntax', '`${a}-${b}`  (template strings)', 'Builds strings with values inside; a cheap key for 2-D coordinates.', { ex: 'seen.add(`${r},${c}`)' }, 'template'),
+  entry('syntax', 'a ?? b  ·  a?.b', 'Default when null/undefined · safe property access.', { ex: '(count.get(c) ?? 0) + 1\nnode?.left' }, 'nullish'),
+]

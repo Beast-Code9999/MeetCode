@@ -15,7 +15,7 @@ export function greeting(name: string, now = new Date()): string {
 }
 
 export const QUIPS = {
-  idle: ['Snap snap. 🐊', 'Fair dinkum, that\'s a nice editor.', 'Write it, run it, chomp it.', 'Too easy… probably.', 'She\'ll be right.'],
+  idle: ['Snap snap. 🐊', 'Fair dinkum, that\'s a nice editor.', 'Write it, run it, chomp it.', 'Too easy… probably.', 'She\'ll be right.', 'Forgot a method? Type a dot after the variable. 💡', 'Hover over len, sorted or any built-in for a quick explainer.', 'Stuck on syntax? 📖 Reference is above the editor.', 'Ctrl+Space shows built-ins, with Big-O!'],
   running: ['Crunching…', 'Chewing on it…', 'Hmm, let me taste this…', 'Running the gauntlet…'],
   pass: ['CHOMPED! Too easy!', 'Crikey, that\'s clean!', 'Bonzer solve, mate!', 'You beauty! 🐊', 'Ripper of a solution!'],
   fail: ['Strewth, not quite.', 'No worries, have another crack.', 'Close, but no barra.', 'Croc tears… try again.', 'Bit of a stinker. Keep going!'],

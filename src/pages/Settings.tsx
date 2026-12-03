@@ -17,6 +17,7 @@ import { PixelButton, PixelCard, SpeechBubble } from '../components/pixel/kit'
 import { input } from '../components/styles'
 import { LeaveGuestModal } from '../components/LeaveGuestModal'
 import { SkySettings, ThemePicker } from '../components/ThemePicker'
+import { CodeHintSettings } from '../components/CodeHintSettings'
 
 const OTHER_SLOTS = (Object.keys(SLOT_LABEL) as CosmeticType[]).filter((s) => s !== 'croc_hat')
 
@@ -188,6 +189,10 @@ export default function Settings() {
                 )
               })}
             </div>
+          </PixelCard>
+
+          <PixelCard title="Code hints" icon="book">
+            <CodeHintSettings />
           </PixelCard>
 
           <PixelCard title="Fun & games" icon="skull">

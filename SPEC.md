@@ -892,3 +892,38 @@ Locked levels show the Bug as a shadow.
 
 **Phase 11: Quest worlds**, everything in §28. ✅ Done when: the home page is the quest map, solving a level and
 returning plays the squash-and-march sequence, and beating a boss opens the next worlds.
+
+## 29. Code hints & the 📖 Reference 💡 (added 2026-12-03)
+Help with the *language*, never the *solution*. Like VS Code, but tuned for interview prep.
+
+**What players get**
+- **Type `.` after a variable** and a list of that type's methods appears. Each method shows its signature and Big-O, and the docs include an example and a gotcha.
+  - **Python types are guessed lightly** from type hints, assignments (`seen = {}`, `q = deque()`), method return values (`s.split()` → list), loop variables, and the problem's own inputs (`nums` is a list in Two Sum).
+  - **When the type is unknown,** methods of every common container are offered, labelled by type.
+  - **`TreeNode`/`ListNode`** suggest `val`/`left`/`right`/`next`.
+- **Hover a built-in or method** (`len`, `sorted`, `heappush`, `Counter`…) to see what it does, Big-O, an example and the common gotcha.
+- **Inside `(`,** parameter hints show the parameters, with the current one highlighted.
+- **JavaScript** keeps Monaco's own TypeScript engine, limited to the ES2022 library (no DOM noise), with `ListNode`/`TreeNode`/`Node` declared. Hovers add a "🐊 MeetCode notes" card (e.g. `sort()` without a comparator sorts as strings).
+- **📖 Reference** is a toolbar button that opens a searchable side drawer. Searching by purpose ("frequency" → `Counter`, "queue" → `deque`) works through tags. It has group chips, expandable cards, and a mode switch.
+
+**Not cheating:** the hints never complete code beyond one identifier. There are no snippets, no AI and no pattern hints. All data is static (`src/lib/codeHelp/python.ts`, `javascript.ts`).
+
+**Not in your face: modes** (per device, `localStorage meetcode:code-hints`, also in Settings → Code hints):
+| Mode | Behaviour |
+|---|---|
+| Gentle (default) | suggestions only after `.` or Ctrl+Space; hover docs; parameter hints |
+| Full | suggestions as you type (VS Code feel) |
+| Off | nothing pops up; 📖 Reference stays in the toolbar |
+
+**Discoverable, not hidden:**
+- On the first visit to the editor, Chomp shows a callout ("New: code hints!") with *Show me*, which opens the Reference. It is shown once (`meetcode:code-hints-intro`).
+- A NEW badge sits on 📖 until the player has seen the callout.
+- A one-line tip strip sits under the editor.
+- Chomp's idle quips include hint tips.
+
+**Files:**
+- `src/lib/codeHelp/` (`types`, `python`, `javascript`, `engine` + `engine.test.ts`, `prefs`, `monaco`)
+- `src/components/CodeReference.tsx`, `CodeHintSettings.tsx`
+- wired up in `CodeEditor.tsx`
+
+**Coverage test:** every built-in and method used in `problems/solutions/*.py` must have a reference entry.
