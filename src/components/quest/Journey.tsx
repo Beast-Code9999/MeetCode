@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import confetti from 'canvas-confetti'
 import type { SideProgress } from '../../hooks/useSideQuests'
@@ -9,7 +9,7 @@ import type { SideQuest } from '../../lib/problems'
 import { currentLevel, currentWorld, worldOf, worldStates, type WorldState } from '../../lib/questMap'
 import { play } from '../../lib/sfx'
 import { Arcade, Chip, PixelButton } from '../pixel/kit'
-import { WorldSection, type Fx, type PlayerState } from './WorldSection'
+import { WorldSection, type Fx, type Pin, type PlayerState, type Visitor } from './WorldSection'
 import { WorldStrip } from './WorldStrip'
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
@@ -29,10 +29,18 @@ interface Props {
   look: CrocLook
   side: SideProgress
   onClaim: (q: SideQuest) => Promise<string | null>
+  /** SPEC §30 read-only: someone else's map */
+  visitor?: Visitor
+  /** critters standing on the map (friends, or your ghost), by world id */
+  pins?: (Pin & { world: string })[]
+  /** shown above the world strip, inside the same sticky bar (the visitor banner) */
+  header?: React.ReactNode
 }
 
+const NO_PINS: (Pin & { world: string })[] = []
+
 /** SPEC §28.3 The whole quest journey: 18 worlds stacked vertically, Duolingo-style. */
-export function Journey({ worlds, displaySolved, queue, onShown, victoryId, look, side, onClaim }: Props) {
+export function Journey({ worlds, displaySolved, queue, onShown, victoryId, look, side, onClaim, visitor, pins = NO_PINS, header }: Props) {
   const reduce = useReducedMotion()
   const box = useRef<HTMLDivElement>(null)
   const [W, setW] = useState(900)
@@ -156,17 +164,23 @@ export function Journey({ worlds, displaySolved, queue, onShown, victoryId, look
   }, [active]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const busy = !!active
+  const pinsBy = useMemo(() => {
+    const m = new Map<string, Pin[]>()
+    for (const p of pins) (m.get(p.world) ?? m.set(p.world, []).get(p.world)!).push(p)
+    return m
+  }, [pins])
   const playerState = (w: WorldState): PlayerState | null =>
     player.world === w.quest.id ? { at: player.at, attack, warp: warp && !override } : null
 
   return (
     <div ref={box} className="relative space-y-5">
       <div className="sticky top-14 z-40 -mx-1 rounded-2xl bg-zinc-950/85 px-1 backdrop-blur-sm">
+        {header}
         <WorldStrip worlds={worlds} selected={inView} onSelect={(id) => scrollToId(`world-${id}`, !reduce, 'start')} />
       </div>
       {worlds.map((w, i) => (
         <div key={w.quest.id}>
-          <WorldSection world={w} W={W} look={look} side={side} onClaim={onClaim} player={playerState(w)} fx={fx?.world === w.quest.id ? fx.fx : NO_FX} busy={busy} />
+          <WorldSection world={w} W={W} look={look} side={side} onClaim={onClaim} player={playerState(w)} fx={fx?.world === w.quest.id ? fx.fx : NO_FX} busy={busy} visitor={visitor} pins={pinsBy.get(w.quest.id)} />
           {i < worlds.length - 1 && (
             <div className="flex h-14 items-center justify-center" aria-hidden>
               <span className="h-full w-2 rounded-full" style={{ background: w.cleared ? 'repeating-linear-gradient(#ffd23f 0 10px, transparent 10px 18px)' : 'repeating-linear-gradient(var(--color-zinc-600) 0 10px, transparent 10px 18px)' }} />
@@ -176,7 +190,7 @@ export function Journey({ worlds, displaySolved, queue, onShown, victoryId, look
       ))}
       <button onClick={() => here && scrollToId(`lvl-${here.id}`, !reduce)} className="px-press fixed right-4 bottom-24 z-40 flex items-center gap-1 px-3 py-2 font-ui text-sm font-extrabold md:bottom-6"
         style={frame({ edge: '#6b4507', fill: '#ffc53d', light: '#ffe08a', dark: '#f5a623' }, 2, '#3a2604')}>
-        <span aria-hidden>📍</span><span className="text-[#2a1a02]">Me</span>
+        <span aria-hidden>📍</span><span className="text-[#2a1a02]">{visitor ? visitor.name : 'Me'}</span>
       </button>
 
       <AnimatePresence>

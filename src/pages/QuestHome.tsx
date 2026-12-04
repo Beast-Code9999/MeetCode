@@ -7,6 +7,8 @@ import { useDaily } from '../hooks/useDaily'
 import { useCrocLook } from '../hooks/useEquipped'
 import { useLeaderboard } from '../hooks/useLeaderboard'
 import { useSolves } from '../hooks/useSolves'
+import { useCosmetics } from '../hooks/useCtx'
+import { crocLook } from '../lib/cosmetics'
 import { bugName } from '../lib/bugs'
 import { shownHandle } from '../lib/guest'
 import { currentLevel, currentWorld, newlyCleared, QUEST_LEVEL_IDS, worldStates } from '../lib/questMap'
@@ -49,8 +51,9 @@ const write = (k: string, s: Set<string>) => {
 export default function QuestHome() {
   const { profile, isGuest } = useAuth()
   const look = useCrocLook(profile)
-  const solves = useSolves(profile?.mp)
   const { rows, loading } = useLeaderboard()
+  // refetch when anyone's MP moves (so mates walk along your map too), not just yours
+  const solves = useSolves(rows.reduce((s, r) => s + r.mp * 7 + r.solved, profile?.mp ?? 0))
   const daily = useDaily()
   const { push } = useToasts()
   const [params, setParams] = useSearchParams()
@@ -87,6 +90,23 @@ export default function QuestHome() {
       setParams(params, { replace: true })
     }
   }
+  // §30 friends on your map: each mate stands on the level they're up to (tap to visit their map)
+  const { byId: cosmetics } = useCosmetics()
+  const [showFriends, setShowFriends] = useState(() => read('meetcode:quest-friends') === null || read('meetcode:quest-friends')!.has('on'))
+  const toggleFriends = () => {
+    write('meetcode:quest-friends', new Set([showFriends ? 'off' : 'on']))
+    setShowFriends(!showFriends)
+  }
+  const friendPins = useMemo(() => {
+    if (!showFriends) return []
+    return rows
+      .filter((r) => r.id !== profile?.id && !r.is_guest)
+      .map((r) => {
+        const w = currentWorld(worldStates(solves.byUser.get(r.id) ?? new Set()))
+        const l = currentLevel(w)
+        return { id: r.id, username: r.username, look: crocLook(r, cosmetics), at: l?.index ?? 0, world: w.quest.id }
+      })
+  }, [showFriends, rows, profile?.id, solves.byUser, cosmetics])
   const sideQuests = useSideQuests()
   const onClaim = async (q: SideQuest) => {
     const res = await sideQuests.claim(q.id)
@@ -136,7 +156,8 @@ export default function QuestHome() {
                   )}
                   <p className="font-ui text-xs text-zinc-400">
                     {cw.quest.emoji} World {cw.index + 1} · {next?.boss ? `👑 ${cw.quest.bossName}` : next ? `🐛 ${bugName(next.id)}` : ''} ·{' '}
-                    <button onClick={() => setIntro(true)} className="text-amber-300 hover:underline">How do quests work?</button>
+                    <button onClick={() => setIntro(true)} className="text-amber-300 hover:underline">How do quests work?</button> ·{' '}
+                    <button onClick={toggleFriends} className="text-amber-300 hover:underline" aria-pressed={showFriends}>👥 {showFriends ? 'Hide' : 'Show'} mates on the map</button>
                   </p>
                   <div className="flex w-full items-center gap-2 md:w-72">
                     <span className="text-xl" title={r.label}>{r.emoji}</span>
@@ -147,7 +168,7 @@ export default function QuestHome() {
             )}
           </AnimatePresence>
 
-          <Journey worlds={worlds} displaySolved={displaySolved} queue={queue} onShown={onShown} victoryId={victoryId} look={look} side={sideQuests.progress} onClaim={onClaim} />
+          <Journey worlds={worlds} displaySolved={displaySolved} queue={queue} onShown={onShown} victoryId={victoryId} look={look} side={sideQuests.progress} onClaim={onClaim} pins={friendPins} />
         </div>
 
         <aside className="space-y-4 xl:sticky xl:top-16 xl:max-h-[calc(100vh-5rem)] xl:self-start xl:overflow-y-auto xl:pr-1">
@@ -163,6 +184,7 @@ export default function QuestHome() {
           </PixelCard>
           <PixelCard title="Leaderboard" icon="trophy" action={<Arcade className="text-[9px] text-croc-300">LIVE</Arcade>}>
             <MiniLeaderboard meId={profile.id} />
+            <Link to="/leaderboard?view=stats" className="mt-2 block text-center font-ui text-xs font-bold text-amber-300 hover:underline">📊 Race chart, awards & rivalries →</Link>
           </PixelCard>
           <PixelCard title="Today" icon="clock">
             <DailyCard daily={daily} solved={!!daily && solved.has(daily.problem_id)} />

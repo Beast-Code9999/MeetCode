@@ -9,12 +9,14 @@ import { useToasts } from '../hooks/useToasts'
 import { useNow } from '../hooks/useNow'
 import { badgeMeta, BADGES } from '../lib/badges'
 import { frame, PANEL_DARK } from '../lib/frame'
-import { QUESTS, problemTitle } from '../lib/problems'
+import { problemTitle } from '../lib/problems'
 import { tierFor, tierIndex, TIERS } from '../lib/ranking'
 import { TIER_HATS } from '../lib/sprites'
 import { supabase } from '../lib/supabase'
 import { PROFILE_COLUMNS, type Duel, type Profile as ProfileT } from '../lib/types'
 import { CommentThread } from '../components/CommentThread'
+import { JourneyCard } from '../components/quest/JourneyCard'
+import { useSolves } from '../hooks/useSolves'
 import { Heatmap } from '../components/Heatmap'
 import { MpChart } from '../components/MpChart'
 import { PlayerName } from '../components/PlayerName'
@@ -25,6 +27,8 @@ import { Critter, CritterAvatar } from '../components/pixel/Croc'
 import { Arcade, Chip, PixelButton, PixelCard, SpeechBubble } from '../components/pixel/kit'
 import { SwampScene } from '../components/pixel/SwampScene'
 import { Empty, Modal, Spinner } from '../components/ui'
+
+const NO_SOLVES = new Set<string>()
 
 interface H2H { a_wins: number; b_wins: number; draws: number; mp_gap: number; a_first: number; b_first: number }
 interface BadgeRow { badge: string; earned_at: string; pinned: boolean }
@@ -40,7 +44,6 @@ export default function Profile() {
   const [badges, setBadges] = useState<BadgeRow[]>([])
   const [events, setEvents] = useState<{ delta: number; reason: string; created_at: string }[]>([])
   const [medals, setMedals] = useState({ gold: 0, silver: 0, bronze: 0 })
-  const [quests, setQuests] = useState<Set<string>>(new Set())
   const [extras, setExtras] = useState<Extras | null>(null)
   const [h2hRival, setH2hRival] = useState<H2H | null>(null)
   const [h2hMe, setH2hMe] = useState<H2H | null>(null)
@@ -49,6 +52,8 @@ export default function Profile() {
   const [version, setVersion] = useState(0)
   const reload = useCallback(() => setVersion((v) => v + 1), [])
   const look = useCrocLook(user ?? undefined)
+  const myLook = useCrocLook(me)
+  const solves = useSolves(user?.mp)
   const now = useNow(60_000)
 
   useEffect(() => {
@@ -58,11 +63,10 @@ export default function Profile() {
       const u = data as unknown as ProfileT | null
       setUser(u)
       if (!u) return
-      const [b, ev, sr, qp, ex] = await Promise.all([
+      const [b, ev, sr, ex] = await Promise.all([
         supabase.from('badges').select('badge, earned_at, pinned').eq('user_id', u.id).order('earned_at'),
         supabase.from('mp_events').select('delta, reason, created_at').eq('user_id', u.id).order('created_at').limit(1000),
         supabase.from('season_results').select('place').eq('user_id', u.id).lte('place', 3),
-        supabase.from('quests_progress').select('quest_id').eq('user_id', u.id),
         supabase.rpc('get_profile_extras', { p_user: u.id, p_days: 140 }),
       ])
       if (cancelled) return
@@ -70,7 +74,6 @@ export default function Profile() {
       setEvents(ev.data ?? [])
       const places = (sr.data ?? []).map((r) => r.place as number)
       setMedals({ gold: places.filter((p) => p === 1).length, silver: places.filter((p) => p === 2).length, bronze: places.filter((p) => p === 3).length })
-      setQuests(new Set((qp.data ?? []).map((q) => q.quest_id as string)))
       setExtras(ex.data as Extras)
       if (u.rival_id) supabase.rpc('get_h2h', { p_a: u.id, p_b: u.rival_id }).then(({ data: h }) => !cancelled && setH2hRival(h as H2H))
       else setH2hRival(null)
@@ -217,19 +220,8 @@ export default function Profile() {
         </PixelCard>
       </div>
 
-      <PixelCard title="Skill map" icon="map">
-        <div className="flex flex-wrap justify-center gap-1 py-2">
-          {QUESTS.map((q, i) => {
-            const lit = quests.has(q.id)
-            return (
-              <div key={q.id} title={`${q.name}${lit ? ' ✓' : ''}`} className={`flex h-20 w-[4.6rem] flex-col items-center justify-center text-center ${i % 2 ? 'mt-10' : ''} ${lit ? 'bg-gradient-to-br from-croc-400 to-billabong-600' : 'bg-zinc-800'}`} style={{ clipPath: 'polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%)' }}>
-                <span className={`text-2xl ${lit ? '' : 'opacity-30 grayscale'}`}>{q.emoji}</span>
-                <span className="font-ui text-[9px] leading-tight font-bold">{q.name}</span>
-              </div>
-            )
-          })}
-        </div>
-      </PixelCard>
+      <JourneyCard name={user.username ?? ''} isMe={isMe} solved={solves.byUser.get(user.id) ?? NO_SOLVES} look={look}
+        mySolved={me && !me.is_guest && !solves.loading ? solves.mine : null} myLook={me ? myLook : null} />
 
       {((rival && h2hRival) || h2hMe) && (
         <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-2">

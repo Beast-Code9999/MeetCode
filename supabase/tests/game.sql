@@ -683,6 +683,41 @@ begin
     assert exists (select 1 from auth.users where id = g4), 'guests who coded recently are kept';
     assert exists (select 1 from auth.users where id = u1) and exists (select 1 from auth.users where id = g1), 'members are never purged';
 
+    -- ── §30 stats: awards inputs, first tries, golf, group facts; guests stay out
+    delete from public.solves; delete from public.submissions; delete from public.problem_opens; delete from public.mp_events;
+    declare
+      y timestamptz := public.darwin_midnight(v_today - 1);  -- yesterday 00:00 Darwin
+      s jsonb; a jsonb; b jsonb; g uuid := gen_random_uuid();
+    begin
+      insert into auth.users (id, raw_user_meta_data, is_anonymous) values (g, '{}', true);
+      insert into public.problem_opens (user_id, problem_id, opened_at) values (u1, 'two-sum', y + interval '1 hour 50 minutes');
+      insert into public.submissions (user_id, problem_id, language, code, passed, tests_passed, tests_total, code_length, created_at) values
+        (u1, 'two-sum', 'python', 'x', false, 1, 3, 120, y + interval '1 hour 55 minutes'),
+        (u1, 'two-sum', 'python', 'x', false, 2, 3, 110, y + interval '1 hour 57 minutes'),
+        (u1, 'two-sum', 'python', 'x', true, 3, 3, 100, y + interval '2 hours'),           -- 2am: night owl, 10 min, 2 fails first
+        (u2, 'two-sum', 'javascript', 'x', true, 3, 3, 60, y + interval '6 hours'),        -- 6am: early croc, first try, shortest
+        (g, 'two-sum', 'python', 'x', true, 3, 3, 10, y + interval '6 hours');            -- a guest: invisible
+      insert into public.solves (user_id, problem_id, first_ac_at) values
+        (u1, 'two-sum', y + interval '2 hours'), (u2, 'two-sum', y + interval '6 hours'), (g, 'two-sum', y + interval '6 hours');
+      insert into public.mp_events (user_id, delta, reason, created_at) values (u1, 30, 'solve', y + interval '2 hours'), (u2, 35, 'solve', y + interval '6 hours');
+      perform pg_temp.act(u1);
+      s := public.get_group_stats(now() - interval '7 days');
+      select x into a from jsonb_array_elements(s -> 'users') x where x ->> 'id' = u1::text;
+      select x into b from jsonb_array_elements(s -> 'users') x where x ->> 'id' = u2::text;
+      assert not exists (select 1 from jsonb_array_elements(s -> 'users') x where x ->> 'id' = g::text), 'stats: guests are not in the group';
+      assert (a ->> 'solves')::int = 1 and (a ->> 'mp_gain')::int = 30, 'stats: solves + MP gained';
+      assert (a ->> 'night')::int = 1 and (a ->> 'early')::int = 0 and (b ->> 'early')::int = 1, 'stats: night owl / early croc by Darwin hour';
+      assert (a ->> 'tried')::int = 1 and (a ->> 'first_try')::int = 0 and (b ->> 'first_try')::int = 1, 'stats: first-try passes';
+      assert (a -> 'fastest' ->> 'secs')::int = 600, 'stats: open → AC time';
+      assert (a -> 'grind' ->> 'fails')::int = 2 and b -> 'grind' = 'null'::jsonb, 'stats: fails before the first AC';
+      assert (a ->> 'py')::int = 1 and (b ->> 'js')::int = 1, 'stats: language split';
+      assert (b ->> 'golf')::int = 1 and (a ->> 'golf')::int = 0, 'stats: shortest code on a shared problem (guest ignored)';
+      assert (s -> 'group' -> 'popular' ->> 'n')::int = 2 and (s -> 'group' -> 'feared' ->> 'rate')::numeric = 0.5, 'stats: group facts';
+      assert (s -> 'first_tries' -> u2::text ->> 'two-sum')::bool and not (s -> 'first_tries' -> u1::text ->> 'two-sum')::bool, 'stats: first tries per problem';
+      assert (select count(*) from jsonb_object_keys(public.get_side_quests_of(u2))) = (select count(*) from public.side_quests), 'stats: friend side quests readable';
+      assert public.get_side_quests_of(g) = '{}'::jsonb, 'stats: a guest''s chests are invisible';
+    end;
+
     raise exception 'MEETCODE_TESTS_OK';
   exception when others then
     if sqlerrm = 'MEETCODE_TESTS_OK' then

@@ -2162,6 +2162,83 @@ begin
 end;
 $$;
 
+-- 📊 SPEC §30 Stats: per-player aggregates since p_since (awards, first-try rates, vs the world).
+-- Others' submissions stay unreadable: only counts leave this function, never code.
+create or replace function public.get_group_stats(p_since timestamptz)
+returns jsonb language sql stable security definer set search_path = '' as $$
+  with members as (
+    select id from public.profiles where username is not null and (not is_guest or id = auth.uid())  -- §25
+  ),
+  sub as materialized (
+    select s.user_id, s.problem_id, s.language, s.passed, s.code_length, s.created_at
+    from public.submissions s join members m on m.id = s.user_id where s.context <> 'arena'
+  ),
+  -- each player's very first submit on each problem (did it pass first try?)
+  firsts as materialized (
+    select distinct on (user_id, problem_id) user_id, problem_id, passed, created_at from sub order by user_id, problem_id, created_at
+  ),
+  win_solves as materialized (
+    select s.user_id, s.problem_id, s.first_ac_at from public.solves s join members m on m.id = s.user_id where s.first_ac_at >= p_since
+  ),
+  grind as (
+    select w.user_id, w.problem_id,
+           (select count(*) from sub x where x.user_id = w.user_id and x.problem_id = w.problem_id and not x.passed and x.created_at < w.first_ac_at)::int as fails
+    from win_solves w
+  ),
+  speed as (
+    select w.user_id, w.problem_id, extract(epoch from w.first_ac_at - o.opened_at)::int as secs
+    from win_solves w join public.problem_opens o on o.user_id = w.user_id and o.problem_id = w.problem_id
+    where o.opened_at <= w.first_ac_at
+  ),
+  golf as materialized (
+    select user_id, problem_id, min(code_length) as len from sub where passed and created_at >= p_since group by 1, 2
+  ),
+  -- shortest passing code on a problem at least two players solved
+  golf_win as (
+    select distinct on (problem_id) problem_id, user_id from golf g
+    where (select count(*) from golf h where h.problem_id = g.problem_id) >= 2
+    order by problem_id, len, user_id
+  )
+  select jsonb_build_object(
+    'users', coalesce((select jsonb_agg(jsonb_build_object(
+        'id', m.id,
+        'solves', (select count(*) from win_solves w where w.user_id = m.id),
+        'mp_gain', coalesce((select sum(delta) from public.mp_events e where e.user_id = m.id and e.delta > 0 and e.created_at >= p_since), 0),
+        'tried', (select count(*) from firsts f where f.user_id = m.id and f.created_at >= p_since),
+        'first_try', (select count(*) from firsts f where f.user_id = m.id and f.created_at >= p_since and f.passed),
+        'night', (select count(*) from win_solves w where w.user_id = m.id and extract(hour from w.first_ac_at at time zone 'Australia/Darwin') < 5),
+        'early', (select count(*) from win_solves w where w.user_id = m.id and extract(hour from w.first_ac_at at time zone 'Australia/Darwin') between 5 and 7),
+        'fastest', (select jsonb_build_object('secs', secs, 'problem', problem_id) from speed s where s.user_id = m.id order by secs limit 1),
+        'grind', (select jsonb_build_object('fails', fails, 'problem', problem_id) from grind g where g.user_id = m.id and fails > 0 order by fails desc, problem_id limit 1),
+        'py', (select count(*) from sub where user_id = m.id and passed and language = 'python' and created_at >= p_since),
+        'js', (select count(*) from sub where user_id = m.id and passed and language = 'javascript' and created_at >= p_since),
+        'golf', (select count(*) from golf_win g where g.user_id = m.id),
+        'last_ac', (select max(first_ac_at) from public.solves s where s.user_id = m.id)
+      )) from members m), '[]'::jsonb),
+    'group', jsonb_build_object(
+      'busiest', (select jsonb_build_object('day', d, 'n', n) from (
+          select (first_ac_at at time zone 'Australia/Darwin')::date as d, count(*) as n from win_solves group by 1 order by 2 desc, 1 desc limit 1) x),
+      'popular', (select jsonb_build_object('problem', problem_id, 'n', n) from (
+          select problem_id, count(*) as n from win_solves group by 1 order by 2 desc, 1 limit 1) x),
+      'feared', (select jsonb_build_object('problem', problem_id, 'rate', rate, 'n', n) from (
+          select problem_id, round(avg(passed::int), 3) as rate, count(*) as n from firsts group by 1 having count(*) >= 2 order by 2, 3 desc, 1 limit 1) x)
+    ),
+    -- all time: player → problem → passed on the first try (the client compares this with LeetCode's acceptance rates)
+    'first_tries', coalesce((select jsonb_object_agg(user_id, probs) from (
+        select user_id, jsonb_object_agg(problem_id, passed) as probs from firsts group by user_id) x), '{}'::jsonb)
+  );
+$$;
+
+-- 👀 SPEC §30 Visiting a friend's quest map: their side-quest chests (read-only).
+create or replace function public.get_side_quests_of(p_user uuid)
+returns jsonb language sql stable security definer set search_path = '' as $$
+  select coalesce(jsonb_object_agg(q.id, jsonb_build_object(
+      'progress', least(q.need, public.side_quest_progress(p_user, q.kind, q.problem_ids)),
+      'claimed', exists (select 1 from public.side_quest_claims c where c.user_id = p_user and c.side_quest_id = q.id))), '{}'::jsonb)
+  from public.side_quests q
+  where not public.is_guest(p_user) or p_user = auth.uid();  -- §25 guests are invisible
+$$;
+
 -- ═════════════════════════════════════════════════════════════ 15. permissions
 do $$
 declare f record;
@@ -2189,7 +2266,7 @@ grant execute on function
   public.post_comment(text, text, text), public.delete_comment(bigint), public.hype(uuid, text), public.nudge(uuid),
   public.get_missions(), public.claim_mission(text), public.claim_chest(), public.buy_cosmetic(text),
   public.my_side_quests(), public.claim_side_quest(text),
-  public.get_profile_extras(uuid, int), public.get_bugle(date)
+  public.get_profile_extras(uuid, int), public.get_bugle(date), public.get_group_stats(timestamptz), public.get_side_quests_of(uuid)
 to authenticated;
 
 do $$

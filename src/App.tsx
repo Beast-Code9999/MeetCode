@@ -22,6 +22,7 @@ import ClaimHandle from './pages/ClaimHandle'
 
 const Problems = lazy(() => import('./pages/Problems'))
 const ProblemPage = lazy(() => import('./pages/Problem'))
+const QuestVisit = lazy(() => import('./pages/QuestVisit'))
 const Duel = lazy(() => import('./pages/Duel'))
 const ArenaList = lazy(() => import('./pages/ArenaList'))
 const ArenaLive = lazy(() => import('./pages/ArenaLive'))
@@ -65,6 +66,7 @@ function Gate() {
                     <Route path="/arena" element={<MembersOnly what="enter the Battle Royale"><ArenaList /></MembersOnly>} />
                     <Route path="/arena/:id" element={<MembersOnly what="enter the Battle Royale"><ArenaLive /></MembersOnly>} />
                     <Route path="/quests" element={<Navigate to="/" replace />} />
+                    <Route path="/quest/:username" element={<QuestVisit />} />
                     <Route path="/pass" element={<Pass />} />
                     <Route path="/shop" element={<Shop />} />
                     <Route path="/profile/:username" element={<Profile />} />

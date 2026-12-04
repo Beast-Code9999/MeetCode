@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { nextTier, PASS_LEVELS, tierFor, tierIndex, XP_PER_LEVEL } from '../lib/ranking'
+import { gapToNext } from '../lib/stats'
 import { TIER_HATS } from '../lib/sprites'
 import { supabase } from '../lib/supabase'
 import { darwinDayStart } from '../lib/time'
@@ -30,6 +31,9 @@ export function YourCard({ profile, rank, total }: { profile: Profile; rank: num
   const titleActive = profile.title && (!profile.title_expires_at || new Date(profile.title_expires_at) > new Date())
   const now = useNow(60_000)
   const mood = crocMood(profile, now)
+  // §30 how far to the next spot (members only: guests aren't on the board)
+  const gap = isGuest ? null : gapToNext([...byId.values()].filter((r) => !r.is_guest).map((r) => (r.id === profile.id ? { ...r, mp: profile.mp } : r)), profile.id)
+  const leader = !isGuest && byId.size > 1 && [...byId.values()].every((r) => r.id === profile.id || r.is_guest || r.mp < profile.mp)
 
   useEffect(() => {
     let cancelled = false
@@ -80,6 +84,12 @@ export function YourCard({ profile, rank, total }: { profile: Profile; rank: num
           </div>
         )}
       </div>
+
+      {(gap || leader) && (
+        <Link to="/leaderboard?view=stats" className="mt-2 block rounded-lg bg-zinc-950/60 px-2 py-1.5 font-ui text-xs text-zinc-300 hover:text-zinc-100" title="See the race in 📊 Stats">
+          {leader ? <>👑 You're top of the billabong. Don't look back!</> : gap!.gap === 0 ? <>🎯 Level with <b className="text-zinc-100">{gap!.target.username}</b>: {gap!.hint}.</> : <>🎯 <b className="text-amber-300">{gap!.gap} MP</b> behind <b className="text-zinc-100">{gap!.target.username}</b>: {gap!.hint}.</>}
+        </Link>
+      )}
 
       <div className="mt-2 flex items-center justify-between px-1">
         <StreakFlame streak={profile.streak} freezes={profile.freezes} />

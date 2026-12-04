@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth'
 import { useDaily } from '../hooks/useDaily'
 import { useCrocLook } from '../hooks/useEquipped'
@@ -19,6 +19,7 @@ import { MysteryBox } from '../components/MysteryBox'
 import { OnlineList } from '../components/OnlineList'
 import { Podium } from '../components/Podium'
 import { YourCard } from '../components/YourCard'
+import { StatsView } from '../components/stats/StatsView'
 import { Chomp } from '../components/pixel/Croc'
 import { Chip, PixelButton, PixelCard, PixelTabs, SpeechBubble } from '../components/pixel/kit'
 import { SwampScene } from '../components/pixel/SwampScene'
@@ -49,6 +50,9 @@ export default function Leaderboard() {
   const look = useCrocLook(profile)
   const [tab, setTab] = useState<Tab>('all')
   const [social, setSocial] = useState<'feed' | 'chat'>('feed')
+  const [params, setParams] = useSearchParams()
+  const view = params.get('view') === 'stats' ? 'stats' : 'rankings'
+  const setView = (v: 'rankings' | 'stats') => setParams(v === 'stats' ? { view: 'stats' } : {}, { replace: true })
   const banter = useBanter({ profile, rows, loading, solved: solves.loading ? null : solves.mine, daily })
   const current = TABS.find((t) => t.id === tab)!
 
@@ -124,21 +128,26 @@ export default function Leaderboard() {
           </PixelCard>
         </aside>
 
-        <PixelCard className="min-w-0" title="Leaderboard" icon="trophy" action={<span className="flex items-center gap-1.5 font-ui text-xs text-croc-300"><span className="h-2 w-2 animate-pulse bg-croc-400" /> LIVE</span>}>
-          <PixelTabs tabs={TABS.map((t) => ({ id: t.id, label: t.label }))} value={tab} onChange={setTab} />
-          {loading ? (
-            <Spinner label="Counting critters…" />
-          ) : (
-            <>
-              <Podium rows={sorted.slice(0, 3)} score={current.score} unit={current.unit} />
-              <div className="mt-3">
-                <LeaderboardTable rows={sorted} score={current.score} unit={current.unit} meId={profile?.id} moves={snap.moves} />
-                {isGuest && meRow && <GuestGhostRow me={meRow} rows={sorted} score={current.score} unit={current.unit} />}
-              </div>
-              <p className="mt-2 text-center font-ui text-xs text-zinc-500">Tap a critter to hype, nudge, cheer or duel them.</p>
-            </>
+        <div className="min-w-0 space-y-3">
+          <PixelTabs tabs={[{ id: 'rankings', label: '🏆 Rankings' }, { id: 'stats', label: '📊 Stats' }]} value={view} onChange={setView} />
+          {view === 'stats' ? <StatsView /> : (
+          <PixelCard className="min-w-0" title="Leaderboard" icon="trophy" action={<span className="flex items-center gap-1.5 font-ui text-xs text-croc-300"><span className="h-2 w-2 animate-pulse bg-croc-400" /> LIVE</span>}>
+            <PixelTabs tabs={TABS.map((t) => ({ id: t.id, label: t.label }))} value={tab} onChange={setTab} />
+            {loading ? (
+              <Spinner label="Counting critters…" />
+            ) : (
+              <>
+                <Podium rows={sorted.slice(0, 3)} score={current.score} unit={current.unit} />
+                <div className="mt-3">
+                  <LeaderboardTable rows={sorted} score={current.score} unit={current.unit} meId={profile?.id} moves={snap.moves} />
+                  {isGuest && meRow && <GuestGhostRow me={meRow} rows={sorted} score={current.score} unit={current.unit} />}
+                </div>
+                <p className="mt-2 text-center font-ui text-xs text-zinc-500">Tap a critter to hype, nudge, cheer or duel them.</p>
+              </>
+            )}
+          </PixelCard>
           )}
-        </PixelCard>
+        </div>
 
         <aside className="space-y-4">
           <PixelCard title="Today" icon="clock">

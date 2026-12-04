@@ -927,3 +927,54 @@ Help with the *language*, never the *solution*. Like VS Code, but tuned for inte
 - wired up in `CodeEditor.tsx`
 
 **Coverage test:** every built-in and method used in `problems/solutions/*.py` must have a reference entry.
+
+## 30. Stats, rivalries & visiting friends 📊 (added 2026-12-04)
+The leaderboard page gets a **🏆 Rankings | 📊 Stats** switch (`/leaderboard?view=stats`). The window is **This week** (Darwin Monday), **30 days** or **All time**. Everything is computed from data we already keep: no new tables.
+
+**The race**
+- A step-line chart of everyone's MP over the window, replayed backwards from today's MP using `mp_events`.
+- **You are always gold.** The 4 players nearest to you get validated colours (`src/lib/chartColors.ts`): colour follows the player (join order), never their rank. Everyone else is a grey line.
+- Legend, direct labels, crosshair tooltip, and a table view.
+- **Overtake ticker:** "X passed Y → #2 · 3h ago". **Gap to next:** "190 MP behind jess: about 3 Hard solves", also on YourCard.
+
+**Awards** (only real winners; ties go to whoever is listed first):
+
+| Award | Rule |
+|---|---|
+| 🔥 On Fire | most MP gained |
+| 🦉 Night Owl | solves before 5am (Darwin) |
+| 🌅 Early Croc | solves from 5 to 8am |
+| ⚡ Speed Demon | fastest open → first accepted |
+| 🎯 Sniper | best first-try rate (3+ problems weekly, 5+ otherwise) |
+| 🔨 Never Gives Up | most fails before the first AC on one problem |
+| 🩳 Code Golfer | shortest passing code on problems 2+ players solved |
+| 🗣️ Polyglot | solves in both languages |
+| 🧊 Hibernating | longest without a solve, 5+ days (cheeky; icy card) |
+
+Runtime awards are left out on purpose: runtimes depend on each player's device.
+
+**By the numbers:** solves, MP, active critters, busiest day, crowd favourite, most feared (lowest first-try pass rate, all time).
+
+**Rivalries**
+- The closest race.
+- Your 😈 nemesis and 🍖 favourite snack (from your own duels).
+- Head-to-head with any mate: duel record (`get_h2h`), solved-first count, problems only you or only they have solved, and the topic where each of you leads. Plus a "Visit their map" button.
+
+**You vs the world**
+- **FAANG readiness /100**, a rough guide: 70% NeetCode 150 coverage, 15% Mediums & Hards, 15% first-try passes.
+- The NeetCode 150 checkpoint, plus your biggest gap with a "Try …" button.
+- **Topic radar:** you vs the crew average, with the 150 finish line as the outer ring.
+- **First try vs LeetCode:** your (and the crew's) first-try pass rate vs LeetCode's public acceptance rate on the same problems. This reads `src/lib/leetcodeAcceptance.json` (`rates: { problemId: percent }`, `snapshot` date). While that file is empty, the card honestly says "coming soon".
+
+**Visiting a friend's map:** `/quest/:username`. Nothing about it can be confused with your own map:
+- A sticky banner in their critter's colour: "👀 Visiting Miguel's billabong", with "Back to my map".
+- A dashed frame in their colour.
+- Their critter on the trail; the 📍 button carries their name.
+- Chomp gives a tour-guide line.
+- **Read-only:** level cards say "Miguel cleared this on Sat 7 Nov ⭐" (or "fighting this right now", or "hasn't reached this yet") with a "Try it yourself" link. Chests show their progress (`get_side_quests_of`).
+- **Your ghost:** a faded twin of you stands where you'd be on your own map.
+- Visiting your own handle just goes home.
+
+**Friends on your map:** each mate's critter stands on the level they're up to. Tap one to visit their map. The toggle "👥 Hide/Show mates on the map" is saved per device. Profiles show a **Journey** card (worlds as hexes, their critter, your ghost) with "Visit their map".
+
+**Server:** `get_group_stats(since)` (security definer; only aggregates leave it, never code; guests excluded) and `get_side_quests_of(user)`. Tests are in `supabase/tests/game.sql` (§30 block) and `src/lib/stats.test.ts`.

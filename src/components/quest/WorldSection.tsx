@@ -12,7 +12,7 @@ import { propGrid, propPalette } from '../../lib/props'
 import type { LevelState, WorldState } from '../../lib/questMap'
 import { BASE_MP } from '../../lib/ranking'
 import { themeOf, type WorldTheme } from '../../lib/worldThemes'
-import { Critter } from '../pixel/Croc'
+import { Critter, CritterAvatar } from '../pixel/Croc'
 import { Arcade, Chip, PixelBar, PixelButton } from '../pixel/kit'
 import { PixelIcon } from '../pixel/PixelIcon'
 import { Sprite } from '../pixel/Sprite'
@@ -154,6 +154,11 @@ export interface PlayerState {
   /** just warped in from the previous world */
   warp: boolean
 }
+/** SPEC §30 Visiting someone else's map: whose it is, and when they cleared each level. */
+export interface Visitor { name: string; solvedAt: Map<string, string> }
+/** A critter standing on a level: a friend on your map, or your ghost on theirs. */
+export interface Pin { id: string; username: string; look: CrocLook; at: number; ghost?: boolean }
+
 export interface Fx {
   hit: string | null
   boom: { id: string; boss: boolean } | null
@@ -170,10 +175,14 @@ interface Props {
   player: PlayerState | null
   fx: Fx
   busy: boolean
+  /** read-only: this is someone else's map */
+  visitor?: Visitor
+  /** friends on your map (or your ghost on theirs) */
+  pins?: Pin[]
 }
 
 /** SPEC §28.3 One world on the journey. */
-export const WorldSection = memo(function WorldSection({ world, W, look, side, onClaim, player, fx, busy }: Props) {
+export const WorldSection = memo(function WorldSection({ world, W, look, side, onClaim, player, fx, busy, visitor, pins = [] }: Props) {
   const reduce = useReducedMotion()
   const theme = themeOf(world.quest.id)
   const lay = useMemo(() => sectionLayout(world, W), [world, W])
@@ -261,7 +270,7 @@ export const WorldSection = memo(function WorldSection({ world, W, look, side, o
 
         {/* ? blocks */}
         {bonus.map(({ b, at: p }) => (
-          <Link key={b.id} to={`/problem/${b.id}`} title={`Bonus: ${b.problem.title} (${b.problem.difficulty})`} className={`px-press absolute z-10 flex h-10 w-10 -translate-x-1/2 -translate-y-full items-center justify-center ${b.solved ? '' : 'block-bob'}`}
+          <Link key={b.id} to={`/problem/${b.id}`} title={`Bonus: ${b.problem.title} (${b.problem.difficulty})${visitor ? (b.solved ? ` · ${visitor.name} solved it` : ` · ${visitor.name} hasn't solved it`) : ''}`} className={`px-press absolute z-10 flex h-10 w-10 -translate-x-1/2 -translate-y-full items-center justify-center ${b.solved ? '' : 'block-bob'}`}
             style={{ left: p.x, top: p.y, ...frame(b.solved ? { edge: '#5a3a08', fill: '#8a6a2a', light: '#a5843d' } : { edge: '#6b4507', fill: '#ffc53d', light: '#ffe08a', dark: '#f5a623' }, 2, '#3a2604', 8) }}>
             {b.solved ? <PixelIcon name="coin" size={22} /> : <span className="font-arcade text-sm text-[#5a3a08]">?</span>}
           </Link>
@@ -287,7 +296,10 @@ export const WorldSection = memo(function WorldSection({ world, W, look, side, o
           <Boom key={fx.boom.id} at={pts[world.levels.findIndex((l) => l.id === fx.boom!.id)]} colors={colors} big={fx.boom.boss} />
         )}
 
-        {/* you */}
+        {/* friends on your map / your ghost on theirs */}
+        <Pins pins={pins} pts={pts} small={small} levels={world.levels.length} />
+
+        {/* you (or, when visiting, them) */}
         {pPos && (
           <motion.div className="pointer-events-none absolute z-20" initial={player?.warp ? { left: pPos.x, top: pPos.y, scale: 0, rotate: -180 } : false}
             animate={{ left: pPos.x + (player?.attack ? (small ? 26 : 34) : 0), top: pPos.y, scale: player?.at === 'gate' ? 0.2 : 1, rotate: player?.at === 'gate' ? 360 : 0 }}
@@ -298,8 +310,8 @@ export const WorldSection = memo(function WorldSection({ world, W, look, side, o
         )}
 
         <AnimatePresence>
-          {sel && !busy && <LevelCard key={sel.id} l={sel} world={world} at={pts[sel.index]} W={W} onClose={() => setSelected(null)} />}
-          {chestSel && !busy && <ChestCard key={chestSel.q.id} q={chestSel.q} st={side[chestSel.q.id]} at={chestSel.at} W={W} onClaim={onClaim} onClose={() => setChestOpen(null)} />}
+          {sel && !busy && <LevelCard key={sel.id} l={sel} world={world} at={pts[sel.index]} W={W} onClose={() => setSelected(null)} visitor={visitor} here={!!player && player.at === sel.index} />}
+          {chestSel && !busy && <ChestCard key={chestSel.q.id} q={chestSel.q} st={side[chestSel.q.id]} at={chestSel.at} W={W} onClaim={onClaim} onClose={() => setChestOpen(null)} visitor={visitor} />}
         </AnimatePresence>
 
         {!world.unlocked && (
@@ -386,7 +398,7 @@ function LevelNode({ l, at, world, theme, small, current, hit, gone, hp, fresh, 
 
 const cardStyle = (at: Pt, W: number) => ({ left: Math.min(Math.max(8, at.x - 140), W - 288), top: at.y + 30, ...frame({ edge: '#0b1a0f', fill: 'var(--color-zinc-900)', light: 'var(--color-zinc-800)' }, 2, '#050b07') })
 
-function LevelCard({ l, world, at, W, onClose }: { l: LevelState; world: WorldState; at: Pt; W: number; onClose: () => void }) {
+function LevelCard({ l, world, at, W, onClose, visitor, here }: { l: LevelState; world: WorldState; at: Pt; W: number; onClose: () => void; visitor?: Visitor; here?: boolean }) {
   const base = Math.round(BASE_MP[l.problem.difficulty] * (l.boss ? 1.5 : 1))
   return (
     <motion.div className="absolute z-40 w-[280px] p-3" style={cardStyle(at, W)} initial={{ opacity: 0, y: -6, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -6, scale: 0.96 }} transition={{ duration: 0.15 }}>
@@ -403,7 +415,18 @@ function LevelCard({ l, world, at, W, onClose }: { l: LevelState; world: WorldSt
         <Chip tone="stone">{base} MP base{l.boss ? ' · boss ×1.5' : ''}</Chip>
         {l.solved && <Chip tone="croc">✓ Squashed</Chip>}
       </div>
-      {l.open || l.solved ? (
+      {visitor ? (
+        <>
+          <p className="mt-3 rounded-lg bg-zinc-950/70 px-2 py-1.5 font-ui text-sm text-zinc-100">
+            {l.solved
+              ? <>⭐ <b>{visitor.name}</b> cleared this{visitor.solvedAt.get(l.id) ? ` on ${new Date(visitor.solvedAt.get(l.id)!).toLocaleDateString([], { weekday: 'short', day: 'numeric', month: 'short' })}` : ''}.</>
+              : here ? <>📍 <b>{visitor.name}</b> is fighting this one right now.</>
+              : l.open ? <>🐛 Open for <b>{visitor.name}</b>, not beaten yet.</>
+              : <>🔒 <b>{visitor.name}</b> hasn't reached this yet.</>}
+          </p>
+          <PixelButton className="mt-2" block size="sm" tone="stone" icon="sword" to={`/problem/${l.id}`}>Try it yourself</PixelButton>
+        </>
+      ) : l.open || l.solved ? (
         <PixelButton className="mt-3" block tone={l.boss ? 'hibiscus' : 'mango'} icon="sword" to={`/problem/${l.id}`}>{l.solved ? 'Fight again' : l.boss ? 'Face the boss' : 'Fight!'}</PixelButton>
       ) : (
         <p className="mt-3 text-sm text-zinc-300">🔒 {!world.unlocked ? `Conquer ${world.needs.join(' and ')} to open this world.` : l.boss ? 'Squash every Bug in this world to reach the boss.' : 'Clear the level before this one first.'}</p>
@@ -412,7 +435,7 @@ function LevelCard({ l, world, at, W, onClose }: { l: LevelState; world: WorldSt
   )
 }
 
-function ChestCard({ q, st, at, W, onClaim, onClose }: { q: SideQuest; st?: { progress: number; claimed: boolean }; at: Pt; W: number; onClaim: (q: SideQuest) => Promise<string | null>; onClose: () => void }) {
+function ChestCard({ q, st, at, W, onClaim, onClose, visitor }: { q: SideQuest; st?: { progress: number; claimed: boolean }; at: Pt; W: number; onClaim: (q: SideQuest) => Promise<string | null>; onClose: () => void; visitor?: Visitor }) {
   const progress = Math.min(st?.progress ?? 0, q.need)
   const done = progress >= q.need
   const [msg, setMsg] = useState<string | null>(null)
@@ -421,7 +444,7 @@ function ChestCard({ q, st, at, W, onClaim, onClose }: { q: SideQuest; st?: { pr
     <motion.div className="absolute z-40 w-[280px] p-3" style={cardStyle(at, W)} initial={{ opacity: 0, y: -6, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -6, scale: 0.96 }} transition={{ duration: 0.15 }}>
       <div className="flex items-start gap-2">
         <div className="min-w-0 flex-1">
-          <p className="font-arcade text-[9px] text-amber-300">SIDE QUEST</p>
+          <p className="font-arcade text-[9px] text-amber-300">{visitor ? `${visitor.name.toUpperCase()}'S SIDE QUEST` : 'SIDE QUEST'}</p>
           <p className="font-ui text-base leading-tight font-extrabold">{q.emoji} {q.title}</p>
           <p className="mt-0.5 text-sm text-zinc-300">{q.text}</p>
         </div>
@@ -429,7 +452,9 @@ function ChestCard({ q, st, at, W, onClaim, onClose }: { q: SideQuest; st?: { pr
       </div>
       <PixelBar className="mt-2" value={progress / q.need} height={8} label={`${progress}/${q.need}`} />
       <div className="mt-2 flex flex-wrap gap-1.5"><Chip tone="mango">+{q.coins} 🪙</Chip><Chip tone="violet">+{q.xp} XP</Chip></div>
-      {st?.claimed ? (
+      {visitor ? (
+        <p className="mt-2 font-ui text-sm text-zinc-300">{st?.claimed ? `✓ ${visitor.name} opened this chest.` : done ? `${visitor.name} has earned it but hasn't opened it yet.` : `${visitor.name} is working on it.`}</p>
+      ) : st?.claimed ? (
         <p className="mt-2 font-ui text-sm font-bold text-croc-300">✓ Claimed. Spend coins in the Trading Post.</p>
       ) : done ? (
         <PixelButton className="mt-3" block tone="mango" icon="chest" disabled={busy} onClick={async () => { setBusy(true); setMsg(await onClaim(q)); setBusy(false) }}>Open the chest!</PixelButton>
@@ -438,5 +463,39 @@ function ChestCard({ q, st, at, W, onClaim, onClose }: { q: SideQuest; st?: { pr
       )}
       {msg && <p className="mt-2 text-xs text-rose-300">{msg}</p>}
     </motion.div>
+  )
+}
+
+/** Friends standing on their current level (tap to visit their map), or your ghost on someone else's map. */
+function Pins({ pins, pts, small, levels }: { pins: Pin[]; pts: Pt[]; small: boolean; levels: number }) {
+  const byLevel = new Map<number, Pin[]>()
+  for (const p of pins) if (p.at >= 0 && p.at < levels) (byLevel.get(p.at) ?? byLevel.set(p.at, []).get(p.at)!).push(p)
+  return (
+    <>
+      {[...byLevel].map(([i, ps]) => {
+        const at = pts[i]
+        const shown = ps.slice(0, 3)
+        return (
+          <div key={i} className="absolute z-[15] flex items-end gap-0.5" style={{ left: at.x + (small ? 40 : 56), top: at.y - (small ? 74 : 86) }}>
+            {shown.map((p) => {
+              const body = (
+                <>
+                  <span className={p.ghost ? 'opacity-55 grayscale-[30%]' : 'animate-bob'} style={{ animationDelay: `${(p.id.charCodeAt(0) % 7) * 0.2}s` }}>
+                    <CritterAvatar species={p.look.species} skin={p.look.skin} hat={p.look.hat} size={small ? 30 : 38} bg="transparent" ring="transparent" pose={p.ghost ? 'wink' : 'idle'} />
+                  </span>
+                  <span className={`-mt-0.5 max-w-[4.5rem] truncate rounded-full px-1.5 font-ui text-[10px] leading-4 font-bold ${p.ghost ? 'border border-dashed border-amber-300 bg-zinc-950/80 text-amber-200' : 'bg-zinc-950/80 text-zinc-100'}`}>{p.username}</span>
+                </>
+              )
+              return p.ghost ? (
+                <span key={p.id} className="flex flex-col items-center" title="You'd be standing here on your own map">{body}</span>
+              ) : (
+                <Link key={p.id} to={`/quest/${p.username}`} className="flex flex-col items-center transition hover:-translate-y-0.5" title={`${p.username} is here. Tap to visit their map`} aria-label={`${p.username} is on this level. Visit their map`}>{body}</Link>
+              )
+            })}
+            {ps.length > 3 && <span className="mb-4 rounded-full bg-zinc-950/80 px-1.5 font-ui text-[10px] font-bold text-zinc-200">+{ps.length - 3}</span>}
+          </div>
+        )
+      })}
+    </>
   )
 }
