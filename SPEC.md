@@ -1084,3 +1084,41 @@ Everyone starts with three free starters: a milk crate, a pot plant and a Hello 
 **Data:** `dens(user_id pk, layout jsonb, wall, floor, updated_at)` and `den_likes(owner, user_id, pk(owner, user_id))`. Both have RLS on and no policies; all access is through RPCs.
 
 The art, prices and placement rules live in `src/lib/den.ts`. The catalogue rows in `schema.sql` must match it (`den.test.ts` checks this). Preview the art with `node scripts/sprite-sheet.ts out.png den`.
+
+## 34. Invite-only, the admin & the Settings hub 🔒 (added 2026-12-04)
+MeetCode is in Jason's portfolio, so real accounts are **invite-only**. The **guest demo stays open**: anyone can try it without an account. Guests are invisible, can't do social things, and are purged after 30 days.
+
+**Access** is stored in `profiles.access`: `pending | approved | rejected | banned`.
+- Accounts that existed before this change were set to `approved`.
+- New GitHub/email sign-ups start `pending`, and so do guests who sign up.
+- `profiles.is_member` is a generated column: `not is_guest and access = 'approved'`. Everything that used to hide guests now hides non-members: the leaderboard view, RLS read and insert policies, feed events, stats, chat, rivals, duels, dens, quiz and dare counts.
+- `assert_member()` raises "Your account is waiting for approval" (hint `pending`) for anyone not approved. The admin always counts as a member.
+
+**The gate.** After picking a username, a non-approved account sees only `AwaitingAccess`:
+- **Pending:** Chomp asks "who are you? how do you know Jason?" `request_access(note)` saves the note (3–300 characters) and pings the admin once (`access_request`). The page checks in every 15s and on focus. Once approved, the app opens with a "You're in!" toast (`access_approved`).
+- **Rejected / banned:** a polite dead end, with a "Try the guest demo" button and sign out.
+
+**One admin.** `profiles.is_admin` can't be written by clients, and a unique partial index allows only one admin. Set it once in the SQL editor: `update public.profiles set is_admin = (username = '<your handle>');`. Every admin RPC calls `assert_admin()`.
+
+**Control room** (`/admin`). The navbar avatar shows a badge with the number of people waiting (`admin_pending_count`). There are three tabs:
+- **Requests:** each card shows the critter, handle, email, sign-in method, sign-up time and note, with **Let in** and **Reject** buttons (`admin_set_access`).
+- **People:** everyone with a real account (`admin_users`, which includes email and last sign-in). Search, filter by access, and tap a row to edit:
+  - access: member / waiting / rejected / banned (you can't change your own);
+  - username, with the same rules as `set_username`;
+  - status line, coins (0–100000), streak, and freezes (0–3), via `admin_update_user`;
+  - MP adjust with a reason, via `admin_adjust_mp` (audited);
+  - delete the account by typing the username (`admin_delete_user`), which removes the auth user and everything cascading from it. The admin can never be deleted.
+- **Tools:** jobs (now including purge idle guests), recompute stats, and recent submissions.
+
+**Settings hub** (`/settings`). One page, one tab per area. Desktop shows a side nav with your critter; phones show tabs across the top. Deep link with `?tab=`.
+
+| Tab | Contents |
+|---|---|
+| Critter | Species, skin + name, hat |
+| Look | App colours, Billabong sky, other cosmetics, den shortcuts |
+| Social | Status line, chat pop-ups, game moments, mates on map, Hall of Shame |
+| Coding | Code hints |
+| Sound | 8-bit sounds |
+| Account | Handle, sign-in method + email, member since, access, sign out (admin: Control room); guests get the save / leave card |
+
+The sections live in `src/components/settings/Sections.tsx`. New per-device toggles still go in `src/lib/prefs.ts`; give them a home in one of these tabs.

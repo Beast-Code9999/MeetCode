@@ -184,7 +184,7 @@ function ChatPop({ msg, user, onClose: closeId, onMute }: { msg: ChatMessage; us
               <button className="block w-full px-2 py-1.5 text-left hover:bg-zinc-700" onClick={() => onMute('page')}>🤫 Not on this page</button>
               <button className="block w-full px-2 py-1.5 text-left hover:bg-zinc-700" onClick={() => { setPrefs({ chatPopups: 'mentions' }); onMute('pref') }}>📣 Only when I'm @mentioned</button>
               <button className="block w-full px-2 py-1.5 text-left hover:bg-zinc-700" onClick={() => { setPrefs({ chatPopups: 'off' }); onMute('pref') }}>🔕 Turn chat pop-ups off</button>
-              <p className="px-2 pt-1 pb-0.5 text-[11px] text-zinc-400">Change it any time in Settings → Chat.</p>
+              <p className="px-2 pt-1 pb-0.5 text-[11px] text-zinc-400">Change it any time in Settings → Social.</p>
             </div>
           )}
         </div>

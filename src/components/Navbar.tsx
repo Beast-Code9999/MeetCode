@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { frame, PANEL_DARK, PANEL_RAISED, TONES } from '../lib/frame'
 import type { IconName } from '../lib/sprites'
+import { usePendingCount } from '../hooks/useAdmin'
 import { useAuth } from '../hooks/useAuth'
 import { useChatPings, useGuest } from '../hooks/useCtx'
 import { Avatar } from './Avatar'
@@ -75,6 +76,7 @@ export function Navbar() {
   const [menu, setMenu] = useState(false)
   const [more, setMore] = useState(false)
   const [leaving, setLeaving] = useState(false)
+  const pending = usePendingCount()
   const loc = useLocation()
   const moreActive = MORE.some((m) => loc.pathname.startsWith(m.to))
   return (
@@ -123,15 +125,16 @@ export function Navbar() {
               <Stat icon="fire" value={profile.streak} title={`${profile.streak}-day streak · ${profile.freezes} freezes`} cls={profile.streak ? 'text-sunset-400' : 'text-zinc-500'} />
               <Link to="/shop"><Stat icon="coin" value={profile.coins} title="Coins" cls="text-amber-300" /></Link>
               <Stat icon="gem" value={profile.mp} title="Meet Points" cls="text-billabong-300" />
-              <button onClick={() => setMenu((m) => !m)} aria-label="Account menu" aria-expanded={menu}>
+              <button onClick={() => setMenu((m) => !m)} aria-label="Account menu" aria-expanded={menu} className="relative">
                 <Avatar user={profile} size={34} />
+                {pending > 0 && <span className="absolute -top-1 -right-1 min-w-[18px] rounded-full bg-amber-400 px-1 text-center font-ui text-[10px] leading-[18px] font-extrabold text-zinc-950 ring-2 ring-zinc-950" aria-label={`${pending} waiting for approval`}>{pending}</span>}
               </button>
               <AnimatePresence>
                 {menu && (
                   <motion.div initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="absolute top-11 right-0 z-50 w-48 p-1" style={frame(PANEL_RAISED, 2, '#050b07')} onClick={() => setMenu(false)}>
                     <Link className="flex items-center gap-2 px-2 py-2 font-ui text-sm hover:bg-zinc-700" to={`/profile/${profile.username}`}><PixelIcon name="user" size={14} /> My critter</Link>
                     <Link className="flex items-center gap-2 px-2 py-2 font-ui text-sm hover:bg-zinc-700" to="/settings"><PixelIcon name="hammer" size={14} /> Settings</Link>
-                    {profile.is_admin && <Link className="flex items-center gap-2 px-2 py-2 font-ui text-sm hover:bg-zinc-700" to="/admin"><PixelIcon name="shield" size={14} /> Admin</Link>}
+                    {profile.is_admin && <Link className="flex items-center gap-2 px-2 py-2 font-ui text-sm hover:bg-zinc-700" to="/admin"><PixelIcon name="shield" size={14} /> Admin{pending > 0 && <span className="ml-auto rounded-full bg-amber-400 px-1.5 text-[10px] font-extrabold text-zinc-950">{pending}</span>}</Link>}
                     {isGuest ? (
                       <>
                         <button onClick={() => openSignup()} className="flex w-full items-center gap-2 px-2 py-2 text-left font-ui text-sm text-amber-300 hover:bg-zinc-700">

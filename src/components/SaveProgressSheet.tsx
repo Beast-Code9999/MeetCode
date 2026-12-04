@@ -72,6 +72,7 @@ export function SaveProgressSheet({ open, onClose, reason, initialError = null }
         <li>🩸 First Bloods and 👑 crowns start counting</li>
         <li>💾 Same critter, MP, streak and coins, on any device</li>
       </ul>
+      <p className="mt-2 text-xs text-zinc-400">🔒 MeetCode is invite-only: after you sign up, Jason approves your account before you join the crew.</p>
 
       {sent ? (
         <p className="mt-4 p-3 text-center text-sm text-croc-200" style={frame({ edge: '#1f4a10', fill: '#173d15' }, 2)}>

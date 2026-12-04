@@ -42,11 +42,17 @@ export interface Profile {
   is_admin: boolean
   /** SPEC §25: playing as a guest (anonymous, invisible to everyone else) */
   is_guest: boolean
+  /** SPEC §34 invite-only: real accounts wait for the admin */
+  access: Access
+  access_note: string | null
+  access_requested_at: string | null
   created_at: string
 }
 
+export type Access = 'pending' | 'approved' | 'rejected' | 'banned'
+
 export const PROFILE_COLUMNS =
-  'id, username, avatar_url, mp, prestige, coins, xp, pass_level, streak, best_streak, freezes, last_active_day, rival_id, rival_changed_at, title, title_expires_at, shame_opt_out, equipped, is_admin, is_guest, created_at, croc, status'
+  'id, username, avatar_url, mp, prestige, coins, xp, pass_level, streak, best_streak, freezes, last_active_day, rival_id, rival_changed_at, title, title_expires_at, shame_opt_out, equipped, is_admin, is_guest, access, access_note, access_requested_at, created_at, croc, status'
 
 /** Row of the `leaderboard` view. */
 export interface LeaderRow {

@@ -73,6 +73,65 @@ begin
     perform pg_temp.act(u1); perform public.set_username('t_alice');
     perform pg_temp.act(u2); perform public.set_username('t_bob');
     perform pg_temp.act(u3); perform public.set_username('t_carol');
+
+    -- ── §34 invite-only: new accounts wait for the (single) admin
+    declare adm uuid := gen_random_uuid(); x jsonb;
+    begin
+      update public.profiles set is_admin = false where is_admin;
+      insert into auth.users (id, email, raw_user_meta_data) values (adm, 'admin@meetcode.test', '{}');
+      update public.profiles set is_admin = true, access = 'approved', username = 't_admin' where id = adm;
+      failed := false;
+      begin update public.profiles set is_admin = true where id = u3; exception when unique_violation then failed := true; end;
+      assert failed, 'access: only one admin';
+      assert (select access from public.profiles where id = u1) = 'pending', 'access: new accounts start pending';
+      perform pg_temp.act(u1);
+      failed := false;
+      begin perform public.hype(u2, null); exception when others then failed := sqlerrm ~ 'waiting for approval'; end;
+      assert failed, 'access: pending accounts can''t do member things';
+      failed := false;
+      begin perform public.request_access(''); exception when others then failed := true; end;
+      assert failed, 'access: a note is required';
+      perform public.request_access('Alice from uni, Jason''s mate');
+      perform public.request_access('Alice from uni');
+      assert (select count(*) from public.notifications where user_id = adm and type = 'access_request') = 1, 'access: admin pinged once';
+      failed := false;
+      begin perform public.admin_users(); exception when others then failed := true; end;
+      assert failed, 'access: admin tools are admin-only';
+      perform pg_temp.act(u2);
+      assert not exists (select 1 from public.leaderboard where id = u1), 'access: pending accounts are invisible';
+      perform pg_temp.act(adm);
+      x := public.admin_users();
+      assert (x -> 'users' -> 0 ->> 'username') = 't_alice' and (x -> 'users' -> 0 ->> 'access_note') = 'Alice from uni', 'access: requests come first, with the note';
+      perform public.admin_set_access(u1, 'approved'); perform public.admin_set_access(u2, 'approved'); perform public.admin_set_access(u3, 'approved');
+      assert exists (select 1 from public.notifications where user_id = u1 and type = 'access_approved'), 'access: approval pings the player';
+      failed := false;
+      begin perform public.admin_set_access(adm, 'banned'); exception when others then failed := true; end;
+      assert failed, 'access: the admin can''t lock themselves out';
+      perform pg_temp.act(u2);
+      assert exists (select 1 from public.leaderboard where id = u1), 'access: approved accounts appear';
+      perform pg_temp.act(adm);
+      x := public.admin_update_user(u3, p_username => 't_caz', p_coins => 77, p_streak => 4, p_freezes => 2, p_status => 'hello');
+      assert x ->> 'username' = 't_caz' and (x ->> 'coins')::int = 77 and (x ->> 'streak')::int = 4, 'access: admin edits a player';
+      perform public.admin_update_user(u3, p_username => 't_carol', p_coins => 0);
+      failed := false;
+      begin perform public.admin_update_user(u3, p_username => 't_alice'); exception when others then failed := true; end;
+      assert failed, 'access: rename can''t steal a handle';
+      declare dead uuid := gen_random_uuid();
+      begin
+        insert into auth.users (id, email, raw_user_meta_data) values (dead, 'spam@meetcode.test', '{}');
+        perform pg_temp.act(dead); perform public.set_username('t_spam'); perform pg_temp.act(adm);
+        perform public.admin_set_access(dead, 'rejected');
+        failed := false;
+        begin perform public.admin_delete_user(dead, 'nope'); exception when others then failed := true; end;
+        assert failed, 'access: delete needs the username typed';
+        perform public.admin_delete_user(dead, 't_spam');
+        assert not exists (select 1 from auth.users where id = dead) and not exists (select 1 from public.profiles where id = dead), 'access: delete removes the account';
+      end;
+      failed := false;
+      begin perform public.admin_delete_user(adm, 't_admin'); exception when others then failed := true; end;
+      assert failed, 'access: the admin can''t be deleted';
+      update public.profiles set username = null where id = adm;  -- off the board so the MP maths below stays 3-player
+    end;
     -- Pin today's daily so it can't randomly collide with the problems below.
     insert into public.daily_problems (day, problem_id, modifier) values (v_today, 'fizz-buzz', 'short_king');
 
@@ -393,6 +452,7 @@ begin
     failed := false;
     begin perform public.admin_adjust_mp(u3, 10, 'nope'); exception when others then failed := true; end;
     assert failed, 'non-admins blocked';
+    update public.profiles set is_admin = false where is_admin;  -- §34 one admin at a time
     update public.profiles set is_admin = true where id = u2;
     v_before := pg_temp.mp(u3);
     perform public.admin_adjust_mp(u3, -10, 'test adjust');
@@ -665,7 +725,10 @@ begin
     begin perform public.set_username('guest_impostor'); exception when others then failed := true; end;
     assert failed, 'guest_ handles are reserved';
     assert public.set_username('t_gary') = 't_gary', 'the new member claims a handle';
-    assert pg_temp.as_client(u1, format('exists (select 1 from public.leaderboard where id = %L and not is_guest)', g1)), 'and now shows on the leaderboard';
+    assert (select access from public.profiles where id = g1) = 'pending', '§34 a guest who signs up waits for approval';
+    assert not pg_temp.as_client(u1, format('exists (select 1 from public.leaderboard where id = %L)', g1)), 'still hidden while pending';
+    update public.profiles set access = 'approved' where id = g1;
+    assert pg_temp.as_client(u1, format('exists (select 1 from public.leaderboard where id = %L and not is_guest)', g1)), 'and once approved shows on the leaderboard';
     failed := false;
     begin perform public.discard_guest(); exception when others then failed := true; end;
     assert failed, 'members cannot be released like a guest';

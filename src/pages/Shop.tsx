@@ -78,7 +78,7 @@ export default function Shop() {
     play('chest')
     push({
       tone: 'celebrate', croc: 'happy', title: `${c.name} is yours!`,
-      body: c.type === 'den' ? 'Find it in your den under Decorate.' : c.type === 'app_theme' ? 'Switch to it in Settings → App colours.' : 'Equip it in Settings → wardrobe.',
+      body: c.type === 'den' ? 'Find it in your den under Decorate.' : c.type === 'app_theme' ? 'Switch to it in Settings → Look.' : 'Equip it in Settings → Critter or Look.',
     })
     refreshOwned()
     void refreshProfile()

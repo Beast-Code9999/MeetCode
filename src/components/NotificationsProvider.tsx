@@ -122,6 +122,14 @@ export function NotificationsProvider({ children }: { children: ReactNode }) {
           play('mission')
           push({ tone: 'success', croc: 'chomp', title: `Your nudge worked! ${p.who} is coding`, body: '+10 XP for both of you' })
           break
+        case 'access_request':
+          play('pop')
+          push({ emoji: '🚪', title: `${p.from} wants to join`, body: String(p.note ?? ''), actions: [{ label: 'Review', primary: true, onClick: () => navigate('/admin') }] })
+          break
+        case 'access_approved':
+          play('rankup')
+          push({ tone: 'celebrate', croc: 'happy', title: "You're in! Welcome to the swamp 🎉", body: 'Hatch a few problems and say g\'day in Swamp Chat.', actions: [{ label: 'Say g\'day', primary: true, onClick: () => navigate('/chat') }] })
+          break
         case 'den_like':
           play('coin')
           push({ tone: 'celebrate', emoji: '🏠', title: `${p.from} thinks your den is cosy! 🔥`, body: '+5 coins', actions: [{ label: 'Open den', primary: true, onClick: () => navigate('/den') }] })

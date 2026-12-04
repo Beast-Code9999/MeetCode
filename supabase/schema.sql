@@ -53,6 +53,25 @@ alter table public.profiles add constraint profiles_status_len check (status is 
 alter table public.profiles add column if not exists is_guest bool not null default false;
 create index if not exists profiles_guest_idx on public.profiles (created_at) where is_guest;
 
+-- §34 Invite-only: every real account waits for the admin's OK. Existing rows were 'approved' when the column
+-- arrived; new sign-ups (and guests who upgrade) start 'pending'. is_member = can be seen and play socially.
+alter table public.profiles add column if not exists access text not null default 'approved';
+alter table public.profiles alter column access set default 'pending';
+alter table public.profiles drop constraint if exists profiles_access_check;
+alter table public.profiles add constraint profiles_access_check check (access in ('pending', 'approved', 'rejected', 'banned'));
+alter table public.profiles add column if not exists access_note text;
+alter table public.profiles add column if not exists access_requested_at timestamptz;
+alter table public.profiles add column if not exists access_reviewed_at timestamptz;
+alter table public.profiles add column if not exists is_member bool generated always as (not is_guest and access = 'approved') stored;
+create index if not exists profiles_pending_idx on public.profiles (access_requested_at) where access = 'pending' and not is_guest;
+-- §34 exactly one admin (the owner). is_admin is never client-writable; set it once in the SQL editor.
+do $$
+begin
+  if (select count(*) from public.profiles where is_admin) <= 1 then
+    create unique index if not exists profiles_one_admin on public.profiles ((true)) where is_admin;
+  end if;
+end $$;
+
 create table if not exists public.problems_meta (
   id text primary key,
   difficulty text not null check (difficulty in ('Easy', 'Medium', 'Hard')),
@@ -520,7 +539,8 @@ create or replace function public.handle_user_upgraded()
 returns trigger language plpgsql security definer set search_path = '' as $$
 begin
   update public.profiles
-  set is_guest = false, avatar_url = coalesce(avatar_url, new.raw_user_meta_data ->> 'avatar_url')
+  set is_guest = false, avatar_url = coalesce(avatar_url, new.raw_user_meta_data ->> 'avatar_url'),
+      access = 'pending', access_requested_at = null  -- §34 a guest who signs up still needs the admin's OK
   where id = new.id and is_guest;
   return new;
 end;
@@ -551,7 +571,7 @@ select p.id, p.username, p.avatar_url, p.mp, p.prestige, p.streak, p.best_streak
 from public.profiles p
 -- Guests (§25) never show up for anyone else; a guest gets their own row (is_guest = true) so their
 -- stats work, and the client keeps it off the board.
-where p.username is not null and (not p.is_guest or p.id = (select auth.uid()));
+where p.username is not null and (p.is_member or p.id = (select auth.uid()));
 
 -- ═════════════════════════════════════════════════════════════ RLS
 do $$
@@ -590,7 +610,7 @@ end $$;
 -- §25 guests are invisible: everyone reads members' rows, and a guest also reads their own.
 -- (The subquery runs under profiles' own policy, which already hides other people's guests.)
 select pg_temp.policy('profiles readable', 'profiles',
-  'for select to authenticated using (id = (select auth.uid()) or not is_guest)');
+  'for select to authenticated using (id = (select auth.uid()) or is_member)');
 do $$
 declare t text;
 begin
@@ -598,7 +618,7 @@ begin
   loop
     perform pg_temp.policy(t || ' readable', t, format($p$for select to authenticated using (
       user_id = (select auth.uid())
-      or exists (select 1 from public.profiles o where o.id = %I.user_id and not o.is_guest))$p$, t));
+      or exists (select 1 from public.profiles o where o.id = %I.user_id and o.is_member))$p$, t));
   end loop;
 end $$;
 
@@ -619,7 +639,7 @@ select pg_temp.policy('profiles update own', 'profiles',
 -- Own submissions always; others' only for problems you have solved yourself (§11.4 / §20.2).
 select pg_temp.policy('submissions read', 'submissions', $p$for select to authenticated using (
   user_id = (select auth.uid())
-  or (exists (select 1 from public.profiles o where o.id = submissions.user_id and not o.is_guest)  -- §25 a guest's code is theirs alone
+  or (exists (select 1 from public.profiles o where o.id = submissions.user_id and o.is_member)  -- §25 a guest's code is theirs alone
       and ((passed and exists (select 1 from public.solves s where s.user_id = (select auth.uid()) and s.problem_id = submissions.problem_id))
            or exists (select 1 from public.profiles a where a.id = (select auth.uid()) and a.is_admin)))  -- §21 admin moderation
 )$p$);
@@ -631,7 +651,7 @@ select pg_temp.policy('powerup_uses read own', 'powerup_uses',
 
 -- Reactions: write your own row only.
 select pg_temp.policy('feed_reactions write own', 'feed_reactions',
-  'for insert to authenticated with check (user_id = (select auth.uid()) and exists (select 1 from public.profiles me where me.id = (select auth.uid()) and not me.is_guest))');  -- §25 members only
+  'for insert to authenticated with check (user_id = (select auth.uid()) and exists (select 1 from public.profiles me where me.id = (select auth.uid()) and me.is_member))');  -- §25 members only
 select pg_temp.policy('feed_reactions update own', 'feed_reactions',
   'for update to authenticated using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()))');
 select pg_temp.policy('feed_reactions delete own', 'feed_reactions',
@@ -643,7 +663,7 @@ select pg_temp.policy('solution_reactions delete own', 'solution_reactions',
 -- You may only react to solutions you can see (i.e. you solved that problem too).
 select pg_temp.policy('solution_reactions write own', 'solution_reactions', $p$for insert to authenticated with check (
   user_id = (select auth.uid())
-  and exists (select 1 from public.profiles me where me.id = (select auth.uid()) and not me.is_guest)  -- §25 members only
+  and exists (select 1 from public.profiles me where me.id = (select auth.uid()) and me.is_member)  -- §25 members only
   and exists (select 1 from public.submissions sub join public.solves s on s.problem_id = sub.problem_id
               where sub.id = submission_id and sub.passed and s.user_id = (select auth.uid()))
 )$p$);
@@ -658,7 +678,7 @@ select pg_temp.policy('chat readable', 'chat_messages', $p$for select to authent
 )$p$);
 select pg_temp.policy('chat_reactions readable', 'chat_reactions', 'for select to authenticated using (true)');
 select pg_temp.policy('chat_reactions write own', 'chat_reactions',
-  'for insert to authenticated with check (user_id = (select auth.uid()) and exists (select 1 from public.profiles me where me.id = (select auth.uid()) and not me.is_guest))');  -- §25 members only
+  'for insert to authenticated with check (user_id = (select auth.uid()) and exists (select 1 from public.profiles me where me.id = (select auth.uid()) and me.is_member))');  -- §25 members only
 select pg_temp.policy('chat_reactions update own', 'chat_reactions',
   'for update to authenticated using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()))');
 select pg_temp.policy('chat_reactions delete own', 'chat_reactions',

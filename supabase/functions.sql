@@ -52,7 +52,7 @@ returns bigint language plpgsql security definer set search_path = '' as $$
 declare v_id bigint;
 begin
   -- §25: nothing a guest does reaches the feed (or Discord, which reads from it).
-  if public.is_guest(p_actor) or public.is_guest(p_target) then return null; end if;
+  if not public.is_member(p_actor) or (p_target is not null and not public.is_member(p_target)) then return null; end if;  -- §34 pending accounts too
   insert into public.feed_events (type, actor, target, payload)
   values (p_type, p_actor, p_target,
           coalesce(p_payload, '{}') || jsonb_build_object('actor_name', public.username_of(p_actor))
@@ -92,7 +92,7 @@ begin
 
   -- Rival overtakes: anyone whose rival is p_user and who just got passed…
   if v_new > v_old then
-    for v_rival in select id, mp from public.profiles where rival_id = p_user and mp >= v_old and mp < v_new and not is_guest loop
+    for v_rival in select id, mp from public.profiles where rival_id = p_user and mp >= v_old and mp < v_new and is_member loop
       perform public.notify(v_rival.id, 'rival_overtake', jsonb_build_object('rival', public.username_of(p_user), 'gap', v_new - v_rival.mp));
       perform public.post_feed('rival_overtake', p_user, v_rival.id, jsonb_build_object('mp', v_new));
     end loop;
@@ -182,12 +182,21 @@ returns bool language sql stable security definer set search_path = '' as $$
 $$;
 
 -- Social and shared actions are for members. The 'guest' hint tells the client to offer sign-up.
+-- §34 a real, approved account (the admin always counts)
+create or replace function public.is_member(p_user uuid)
+returns bool language sql stable security definer set search_path = '' as $$
+  select coalesce((select is_member or is_admin from public.profiles where id = p_user), false);
+$$;
+
 create or replace function public.assert_member(p_what text)
 returns void language plpgsql stable security definer set search_path = '' as $$
 begin
   if auth.uid() is null then raise exception 'Not authenticated'; end if;
   if public.is_guest(auth.uid()) then
     raise exception 'Sign up to %', p_what using hint = 'guest';
+  end if;
+  if not public.is_member(auth.uid()) then
+    raise exception 'Your account is waiting for approval' using hint = 'pending';
   end if;
 end;
 $$;
@@ -341,7 +350,7 @@ declare v_uid uuid := auth.uid(); v_prof record;
 begin
   perform public.assert_member('pick a rival');
   if p_rival = v_uid then raise exception 'You cannot be your own rival (deep, though)'; end if;
-  if p_rival is not null and not exists (select 1 from public.profiles where id = p_rival and username is not null and not is_guest) then
+  if p_rival is not null and not exists (select 1 from public.profiles where id = p_rival and username is not null and is_member) then
     raise exception 'No such player';
   end if;
   select rival_id, rival_changed_at into v_prof from public.profiles where id = v_uid for update;
@@ -537,7 +546,7 @@ create or replace function public.is_comeback(p_user uuid)
 returns bool language sql stable set search_path = '' as $$
   with me as (select mp from public.profiles where id = p_user),
        n as (select count(*) as total, count(*) filter (where p.mp > (select mp from me)) as above
-             from public.profiles p where p.username is not null and (not p.is_guest or p.id = p_user))
+             from public.profiles p where p.username is not null and (p.is_member or p.id = p_user))
   select total >= 3 and above::numeric >= (total - 1) * 0.75 from n;
 $$;
 
@@ -677,7 +686,7 @@ declare
 begin
   select * into v_row from public.group_goals where week_start = v_week;
   if found then return v_row; end if;
-  select count(distinct s.user_id) into v_active from public.submissions s join public.profiles p on p.id = s.user_id and not p.is_guest
+  select count(distinct s.user_id) into v_active from public.submissions s join public.profiles p on p.id = s.user_id and p.is_member
   where s.created_at >= public.darwin_midnight(v_week) - interval '14 days' and s.created_at < public.darwin_midnight(v_week) + interval '7 days';
   insert into public.group_goals (week_start, target) values (v_week, greatest(10, v_active * 3)) on conflict do nothing;
   select * into v_row from public.group_goals where week_start = v_week;
@@ -688,7 +697,7 @@ $$;
 create or replace function public.group_goal_progress(p_week date)
 returns int language sql stable set search_path = '' as $$
   select count(*)::int from (
-    select distinct s.user_id, s.problem_id from public.submissions s join public.profiles p on p.id = s.user_id and not p.is_guest
+    select distinct s.user_id, s.problem_id from public.submissions s join public.profiles p on p.id = s.user_id and p.is_member
     where s.passed and s.created_at >= public.darwin_midnight(p_week) and s.created_at < public.darwin_midnight(p_week) + interval '7 days') x;
 $$;
 
@@ -697,7 +706,7 @@ returns jsonb language plpgsql security definer set search_path = '' as $$
 declare v_goal public.group_goals := public.ensure_group_goal(null); v_mvp record;
 begin
   select s.user_id, count(distinct s.problem_id) as n into v_mvp from public.submissions s
-  join public.profiles p on p.id = s.user_id and not p.is_guest
+  join public.profiles p on p.id = s.user_id and p.is_member
   where s.passed and s.created_at >= public.darwin_midnight(v_goal.week_start)
   group by s.user_id order by n desc, min(s.created_at) limit 1;
   return to_jsonb(v_goal) || jsonb_build_object(
@@ -815,8 +824,8 @@ begin
       v_breakdown := v_breakdown || jsonb_build_object('key', 'base', 'label', case when v_meta.is_boss then 'Boss' else 'Base' end, 'value', v_base);
 
       -- First Blood is a group thing (§25): guests can't take it and their solves don't block it.
-      if not v_prof.is_guest and not exists (select 1 from public.solves s join public.profiles o on o.id = s.user_id
-                                             where s.problem_id = p_problem_id and not o.is_guest) then
+      if v_prof.is_member and not exists (select 1 from public.solves s join public.profiles o on o.id = s.user_id
+                                             where s.problem_id = p_problem_id and o.is_member) then
         v_pct := v_pct + 50; v_bonuses := v_bonuses || 'first_blood'::text;
         v_breakdown := v_breakdown || jsonb_build_object('key', 'first_blood', 'label', 'First Blood', 'emoji', '🩸', 'pct', 50);
         perform public.post_feed('first_blood', v_uid, null, jsonb_build_object('problem_id', p_problem_id, 'title', v_meta.title));
@@ -875,12 +884,12 @@ begin
     end if;
 
     -- Crowns, bounties and the Mega Croc are shared territory: members only (§25).
-    if not v_prof.is_guest then
+    if v_prof.is_member then
       v_crown := public.check_crown(v_uid, p_problem_id, v_sub_id, p_runtime_ms, v_len);
       v_bounties := public.claim_bounties(v_uid, p_problem_id);
     end if;
     v_quests := public.check_quests(v_uid, p_problem_id);
-    if not v_prof.is_guest then
+    if v_prof.is_member then
       perform public.ensure_group_goal(null);
       update public.group_goals set progress = public.group_goal_progress(week_start)
       where week_start = (public.darwin_week_start() at time zone 'Australia/Darwin')::date;
@@ -959,7 +968,7 @@ begin
   perform public.assert_member('duel your mates');
   if p_opponent = v_uid then raise exception 'Dueling yourself is just called practice'; end if;
   if p_difficulty not in ('Easy', 'Medium', 'Hard', 'Random') then raise exception 'Bad difficulty'; end if;
-  if not exists (select 1 from public.profiles where id = p_opponent and username is not null and not is_guest) then raise exception 'No such player'; end if;
+  if not exists (select 1 from public.profiles where id = p_opponent and username is not null and is_member) then raise exception 'No such player'; end if;
   perform public.expire_duels();
   if exists (select 1 from public.duels where status in ('pending', 'active')
              and ((challenger = v_uid and opponent = p_opponent) or (challenger = p_opponent and opponent = v_uid))) then
@@ -1247,7 +1256,7 @@ begin
   if v_goal.closed then return to_jsonb(v_goal); end if;
   update public.group_goals set progress = v_progress, completed = v_progress >= target, closed = true where week_start = v_week;
   if v_progress >= v_goal.target then
-    for r in select distinct s.user_id from public.submissions s join public.profiles p on p.id = s.user_id and not p.is_guest
+    for r in select distinct s.user_id from public.submissions s join public.profiles p on p.id = s.user_id and p.is_member
              where s.passed and s.created_at >= public.darwin_midnight(v_week) and s.created_at < public.darwin_midnight(v_week) + interval '7 days' loop
       perform public.award_mp(r.user_id, 30, 'group_goal', 'group_goal', v_week::text);
       perform public.award_xp(r.user_id, 100, 'group_goal');
@@ -1282,7 +1291,7 @@ begin
   insert into public.season_results (week_start, user_id, mp_gained, place)
   select v_week, user_id, gained, row_number() over (order by gained desc, first_at)
   from (select e.user_id, sum(e.delta)::int as gained, min(e.created_at) as first_at from public.mp_events e
-        join public.profiles p on p.id = e.user_id and not p.is_guest  -- §25
+        join public.profiles p on p.id = e.user_id and p.is_member  -- §25
         where e.delta > 0 and e.created_at >= v_from and e.created_at < v_to group by e.user_id) g
   where gained > 0;
   get diagnostics v_n = row_count;
@@ -1300,7 +1309,7 @@ begin
 
   -- 📜 Novelist: longest accepted solution of the week (opted-out players are skipped).
   select s.user_id into v_novelist from public.submissions s join public.profiles p on p.id = s.user_id
-  where s.passed and s.created_at >= v_from and s.created_at < v_to and not p.shame_opt_out and not p.is_guest and s.user_id is distinct from v_champ
+  where s.passed and s.created_at >= v_from and s.created_at < v_to and not p.shame_opt_out and p.is_member and s.user_id is distinct from v_champ
   order by s.code_length desc limit 1;
   if v_novelist is not null then
     update public.profiles set title = '📜 Novelist', title_expires_at = v_title_until where id = v_novelist;
@@ -1320,7 +1329,7 @@ begin
   -- 🧼 Clean Coder: most-🔥'd solution of the week.
   select s.user_id, s.problem_id, count(*) as fires into v_clean
   from public.solution_reactions sr join public.submissions s on s.id = sr.submission_id
-  join public.profiles p on p.id = s.user_id and not p.is_guest
+  join public.profiles p on p.id = s.user_id and p.is_member
   where sr.emoji = '🔥' and s.created_at >= v_from and s.created_at < v_to
   group by s.id, s.user_id, s.problem_id order by count(*) desc, min(sr.created_at) limit 1;
   if v_clean.user_id is not null then
@@ -1760,7 +1769,7 @@ declare r record; v_n int := 0;
 begin
   for r in select distinct p.id from public.profiles p
            where p.username in (select lower(m[1]) from regexp_matches(coalesce(p_text, ''), '@([A-Za-z0-9_]{3,20})', 'g') m)
-             and p.id <> p_from and not p.is_guest
+             and p.id <> p_from and p.is_member
            limit 5 loop
     perform public.notify(r.id, 'mention', coalesce(p_ctx, '{}') || jsonb_build_object('by', public.username_of(p_from), 'snippet', left(p_text, 140)));
     v_n := v_n + 1;
@@ -1825,7 +1834,7 @@ begin
       raise exception 'Solve it yourself first, then roast away';
     end if;
   elsif p_type = 'profile' then
-    if p_target !~ '^[0-9a-f-]{36}$' or not exists (select 1 from public.profiles where id = p_target::uuid and username is not null and not is_guest) then
+    if p_target !~ '^[0-9a-f-]{36}$' or not exists (select 1 from public.profiles where id = p_target::uuid and username is not null and is_member) then
       raise exception 'No such player';
     end if;
     v_owner := p_target::uuid;
@@ -1859,7 +1868,7 @@ declare v_uid uuid := auth.uid(); v_today timestamptz := public.darwin_midnight(
 begin
   perform public.assert_member('hype your mates');
   if p_to = v_uid then raise exception 'Self-hype is just confidence'; end if;
-  if not exists (select 1 from public.profiles where id = p_to and username is not null and not is_guest) then raise exception 'No such player'; end if;
+  if not exists (select 1 from public.profiles where id = p_to and username is not null and is_member) then raise exception 'No such player'; end if;
   if exists (select 1 from public.social_actions where kind = 'hype' and from_user = v_uid and to_user = p_to and created_at >= v_today) then
     raise exception 'You already hyped % today', public.username_of(p_to);
   end if;
@@ -1883,8 +1892,8 @@ declare v_uid uuid := auth.uid(); v_today date := public.darwin_today(); v_targe
 begin
   perform public.assert_member('nudge your mates');
   if p_to = v_uid then raise exception 'Nudging yourself? Just go code!'; end if;
-  select username, streak, last_active_day, is_guest into v_target from public.profiles where id = p_to;
-  if v_target.username is null or v_target.is_guest then raise exception 'No such player'; end if;
+  select username, streak, last_active_day, is_member into v_target from public.profiles where id = p_to;
+  if v_target.username is null or not v_target.is_member then raise exception 'No such player'; end if;
   if v_target.last_active_day = v_today then raise exception '% already coded today 💪', v_target.username; end if;
   if exists (select 1 from public.social_actions where kind = 'nudge' and from_user = v_uid and to_user = p_to
              and created_at >= public.darwin_midnight(v_today)) then
@@ -2108,7 +2117,7 @@ returns jsonb language sql stable security definer set search_path = '' as $$
     'hypes_received', (select count(*) from public.social_actions where kind = 'hype' and to_user = p_user),
     'hypes_week', (select count(*) from public.social_actions where kind = 'hype' and to_user = p_user and created_at >= public.darwin_week_start()),
     'guestbook', (select count(*) from public.comments where target_type = 'profile' and target_id = p_user::text))
-  where not public.is_guest(p_user) or p_user = auth.uid();  -- §25 guests are invisible
+  where public.is_member(p_user) or p_user = auth.uid();  -- §25 guests are invisible
 $$;
 
 -- 📰 The Billabong Bugle: one week of group stats for the newspaper page.
@@ -2118,7 +2127,7 @@ declare
   v_week date := coalesce(p_week, (public.darwin_week_start() at time zone 'Australia/Darwin')::date);
   v_from timestamptz := public.darwin_midnight(v_week);
   v_to timestamptz := public.darwin_midnight(v_week) + interval '7 days';
-  v_members uuid[] := array(select id from public.profiles where not is_guest);  -- §25
+  v_members uuid[] := array(select id from public.profiles where is_member);  -- §25
   top3 jsonb;
 begin
   return jsonb_build_object(
@@ -2153,9 +2162,9 @@ begin
     'shame', (select jsonb_build_object('n', count(*), 'top', (select payload ->> 'actor_name' from public.feed_events
                 where type = 'shame' and created_at >= v_from and created_at < v_to group by 1 order by count(*) desc limit 1))
         from public.feed_events where type = 'shame' and created_at >= v_from and created_at < v_to),
-    'streak_king', (select jsonb_build_object('username', username, 'n', streak) from public.profiles where username is not null and not is_guest and streak > 0 order by streak desc limit 1),
+    'streak_king', (select jsonb_build_object('username', username, 'n', streak) from public.profiles where username is not null and is_member and streak > 0 order by streak desc limit 1),
     'quests', (select count(*) from public.quests_progress where completed_at >= v_from and completed_at < v_to and user_id = any(v_members)),
-    'newbies', coalesce((select jsonb_agg(username) from public.profiles where username is not null and not is_guest and created_at >= v_from and created_at < v_to), '[]'),
+    'newbies', coalesce((select jsonb_agg(username) from public.profiles where username is not null and is_member and created_at >= v_from and created_at < v_to), '[]'),
     'rank_ups', coalesce((select jsonb_agg(x) from (select payload ->> 'actor_name' as username, payload ->> 'tier' as tier from public.feed_events
         where type = 'rank_up' and created_at >= v_from and created_at < v_to order by created_at desc limit 5) x), '[]'),
     'goal', (select jsonb_build_object('target', target, 'progress', public.group_goal_progress(v_week)) from public.group_goals where week_start = v_week)
@@ -2168,7 +2177,7 @@ $$;
 create or replace function public.get_group_stats(p_since timestamptz)
 returns jsonb language sql stable security definer set search_path = '' as $$
   with members as (
-    select id from public.profiles where username is not null and (not is_guest or id = auth.uid())  -- §25
+    select id from public.profiles where username is not null and (is_member or id = auth.uid())  -- §25
   ),
   sub as materialized (
     select s.user_id, s.problem_id, s.language, s.passed, s.code_length, s.created_at
@@ -2237,7 +2246,7 @@ returns jsonb language sql stable security definer set search_path = '' as $$
       'progress', least(q.need, public.side_quest_progress(p_user, q.kind, q.problem_ids)),
       'claimed', exists (select 1 from public.side_quest_claims c where c.user_id = p_user and c.side_quest_id = q.id))), '{}'::jsonb)
   from public.side_quests q
-  where not public.is_guest(p_user) or p_user = auth.uid();  -- §25 guests are invisible
+  where public.is_member(p_user) or p_user = auth.uid();  -- §25 guests are invisible
 $$;
 
 -- ═════════════════════════════════════════════════════════════ 17. Chomp, the host (SPEC §32)
@@ -2274,12 +2283,12 @@ $$;
 create or replace function public.chomp_dare_target()
 returns int language sql stable security definer set search_path = '' as $$
   select least(3, greatest(2, (select count(distinct s.user_id)::int from public.submissions s join public.profiles p on p.id = s.user_id
-                                where not p.is_guest and s.created_at > now() - interval '7 days')));
+                                where p.is_member and s.created_at > now() - interval '7 days')));
 $$;
 
 create or replace function public.chomp_dare_solvers(p_day date)
 returns table (user_id uuid, at timestamptz) language sql stable security definer set search_path = '' as $$
-  select s.user_id, min(s.created_at) from public.submissions s join public.profiles p on p.id = s.user_id and not p.is_guest
+  select s.user_id, min(s.created_at) from public.submissions s join public.profiles p on p.id = s.user_id and p.is_member
   where s.passed and s.problem_id = (select problem_id from public.daily_problems where day = p_day)
     and s.created_at >= public.darwin_midnight(p_day) and s.created_at < public.darwin_midnight(p_day) + interval '1 day'
   group by s.user_id;
@@ -2303,9 +2312,9 @@ begin
       'mine', case when me.user_id is null then null else jsonb_build_object('choice', me.choice, 'correct', me.correct) end,
       'answer', case when me.user_id is not null then q.answer end,
       'explain', case when me.user_id is not null then q.explain end,
-      'answers', (select count(*) from public.chomp_quiz_answers a join public.profiles p on p.id = a.user_id and not p.is_guest where a.day = v_day),
-      'right', (select count(*) from public.chomp_quiz_answers a join public.profiles p on p.id = a.user_id and not p.is_guest where a.day = v_day and a.correct),
-      'winner', (select p.username from public.chomp_quiz_answers a join public.profiles p on p.id = a.user_id and not p.is_guest
+      'answers', (select count(*) from public.chomp_quiz_answers a join public.profiles p on p.id = a.user_id and p.is_member where a.day = v_day),
+      'right', (select count(*) from public.chomp_quiz_answers a join public.profiles p on p.id = a.user_id and p.is_member where a.day = v_day and a.correct),
+      'winner', (select p.username from public.chomp_quiz_answers a join public.profiles p on p.id = a.user_id and p.is_member
                  where a.day = v_day and a.correct order by a.created_at limit 1)) end,
     'dare', jsonb_build_object(
       'target', public.chomp_dare_target(),
@@ -2400,7 +2409,7 @@ returns jsonb language sql stable security definer set search_path = '' as $$
         select pr.username, l.created_at from public.den_likes l join public.profiles pr on pr.id = l.user_id
         where l.owner = p.id order by l.created_at desc limit 8) q), '[]'::jsonb))
   from public.profiles p left join public.dens d on d.user_id = p.id
-  where lower(p.username) = lower(p_username) and auth.uid() is not null and (not p.is_guest or p.id = auth.uid());
+  where lower(p.username) = lower(p_username) and auth.uid() is not null and (p.is_member or p.id = auth.uid());
 $$;
 
 -- 🔥 Cosy! Once per friend per den; the owner gets +5 coins and a ping the first time each friend does it.
@@ -2410,7 +2419,7 @@ declare v_uid uuid := auth.uid(); v_name text; v_n int;
 begin
   perform public.assert_member('cheer a den');
   if p_owner = v_uid then raise exception 'You can''t cosy your own den 😄'; end if;
-  if not exists (select 1 from public.profiles where id = p_owner and not is_guest) then raise exception 'No such den'; end if;
+  if not exists (select 1 from public.profiles where id = p_owner and is_member) then raise exception 'No such den'; end if;
   insert into public.den_likes (owner, user_id) values (p_owner, v_uid) on conflict do nothing;
   if found then
     select username into v_name from public.profiles where id = v_uid;
@@ -2419,6 +2428,124 @@ begin
   end if;
   select count(*) into v_n from public.den_likes where owner = p_owner;
   return jsonb_build_object('likes', v_n);
+end;
+$$;
+
+-- ═════════════════════════════════════════════════════════════ 19. Invite-only + admin (SPEC §34)
+-- A new account says who they are; the admin gets a ping. Calling again just updates the note.
+create or replace function public.request_access(p_note text)
+returns jsonb language plpgsql security definer set search_path = '' as $$
+declare v_uid uuid := auth.uid(); v_me record; v_note text := left(btrim(coalesce(p_note, '')), 300); a record;
+begin
+  if v_uid is null then raise exception 'Not authenticated'; end if;
+  select * into v_me from public.profiles where id = v_uid;
+  if v_me.is_guest then raise exception 'Sign up first' using hint = 'guest'; end if;
+  if v_me.username is null then raise exception 'Pick a username first'; end if;
+  if v_me.access <> 'pending' then raise exception 'Your request was already answered'; end if;
+  if char_length(v_note) < 3 then raise exception 'Tell Jason who you are (a few words is fine)'; end if;
+  update public.profiles set access_note = v_note, access_requested_at = coalesce(access_requested_at, now()) where id = v_uid;
+  if v_me.access_requested_at is null then
+    for a in select id from public.profiles where is_admin loop
+      perform public.notify(a.id, 'access_request', jsonb_build_object('from', v_me.username, 'note', v_note));
+    end loop;
+  end if;
+  return jsonb_build_object('requested_at', coalesce(v_me.access_requested_at, now()));
+end;
+$$;
+
+-- Everyone with a real account (pending first), with what the admin needs to decide. Guests are just counted.
+create or replace function public.admin_users()
+returns jsonb language plpgsql stable security definer set search_path = '' as $$
+begin
+  perform public.assert_admin();
+  return jsonb_build_object(
+    'users', coalesce((select jsonb_agg(x order by (x ->> 'access') <> 'pending', x ->> 'access_requested_at' desc nulls last, x ->> 'created_at' desc) from (
+      select jsonb_build_object(
+        'id', p.id, 'username', p.username, 'avatar_url', p.avatar_url, 'croc', p.croc, 'equipped', p.equipped,
+        'email', u.email, 'provider', coalesce(u.raw_app_meta_data ->> 'provider', 'email'),
+        'created_at', p.created_at, 'last_sign_in_at', u.last_sign_in_at,
+        'access', p.access, 'access_note', p.access_note, 'access_requested_at', p.access_requested_at, 'access_reviewed_at', p.access_reviewed_at,
+        'is_admin', p.is_admin, 'mp', p.mp, 'coins', p.coins, 'xp', p.xp, 'streak', p.streak, 'freezes', p.freezes,
+        'status', p.status, 'last_active_day', p.last_active_day,
+        'solved', (select count(*) from public.solves s where s.user_id = p.id)) as x
+      from public.profiles p left join auth.users u on u.id = p.id
+      where not p.is_guest) q), '[]'::jsonb),
+    'guests', (select count(*) from public.profiles where is_guest),
+    'guests_week', (select count(*) from public.profiles where is_guest and created_at >= now() - interval '7 days'));
+end;
+$$;
+
+-- The navbar badge: how many people are waiting at the gate (admin only; 0 for everyone else).
+create or replace function public.admin_pending_count()
+returns int language sql stable security definer set search_path = '' as $$
+  select case when coalesce((select is_admin from public.profiles where id = auth.uid()), false)
+    then (select count(*)::int from public.profiles where access = 'pending' and not is_guest and username is not null) else 0 end;
+$$;
+
+-- Approve / reject / ban / back to pending. The person gets a ping either way.
+create or replace function public.admin_set_access(p_user uuid, p_access text)
+returns void language plpgsql security definer set search_path = '' as $$
+declare v_old text;
+begin
+  perform public.assert_admin();
+  if p_user = auth.uid() then raise exception 'You can''t change your own access'; end if;
+  if p_access not in ('pending', 'approved', 'rejected', 'banned') then raise exception 'Unknown access %', p_access; end if;
+  select access into v_old from public.profiles where id = p_user and not is_guest;
+  if not found then raise exception 'No such account'; end if;
+  if v_old = p_access then return; end if;
+  update public.profiles set access = p_access, access_reviewed_at = now() where id = p_user;
+  if p_access in ('approved', 'rejected', 'banned') then
+    perform public.notify(p_user, 'access_' || p_access, '{}');
+  end if;
+end;
+$$;
+
+-- Edit an account: rename, fix the status line, set coins / streak / freezes. (MP has its own audited tool.)
+create or replace function public.admin_update_user(p_user uuid, p_username text default null, p_status text default null,
+  p_coins int default null, p_streak int default null, p_freezes int default null, p_note text default null)
+returns jsonb language plpgsql security definer set search_path = '' as $$
+declare v_name text := lower(btrim(coalesce(p_username, ''))); v_coins int;
+begin
+  perform public.assert_admin();
+  if not exists (select 1 from public.profiles where id = p_user) then raise exception 'No such account'; end if;
+  if v_name <> '' then
+    if v_name !~ '^[a-z0-9_]{3,20}$' then raise exception 'Username must be 3–20 characters: a–z, 0–9 or _'; end if;
+    if v_name = 'chomp' or v_name ~ '^guest_' then raise exception 'That name is reserved'; end if;
+    if exists (select 1 from public.profiles where username = v_name and id <> p_user) then raise exception 'That username is taken'; end if;
+    update public.profiles set username = v_name where id = p_user;
+  end if;
+  if p_status is not null then
+    update public.profiles set status = nullif(left(btrim(p_status), 80), '') where id = p_user;
+  end if;
+  if p_coins is not null then
+    if p_coins < 0 or p_coins > 100000 then raise exception 'Coins must be 0–100000'; end if;
+    select coins into v_coins from public.profiles where id = p_user;
+    if p_coins <> v_coins then perform public.award_coins(p_user, p_coins - v_coins, 'admin:' || coalesce(nullif(btrim(p_note), ''), 'edit')); end if;
+  end if;
+  if p_streak is not null then
+    if p_streak < 0 or p_streak > 3650 then raise exception 'Streak must be 0–3650'; end if;
+    update public.profiles set streak = p_streak, best_streak = greatest(best_streak, p_streak) where id = p_user;
+  end if;
+  if p_freezes is not null then
+    if p_freezes < 0 or p_freezes > 3 then raise exception 'Freezes must be 0–3'; end if;
+    update public.profiles set freezes = p_freezes where id = p_user;
+  end if;
+  return (select jsonb_build_object('username', username, 'coins', coins, 'streak', streak, 'freezes', freezes, 'status', status) from public.profiles where id = p_user);
+end;
+$$;
+
+-- Remove an account for good (auth user + everything that cascades from the profile). Never the admin.
+create or replace function public.admin_delete_user(p_user uuid, p_confirm text)
+returns void language plpgsql security definer set search_path = '' as $$
+declare v_name text;
+begin
+  perform public.assert_admin();
+  if p_user = auth.uid() or coalesce((select is_admin from public.profiles where id = p_user), false) then raise exception 'You can''t delete the admin'; end if;
+  select coalesce(username, '') into v_name from public.profiles where id = p_user;
+  if not found then raise exception 'No such account'; end if;
+  if p_confirm is distinct from v_name then raise exception 'Type the username to confirm'; end if;
+  delete from auth.users where id = p_user;
+  delete from public.profiles where id = p_user;  -- in case the profile outlived its auth user
 end;
 $$;
 
@@ -2450,7 +2577,9 @@ grant execute on function
   public.my_side_quests(), public.claim_side_quest(text),
   public.get_profile_extras(uuid, int), public.get_bugle(date), public.get_group_stats(timestamptz), public.get_side_quests_of(uuid),
   public.chomp_reply(bigint, text), public.chomp_today(), public.answer_chomp_quiz(int), public.claim_chomp_dare(),
-  public.save_den(jsonb, text, text), public.get_den(text), public.like_den(uuid)
+  public.save_den(jsonb, text, text), public.get_den(text), public.like_den(uuid),
+  public.request_access(text), public.admin_users(), public.admin_pending_count(), public.admin_set_access(uuid, text),
+  public.admin_update_user(uuid, text, text, int, int, int, text), public.admin_delete_user(uuid, text)
 to authenticated;
 
 do $$

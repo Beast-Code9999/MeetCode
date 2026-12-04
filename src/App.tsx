@@ -20,6 +20,7 @@ import QuestHome from './pages/QuestHome'
 import Login from './pages/Login'
 import Onboarding from './pages/Onboarding'
 import ClaimHandle from './pages/ClaimHandle'
+import AwaitingAccess from './pages/AwaitingAccess'
 
 const Problems = lazy(() => import('./pages/Problems'))
 const ProblemPage = lazy(() => import('./pages/Problem'))
@@ -49,6 +50,8 @@ function Gate() {
   // Guests hatch a critter but skip the handle (SPEC §25); once they sign up they claim a real one.
   if (!profile?.username) return <Onboarding />
   if (!profile.is_guest && isPlaceholderHandle(profile.username)) return <ClaimHandle />
+  // SPEC §34 invite-only: real accounts wait at the gate until the admin approves them
+  if (!profile.is_guest && !profile.is_admin && profile.access !== 'approved') return <AwaitingAccess />
   return (
     <CosmeticsProvider>
       <ThemeSync />

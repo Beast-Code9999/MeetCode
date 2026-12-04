@@ -57,6 +57,7 @@ export default function Login() {
           <SpeechBubble tail="left" className="mb-8 max-w-[14rem]">G'day! I'm Chomp. Come hatch your very own critter.</SpeechBubble>
         </div>
         <motion.div initial={{ y: 30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.2 }} className="mt-4 w-full max-w-sm p-5" style={frame(PANEL_RAISED, 3, '#050b07')}>
+          <p className="mb-3 text-center font-ui text-sm text-zinc-200">🔒 MeetCode is invite-only. Sign in to <b className="text-white">request access</b>; Jason lets people in by hand.</p>
           <PixelButton block size="lg" tone="stone" onClick={() => void github()}>
             <GitHubMark />
             GitHub
@@ -79,7 +80,7 @@ export default function Login() {
             👻 Just let me play (guest)
           </PixelButton>
           <p className="mt-2 font-ui text-xs leading-snug text-zinc-200">
-            No sign-up. Progress saves in this browser and you stay hidden from the leaderboard. Sign up later and it all comes with you.
+            Just visiting? Try it right now, no account needed. Progress saves in this browser and you stay hidden from everyone.
           </p>
         </motion.div>
       </main>
