@@ -18,7 +18,8 @@ export function joinChannel(topic: string, opts: ChannelOpts, setup: (ch: Realti
   let cancelled = false
   const start = () => {
     if (cancelled) return
-    ch = supabase.channel(topic, opts)
+    // SPEC §34 every broadcast/presence topic is a private channel: the server only lets members in
+    ch = supabase.channel(topic, { ...opts, config: { ...opts?.config, private: true } })
     setup(ch)
   }
   const stale = supabase.getChannels().find((c) => c.topic === `realtime:${topic}`)

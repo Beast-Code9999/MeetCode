@@ -1,0 +1,11 @@
+# Cloudflare Pages security headers (SPEC §34).
+# script-src needs 'unsafe-eval' + 'wasm-unsafe-eval': the code runners execute your own solutions in Web Workers
+# (new Function for JavaScript, Pyodide/WebAssembly for Python). cdn.jsdelivr.net serves Pyodide and the Monaco editor.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-eval' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; img-src 'self' data: blob: https://avatars.githubusercontent.com; font-src 'self' data: https://cdn.jsdelivr.net; connect-src 'self' https://osxkxegcjtztlmjunqsl.supabase.co wss://osxkxegcjtztlmjunqsl.supabase.co https://cdn.jsdelivr.net; media-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  Cross-Origin-Opener-Policy: same-origin
+  Strict-Transport-Security: max-age=31536000; includeSubDomains

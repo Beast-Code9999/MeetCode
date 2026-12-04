@@ -17,7 +17,17 @@ const POLL_MS = 15_000
  */
 export default function AwaitingAccess() {
   const { profile, refreshProfile, signOut, continueAsGuest } = useAuth()
-  const [note, setNote] = useState(profile?.access_note ?? '')
+  const [note, setNote] = useState('')
+  const [sent, setSent] = useState('')
+  // your note lives in its own private table (SPEC §34)
+  useEffect(() => {
+    void supabase.from('access_requests').select('note').maybeSingle().then(({ data }) => {
+      if (data?.note) {
+        setSent(data.note)
+        setNote((n) => n || data.note)
+      }
+    })
+  }, [])
   const [editing, setEditing] = useState(!profile?.access_requested_at)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -42,6 +52,7 @@ export default function AwaitingAccess() {
     setBusy(false)
     if (error) return setError(error.message)
     setEditing(false)
+    setSent(note.trim())
     void refreshProfile()
   }
   const demo = async () => {
@@ -77,7 +88,7 @@ export default function AwaitingAccess() {
           ) : (
             <div className="space-y-2 text-sm">
               <p className="font-ui font-bold text-croc-200">⏳ Request sent {profile.access_requested_at ? timeAgo(profile.access_requested_at) : ''}</p>
-              <p className="rounded-lg bg-zinc-950/60 p-2 text-zinc-300 italic">“{profile.access_note}”</p>
+              <p className="rounded-lg bg-zinc-950/60 p-2 text-zinc-300 italic">“{sent}”</p>
               <button type="button" onClick={() => setEditing(true)} className="font-ui text-xs font-bold text-amber-300 underline">Edit my note</button>
             </div>
           ))}

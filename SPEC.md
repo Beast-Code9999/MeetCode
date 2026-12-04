@@ -707,7 +707,7 @@ the Bugle.
 - **Takes nothing shared**: no First Blood (and a guest's solve doesn't stop a member getting one), no crowns,
   no bounty claims, no Mega Croc progress or group-goal reward, no season placing or titles.
 - **Members only** (the server refuses with hint `guest`; the app opens the sign-up sheet instead): chat
-  (guests can read along), comments, reactions, hype, nudge, cheers, duels, rivals, bounties, Battle Royale,
+  (§34: guests no longer read it), comments, reactions, hype, nudge, cheers, duels, rivals, bounties, Battle Royale,
   Meet rooms and handles. Members can't hype, nudge, duel, mention or rival a guest either.
 
 ### 25.2 Signing up keeps everything
@@ -1122,3 +1122,24 @@ MeetCode is in Jason's portfolio, so real accounts are **invite-only**. The **gu
 | Account | Handle, sign-in method + email, member since, access, sign out (admin: Control room); guests get the save / leave card |
 
 The sections live in `src/components/settings/Sections.tsx`. New per-device toggles still go in `src/lib/prefs.ts`; give them a home in one of these tabs.
+
+### 34.4 Who may look (security pass, 2026-12-04)
+Three kinds of viewer, enforced in Postgres (RLS + every data-returning RPC), not just in the UI:
+
+| Viewer | Sees |
+|---|---|
+| Member (approved) / admin | Everything social: chat, comments, guestbooks, feed, dens, Bugle, presence, live rooms |
+| Guest (public demo) | "The board" only: leaderboard, friends' critters / MP / ranks, quest maps, stats, crowns, bounties, seasons. Chat, Bugle and friends' dens show a Members-only lock; guestbooks are hidden |
+| Waiting / rejected / banned | Their own rows only (the waiting screen) |
+
+- Helpers: `can_view()` (member or admin) and `can_view_board()` (+ guests), used by policies and RPCs.
+- Join notes live in `access_requests` (owner + admin only; not in Realtime), never on `profiles`.
+- `profiles.avatar_url` is not client-writable (set from GitHub at sign-up), so nobody can plant a tracking image.
+- Broadcast / presence topics are **private channels** (`joinChannel` sets `private: true`); `realtime.messages`
+  policies admit members only, and `duel:{id}` only its two duellists. Dashboard: Realtime → turn off
+  "Allow public access".
+- `public/_headers` ships a CSP (scripts: self + cdn.jsdelivr.net, with eval only because the runners execute
+  your own code), `frame-ancestors 'none'`, nosniff, HSTS and a strict referrer policy. New external hosts must
+  be added there.
+- Known trust limit: solutions run in the browser, so `submit_result` trusts the client's pass/fail (friends
+  trust). The admin can fix scores with the MP tool and delete submissions.

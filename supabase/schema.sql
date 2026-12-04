@@ -59,10 +59,24 @@ alter table public.profiles add column if not exists access text not null defaul
 alter table public.profiles alter column access set default 'pending';
 alter table public.profiles drop constraint if exists profiles_access_check;
 alter table public.profiles add constraint profiles_access_check check (access in ('pending', 'approved', 'rejected', 'banned'));
-alter table public.profiles add column if not exists access_note text;
 alter table public.profiles add column if not exists access_requested_at timestamptz;
 alter table public.profiles add column if not exists access_reviewed_at timestamptz;
 alter table public.profiles add column if not exists is_member bool generated always as (not is_guest and access = 'approved') stored;
+-- The note a new account writes to the admin lives in its own table (owner + admin only, not in Realtime),
+-- so it never travels with the profile row to other players.
+create table if not exists public.access_requests (
+  user_id uuid primary key references public.profiles (id) on delete cascade,
+  note text not null check (char_length(note) between 3 and 300),
+  updated_at timestamptz not null default now()
+);
+do $$
+begin
+  if exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'profiles' and column_name = 'access_note') then
+    insert into public.access_requests (user_id, note)
+    select id, access_note from public.profiles where char_length(access_note) between 3 and 300 on conflict do nothing;
+    alter table public.profiles drop column access_note;
+  end if;
+end $$;
 create index if not exists profiles_pending_idx on public.profiles (access_requested_at) where access = 'pending' and not is_guest;
 -- §34 exactly one admin (the owner). is_admin is never client-writable; set it once in the SQL editor.
 do $$
@@ -552,6 +566,20 @@ create trigger on_auth_user_upgraded
   for each row when (old.is_anonymous and not new.is_anonymous)
   execute function public.handle_user_upgraded();
 
+-- ═════════════════════════════════════════════════════════════ who may look (SPEC §34)
+-- can_view():       an approved member (or the admin): sees everything social.
+-- can_view_board(): members, plus guests (the public demo): the leaderboard, critters, quest maps and stats,
+--                   but not chat, comments, the feed, dens or presence.
+-- Accounts waiting for approval (or rejected / banned) get neither: only their own rows.
+create or replace function public.can_view()
+returns bool language sql stable security definer set search_path = '' as $$
+  select coalesce((select is_member or is_admin from public.profiles where id = (select auth.uid())), false);
+$$;
+create or replace function public.can_view_board()
+returns bool language sql stable security definer set search_path = '' as $$
+  select coalesce((select is_member or is_admin or is_guest from public.profiles where id = (select auth.uid())), false);
+$$;
+
 -- ═════════════════════════════════════════════════════════════ views (owner rights; aggregate without exposing rows)
 drop view if exists public.leaderboard_week;
 drop view if exists public.leaderboard;
@@ -571,7 +599,7 @@ select p.id, p.username, p.avatar_url, p.mp, p.prestige, p.streak, p.best_streak
 from public.profiles p
 -- Guests (§25) never show up for anyone else; a guest gets their own row (is_guest = true) so their
 -- stats work, and the client keeps it off the board.
-where p.username is not null and (p.is_member or p.id = (select auth.uid()));
+where p.username is not null and (p.id = (select auth.uid()) or (p.is_member and (select public.can_view_board())));
 
 -- ═════════════════════════════════════════════════════════════ RLS
 do $$
@@ -582,7 +610,8 @@ begin
     'discord_queue', 'duels', 'bounties', 'crowns', 'powerup_inventory', 'powerup_uses', 'hint_unlocks', 'badges',
     'solution_reactions', 'season_results', 'quests_progress', 'quests', 'cosmetics', 'user_cosmetics', 'pass_claims',
     'group_goals', 'arenas', 'arena_players', 'arena_rounds', 'chat_messages', 'chat_reactions', 'comments',
-    'social_actions', 'mission_claims', 'side_quests', 'side_quest_claims', 'chomp_quiz', 'chomp_quiz_answers', 'chomp_dare_claims', 'dens', 'den_likes']
+    'social_actions', 'mission_claims', 'side_quests', 'side_quest_claims', 'chomp_quiz', 'chomp_quiz_answers', 'chomp_dare_claims', 'dens', 'den_likes',
+    'access_requests']
   loop
     execute format('alter table public.%I enable row level security', t);
   end loop;
@@ -595,22 +624,39 @@ begin
   execute format('create policy %I on public.%I %s', p_name, p_table, p_sql);
 end $$;
 
--- Readable by every signed-in player.
+-- Game content: readable by every signed-in account.
 do $$
 declare t text;
 begin
-  foreach t in array array['problems_meta', 'daily_problems', 'feed_events',
-    'feed_reactions', 'bounties', 'crowns', 'solution_reactions', 'season_results',
-    'quests', 'cosmetics', 'group_goals', 'arenas', 'arena_players', 'arena_rounds', 'side_quests']
+  foreach t in array array['problems_meta', 'daily_problems', 'quests', 'cosmetics', 'group_goals', 'side_quests']
   loop
     perform pg_temp.policy(t || ' readable', t, 'for select to authenticated using (true)');
   end loop;
 end $$;
+-- The board (who holds what): members and guests, not accounts waiting at the gate.
+do $$
+declare t text;
+begin
+  foreach t in array array['bounties', 'crowns', 'season_results', 'arenas', 'arena_players', 'arena_rounds']
+  loop
+    perform pg_temp.policy(t || ' readable', t, 'for select to authenticated using ((select public.can_view_board()))');
+  end loop;
+end $$;
+-- The social side: members only.
+do $$
+declare t text;
+begin
+  foreach t in array array['feed_events', 'feed_reactions', 'solution_reactions']
+  loop
+    perform pg_temp.policy(t || ' readable', t, 'for select to authenticated using ((select public.can_view()))');
+  end loop;
+end $$;
+select pg_temp.policy('access_requests read own', 'access_requests', 'for select to authenticated using (user_id = (select auth.uid()))');
 
 -- §25 guests are invisible: everyone reads members' rows, and a guest also reads their own.
 -- (The subquery runs under profiles' own policy, which already hides other people's guests.)
 select pg_temp.policy('profiles readable', 'profiles',
-  'for select to authenticated using (id = (select auth.uid()) or is_member)');
+  'for select to authenticated using (id = (select auth.uid()) or (is_member and (select public.can_view_board())))');
 do $$
 declare t text;
 begin
@@ -618,7 +664,7 @@ begin
   loop
     perform pg_temp.policy(t || ' readable', t, format($p$for select to authenticated using (
       user_id = (select auth.uid())
-      or exists (select 1 from public.profiles o where o.id = %I.user_id and o.is_member))$p$, t));
+      or ((select public.can_view_board()) and exists (select 1 from public.profiles o where o.id = %I.user_id and o.is_member)))$p$, t));
   end loop;
 end $$;
 
@@ -639,7 +685,7 @@ select pg_temp.policy('profiles update own', 'profiles',
 -- Own submissions always; others' only for problems you have solved yourself (§11.4 / §20.2).
 select pg_temp.policy('submissions read', 'submissions', $p$for select to authenticated using (
   user_id = (select auth.uid())
-  or (exists (select 1 from public.profiles o where o.id = submissions.user_id and o.is_member)  -- §25 a guest's code is theirs alone
+  or ((select public.can_view()) and exists (select 1 from public.profiles o where o.id = submissions.user_id and o.is_member)  -- §25 a guest's code is theirs alone; §34 members only
       and ((passed and exists (select 1 from public.solves s where s.user_id = (select auth.uid()) and s.problem_id = submissions.problem_id))
            or exists (select 1 from public.profiles a where a.id = (select auth.uid()) and a.is_admin)))  -- §21 admin moderation
 )$p$);
@@ -671,12 +717,12 @@ select pg_temp.policy('notifications mark read', 'notifications',
   'for update to authenticated using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()))');
 
 -- Chat: public rooms readable by everyone; duel rooms only by the two duellists.
-select pg_temp.policy('chat readable', 'chat_messages', $p$for select to authenticated using (
+select pg_temp.policy('chat readable', 'chat_messages', $p$for select to authenticated using ((select public.can_view()) and (
   room not like 'duel:%'
   or exists (select 1 from public.duels d where 'duel:' || d.id::text = chat_messages.room
-             and (select auth.uid()) in (d.challenger, d.opponent))
+             and (select auth.uid()) in (d.challenger, d.opponent)))
 )$p$);
-select pg_temp.policy('chat_reactions readable', 'chat_reactions', 'for select to authenticated using (true)');
+select pg_temp.policy('chat_reactions readable', 'chat_reactions', 'for select to authenticated using ((select public.can_view()))');
 select pg_temp.policy('chat_reactions write own', 'chat_reactions',
   'for insert to authenticated with check (user_id = (select auth.uid()) and exists (select 1 from public.profiles me where me.id = (select auth.uid()) and me.is_member))');  -- §25 members only
 select pg_temp.policy('chat_reactions update own', 'chat_reactions',
@@ -684,11 +730,11 @@ select pg_temp.policy('chat_reactions update own', 'chat_reactions',
 select pg_temp.policy('chat_reactions delete own', 'chat_reactions',
   'for delete to authenticated using (user_id = (select auth.uid()))');
 -- Comments on solutions follow the solution-visibility rule (you must have solved it too).
-select pg_temp.policy('comments readable', 'comments', $p$for select to authenticated using (
+select pg_temp.policy('comments readable', 'comments', $p$for select to authenticated using ((select public.can_view()) and (
   target_type <> 'solution'
   or user_id = (select auth.uid())
   or exists (select 1 from public.submissions sub join public.solves s on s.problem_id = sub.problem_id
-             where sub.id::text = comments.target_id and s.user_id = (select auth.uid()))
+             where sub.id::text = comments.target_id and s.user_id = (select auth.uid())))
 )$p$);
 select pg_temp.policy('social read own', 'social_actions',
   'for select to authenticated using ((select auth.uid()) in (from_user, to_user))');
@@ -708,7 +754,9 @@ revoke all on public.leaderboard from anon, authenticated;
 grant select on public.leaderboard to authenticated;
 
 -- Handles change only through set_username (validation + the reserved guest_ prefix, §25).
-grant update (avatar_url, shame_opt_out) on public.profiles to authenticated;
+-- avatar_url comes from GitHub at sign-up (trigger); no client may point it at an arbitrary URL.
+revoke update on public.profiles from authenticated;
+grant update (shame_opt_out) on public.profiles to authenticated;
 grant insert, update (emoji), delete on public.feed_reactions to authenticated;
 grant insert, update (emoji), delete on public.solution_reactions to authenticated;
 grant update (read_at) on public.notifications to authenticated;
@@ -727,6 +775,24 @@ begin
       execute format('alter publication supabase_realtime add table public.%I', t);
     end if;
   end loop;
+end $$;
+
+-- §34 Broadcast + presence (who's online, typing, Meet rooms, Battle Royale, duels) use private channels:
+-- only members may join, and a duel channel only its two players. Turn off "Allow public access" in the
+-- dashboard's Realtime settings so nobody can join the same topics as public channels.
+do $$
+begin
+  if to_regclass('realtime.messages') is not null then
+    -- (row-level security is already on for realtime.messages; only its owner may toggle it)
+    execute 'drop policy if exists "meetcode members listen" on realtime.messages';
+    execute 'drop policy if exists "meetcode members send" on realtime.messages';
+    execute $p$create policy "meetcode members listen" on realtime.messages for select to authenticated using (
+      (select public.can_view()) and (realtime.topic() not like 'duel:%' or exists (
+        select 1 from public.duels d where 'duel:' || d.id::text = realtime.topic() and (select auth.uid()) in (d.challenger, d.opponent))))$p$;
+    execute $p$create policy "meetcode members send" on realtime.messages for insert to authenticated with check (
+      (select public.can_view()) and (realtime.topic() not like 'duel:%' or exists (
+        select 1 from public.duels d where 'duel:' || d.id::text = realtime.topic() and (select auth.uid()) in (d.challenger, d.opponent))))$p$;
+  end if;
 end $$;
 
 -- ═════════════════════════════════════════════════════════════ cosmetics catalogue (§15)

@@ -407,7 +407,7 @@ $$;
 -- Head-to-head between two players (§11.5).
 create or replace function public.get_h2h(p_a uuid, p_b uuid)
 returns jsonb language sql stable security definer set search_path = '' as $$
-  select jsonb_build_object(
+  select case when not public.can_view_board() then null else jsonb_build_object(
     'a_wins', (select count(*) from public.duels where status = 'finished' and winner = p_a and p_b in (challenger, opponent)),
     'b_wins', (select count(*) from public.duels where status = 'finished' and winner = p_b and p_a in (challenger, opponent)),
     'draws', (select count(*) from public.duels where status = 'finished' and winner is null
@@ -417,7 +417,7 @@ returns jsonb language sql stable security definer set search_path = '' as $$
                 where sa.user_id = p_a and sb.user_id = p_b and sa.first_ac_at < sb.first_ac_at),
     'b_first', (select count(*) from public.solves sa join public.solves sb on sa.problem_id = sb.problem_id
                 where sa.user_id = p_a and sb.user_id = p_b and sb.first_ac_at < sa.first_ac_at)
-  );
+  ) end;
 $$;
 
 -- ═════════════════════════════════════════════════════════════ 4. streaks & daily problem
@@ -711,7 +711,7 @@ begin
   group by s.user_id order by n desc, min(s.created_at) limit 1;
   return to_jsonb(v_goal) || jsonb_build_object(
     'progress', public.group_goal_progress(v_goal.week_start),
-    'mvp', case when v_mvp.user_id is null then null else jsonb_build_object('username', public.username_of(v_mvp.user_id), 'count', v_mvp.n) end,
+    'mvp', case when v_mvp.user_id is null or not public.can_view_board() then null else jsonb_build_object('username', public.username_of(v_mvp.user_id), 'count', v_mvp.n) end,
     'guest', public.is_guest(auth.uid()),
     'mine', case when public.is_guest(auth.uid()) then 0 else
              (select count(distinct problem_id) from public.submissions where user_id = auth.uid() and passed
@@ -2117,7 +2117,7 @@ returns jsonb language sql stable security definer set search_path = '' as $$
     'hypes_received', (select count(*) from public.social_actions where kind = 'hype' and to_user = p_user),
     'hypes_week', (select count(*) from public.social_actions where kind = 'hype' and to_user = p_user and created_at >= public.darwin_week_start()),
     'guestbook', (select count(*) from public.comments where target_type = 'profile' and target_id = p_user::text))
-  where public.is_member(p_user) or p_user = auth.uid();  -- §25 guests are invisible
+  where p_user = auth.uid() or (public.is_member(p_user) and public.can_view_board());  -- §25 guests are invisible; §34 the gate sees nothing
 $$;
 
 -- 📰 The Billabong Bugle: one week of group stats for the newspaper page.
@@ -2130,6 +2130,7 @@ declare
   v_members uuid[] := array(select id from public.profiles where is_member);  -- §25
   top3 jsonb;
 begin
+  if not public.can_view() then return null; end if;  -- §34 the Bugle quotes the chat: members only
   return jsonb_build_object(
     'week_start', v_week,
     'week_no', extract(week from v_week),
@@ -2177,7 +2178,7 @@ $$;
 create or replace function public.get_group_stats(p_since timestamptz)
 returns jsonb language sql stable security definer set search_path = '' as $$
   with members as (
-    select id from public.profiles where username is not null and (is_member or id = auth.uid())  -- §25
+    select id from public.profiles where username is not null and (id = auth.uid() or (is_member and public.can_view_board()))  -- §25, §34
   ),
   sub as materialized (
     select s.user_id, s.problem_id, s.language, s.passed, s.code_length, s.created_at
@@ -2246,7 +2247,7 @@ returns jsonb language sql stable security definer set search_path = '' as $$
       'progress', least(q.need, public.side_quest_progress(p_user, q.kind, q.problem_ids)),
       'claimed', exists (select 1 from public.side_quest_claims c where c.user_id = p_user and c.side_quest_id = q.id))), '{}'::jsonb)
   from public.side_quests q
-  where public.is_member(p_user) or p_user = auth.uid();  -- §25 guests are invisible
+  where p_user = auth.uid() or (public.is_member(p_user) and public.can_view_board());  -- §25 guests are invisible; §34
 $$;
 
 -- ═════════════════════════════════════════════════════════════ 17. Chomp, the host (SPEC §32)
@@ -2305,6 +2306,7 @@ declare
 begin
   select * into q from public.chomp_quiz where id = public.chomp_quiz_for(v_day);
   select * into me from public.chomp_quiz_answers where day = v_day and user_id = v_uid;
+  if not public.can_view() then return null; end if;  -- §34 Chomp's games live in the members' chat
   return jsonb_build_object(
     'day', v_day,
     'quiz', case when q.id is null then null else jsonb_build_object(
@@ -2409,7 +2411,7 @@ returns jsonb language sql stable security definer set search_path = '' as $$
         select pr.username, l.created_at from public.den_likes l join public.profiles pr on pr.id = l.user_id
         where l.owner = p.id order by l.created_at desc limit 8) q), '[]'::jsonb))
   from public.profiles p left join public.dens d on d.user_id = p.id
-  where lower(p.username) = lower(p_username) and auth.uid() is not null and (p.is_member or p.id = auth.uid());
+  where lower(p.username) = lower(p_username) and auth.uid() is not null and (p.id = auth.uid() or (p.is_member and public.can_view()));
 $$;
 
 -- 🔥 Cosy! Once per friend per den; the owner gets +5 coins and a ping the first time each friend does it.
@@ -2443,7 +2445,9 @@ begin
   if v_me.username is null then raise exception 'Pick a username first'; end if;
   if v_me.access <> 'pending' then raise exception 'Your request was already answered'; end if;
   if char_length(v_note) < 3 then raise exception 'Tell Jason who you are (a few words is fine)'; end if;
-  update public.profiles set access_note = v_note, access_requested_at = coalesce(access_requested_at, now()) where id = v_uid;
+  insert into public.access_requests (user_id, note) values (v_uid, v_note)
+  on conflict (user_id) do update set note = excluded.note, updated_at = now();
+  update public.profiles set access_requested_at = coalesce(access_requested_at, now()) where id = v_uid;
   if v_me.access_requested_at is null then
     for a in select id from public.profiles where is_admin loop
       perform public.notify(a.id, 'access_request', jsonb_build_object('from', v_me.username, 'note', v_note));
@@ -2464,7 +2468,7 @@ begin
         'id', p.id, 'username', p.username, 'avatar_url', p.avatar_url, 'croc', p.croc, 'equipped', p.equipped,
         'email', u.email, 'provider', coalesce(u.raw_app_meta_data ->> 'provider', 'email'),
         'created_at', p.created_at, 'last_sign_in_at', u.last_sign_in_at,
-        'access', p.access, 'access_note', p.access_note, 'access_requested_at', p.access_requested_at, 'access_reviewed_at', p.access_reviewed_at,
+        'access', p.access, 'access_note', (select r.note from public.access_requests r where r.user_id = p.id), 'access_requested_at', p.access_requested_at, 'access_reviewed_at', p.access_reviewed_at,
         'is_admin', p.is_admin, 'mp', p.mp, 'coins', p.coins, 'xp', p.xp, 'streak', p.streak, 'freezes', p.freezes,
         'status', p.status, 'last_active_day', p.last_active_day,
         'solved', (select count(*) from public.solves s where s.user_id = p.id)) as x
@@ -2578,6 +2582,7 @@ grant execute on function
   public.get_profile_extras(uuid, int), public.get_bugle(date), public.get_group_stats(timestamptz), public.get_side_quests_of(uuid),
   public.chomp_reply(bigint, text), public.chomp_today(), public.answer_chomp_quiz(int), public.claim_chomp_dare(),
   public.save_den(jsonb, text, text), public.get_den(text), public.like_den(uuid),
+  public.can_view(), public.can_view_board(),
   public.request_access(text), public.admin_users(), public.admin_pending_count(), public.admin_set_access(uuid, text),
   public.admin_update_user(uuid, text, text, int, int, int, text), public.admin_delete_user(uuid, text)
 to authenticated;

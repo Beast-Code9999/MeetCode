@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { PresenceContext, type Cheer, type PresenceEntry } from '../lib/contexts'
 import { frame } from '../lib/frame'
 import { joinChannel } from '../lib/realtime'
+import { isMemberProfile } from '../lib/types'
 import { play } from '../lib/sfx'
 import { useAuth } from '../hooks/useAuth'
 
@@ -16,7 +17,8 @@ let cheerId = 1
 export function PresenceProvider({ children }: { children: ReactNode }) {
   const { profile, isGuest } = useAuth()
   const uid = profile?.id
-  // Guests (SPEC §25) can see who's online but are never tracked, so nobody sees them.
+  // SPEC §34 who's online is for members: guests and accounts at the gate never join the channel.
+  const member = isMemberProfile(profile)
   const username = isGuest ? null : profile?.username
   const [online, setOnline] = useState<PresenceEntry[]>([])
   const [cheers, setCheers] = useState<Cheer[]>([])
@@ -41,7 +43,7 @@ export function PresenceProvider({ children }: { children: ReactNode }) {
   }, [uid, username])
 
   useEffect(() => {
-    if (!uid) return
+    if (!uid || !member) return
     const leave = joinChannel('presence:online', { config: { presence: { key: uid }, broadcast: { self: false } } }, (ch) => {
       channelRef.current = ch
       lastSent.current = ''
@@ -65,7 +67,7 @@ export function PresenceProvider({ children }: { children: ReactNode }) {
       channelRef.current = null
       leave()
     }
-  }, [uid, username, flush])
+  }, [uid, member, username, flush])
 
   const setActivity = useCallback(
     (problemId: string | null, act: string | null = null, room: string | null = null) => {

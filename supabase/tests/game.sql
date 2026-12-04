@@ -109,6 +109,47 @@ begin
       assert failed, 'access: the admin can''t lock themselves out';
       perform pg_temp.act(u2);
       assert exists (select 1 from public.leaderboard where id = u1), 'access: approved accounts appear';
+
+      -- ── §34 who may look: members see everything social, guests only the board, the gate sees nothing
+      declare pend uuid := gen_random_uuid(); gst uuid := gen_random_uuid();
+      begin
+        insert into auth.users (id, email, raw_user_meta_data) values (pend, 'pend@meetcode.test', '{}');
+        insert into auth.users (id, raw_user_meta_data, is_anonymous) values (gst, '{}', true);
+        perform pg_temp.act(pend); perform public.set_username('t_pend'); perform public.request_access('Just a stranger');
+        insert into public.chat_messages (room, user_id, body) values ('swamp', u2, 'secret plans');
+        insert into public.feed_events (type, actor, payload) values ('badge', u2, '{}');
+        insert into public.comments (target_type, target_id, user_id, body) values ('profile', u1::text, u2, 'hi alice');
+        -- a member
+        assert pg_temp.as_client(u2, 'exists (select 1 from public.chat_messages where body = ''secret plans'')'), 'look: members read the chat';
+        assert pg_temp.as_client(u2, 'exists (select 1 from public.comments where body = ''hi alice'')'), 'look: members read guestbooks';
+        assert pg_temp.as_client(u2, 'exists (select 1 from public.feed_events where actor = ''' || u2 || ''')'), 'look: members read the feed';
+        assert pg_temp.as_client(u2, 'not exists (select 1 from public.profiles where id = ''' || pend || ''')'), 'look: nobody sees accounts at the gate';
+        assert pg_temp.as_client(u2, 'not exists (select 1 from public.access_requests where user_id = ''' || pend || ''')'), 'look: join notes are private';
+        -- an account waiting at the gate
+        assert pg_temp.as_client(pend, '(select count(*) from public.profiles) = 1'), 'look: the gate sees only its own profile';
+        assert pg_temp.as_client(pend, '(select count(*) from public.leaderboard) = 1'), 'look: the gate sees only itself on the board';
+        assert pg_temp.as_client(pend, 'not exists (select 1 from public.chat_messages) and not exists (select 1 from public.feed_events) and not exists (select 1 from public.comments)'), 'look: the gate reads no chat, feed or comments';
+        assert pg_temp.as_client(pend, '(select note from public.access_requests) = ''Just a stranger'''), 'look: you can read your own note';
+        assert pg_temp.as_client(pend, 'public.get_profile_extras(''' || u1 || ''') is null and public.get_group_stats(now() - interval ''1 day'') -> ''users'' = (select jsonb_agg(x) from jsonb_array_elements(public.get_group_stats(now() - interval ''1 day'') -> ''users'') x where x ->> ''id'' = ''' || pend || ''')'), 'look: the gate gets no stats on others';
+        -- a guest (the public demo): the board, but nothing social
+        perform pg_temp.act(gst); perform public.hatch_guest('frog', 'classic', 'Visitor');
+        assert pg_temp.as_client(gst, 'exists (select 1 from public.leaderboard where id = ''' || u1 || ''') and exists (select 1 from public.profiles where id = ''' || u1 || ''')'), 'look: guests see the board';
+        assert pg_temp.as_client(gst, 'not exists (select 1 from public.chat_messages) and not exists (select 1 from public.feed_events) and not exists (select 1 from public.comments)'), 'look: guests read no chat, feed or comments';
+        assert pg_temp.as_client(gst, 'public.get_den(''t_alice'') is null and public.get_bugle(null) is null and public.chomp_today() is null'), 'look: guests get no dens, Bugle or Chomp games';
+        assert pg_temp.as_client(gst, 'public.get_den(''' || public.username_of(gst) || ''') is not null'), 'look: guests still have their own den';
+        -- nobody points their avatar at an arbitrary URL
+        failed := false;
+        begin
+          perform pg_temp.act(u2); perform set_config('role', 'authenticated', true);
+          update public.profiles set avatar_url = 'https://evil.example/pixel.gif' where id = u2;
+          perform set_config('role', 'postgres', true);
+        exception when insufficient_privilege then failed := true; perform set_config('role', 'postgres', true);
+        end;
+        assert failed, 'look: avatar links are not client-writable';
+        delete from auth.users where id in (pend, gst);
+        delete from public.chat_messages where body = 'secret plans';
+        delete from public.comments where body = 'hi alice';
+      end;
       perform pg_temp.act(adm);
       x := public.admin_update_user(u3, p_username => 't_caz', p_coins => 77, p_streak => 4, p_freezes => 2, p_status => 'hello');
       assert x ->> 'username' = 't_caz' and (x ->> 'coins')::int = 77 and (x ->> 'streak')::int = 4, 'access: admin edits a player';
@@ -683,7 +724,10 @@ begin
     assert public.get_profile_extras(g1) is null, 'guest profile extras are private';
     perform pg_temp.act(g1);
     assert public.get_profile_extras(g1) is not null, 'but the guest sees their own';
+    assert public.get_bugle(null) is null, 'guests don''t get the Bugle (§34)';
+    perform pg_temp.act(u1);
     assert public.get_bugle(null)::text not like '%guest\_%', 'the Bugle never names a guest';
+    perform pg_temp.act(g1);
 
     -- social & shared actions are members-only, in both directions
     perform pg_temp.act(g1);
@@ -697,8 +741,9 @@ begin
     assert pg_temp.guest_blocked(format('select public.schedule_arena(%L)', now() + interval '1 hour')), 'guests cannot host a Battle Royale';
     failed := false;
     begin
+      execute format($q$set local "meetcode.ev" = %L$q$, (select id from public.feed_events limit 1));
       perform set_config('role', 'authenticated', true);
-      insert into public.feed_reactions (event_id, user_id, emoji) select id, g1, '🔥' from public.feed_events limit 1;
+      insert into public.feed_reactions (event_id, user_id, emoji) values (current_setting('meetcode.ev')::bigint, g1, '🔥');
       perform set_config('role', 'postgres', true);
     exception when others then failed := true; perform set_config('role', 'postgres', true);
     end;

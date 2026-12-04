@@ -44,15 +44,17 @@ export interface Profile {
   is_guest: boolean
   /** SPEC §34 invite-only: real accounts wait for the admin */
   access: Access
-  access_note: string | null
   access_requested_at: string | null
   created_at: string
 }
 
 export type Access = 'pending' | 'approved' | 'rejected' | 'banned'
+/** SPEC §34 an approved member (or the admin): may see and join the social side (chat, presence, live rooms). */
+export const isMemberProfile = (p: Pick<Profile, 'is_admin' | 'is_guest' | 'access'> | null | undefined) =>
+  !!p && (p.is_admin || (!p.is_guest && p.access === 'approved'))
 
 export const PROFILE_COLUMNS =
-  'id, username, avatar_url, mp, prestige, coins, xp, pass_level, streak, best_streak, freezes, last_active_day, rival_id, rival_changed_at, title, title_expires_at, shame_opt_out, equipped, is_admin, is_guest, access, access_note, access_requested_at, created_at, croc, status'
+  'id, username, avatar_url, mp, prestige, coins, xp, pass_level, streak, best_streak, freezes, last_active_day, rival_id, rival_changed_at, title, title_expires_at, shame_opt_out, equipped, is_admin, is_guest, access, access_requested_at, created_at, croc, status'
 
 /** Row of the `leaderboard` view. */
 export interface LeaderRow {

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { RealtimeChannel } from '@supabase/supabase-js'
 import { joinChannel } from '../lib/realtime'
+import { isMemberProfile } from '../lib/types'
 import { useAuth } from './useAuth'
 
 const SHOW_MS = 4000
@@ -14,8 +15,9 @@ export function useTyping(room: string) {
   const ch = useRef<RealtimeChannel | null>(null)
   const lastSent = useRef(0)
 
+  const member = isMemberProfile(profile)
   useEffect(() => {
-    if (!uid) return
+    if (!uid || !member) return
     const timers = new Map<string, ReturnType<typeof setTimeout>>()
     const drop = (id: string) =>
       setTypers((m) => {
@@ -40,7 +42,7 @@ export function useTyping(room: string) {
       ch.current = null
       leave()
     }
-  }, [room, uid])
+  }, [room, uid, member])
 
   /** call on every keystroke; throttled */
   const ping = useCallback(() => {

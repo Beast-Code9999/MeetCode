@@ -80,10 +80,10 @@ function Gate() {
                     <Route path="/profile/:username" element={<Profile />} />
                     <Route path="/settings" element={<Settings />} />
                     <Route path="/admin" element={<Admin />} />
-                    <Route path="/chat" element={<Chat />} />
+                    <Route path="/chat" element={<MembersOnly what="read and join the Swamp chat"><Chat /></MembersOnly>} />
                     <Route path="/meet" element={<MembersOnly what="race your mates in a Meet room"><Meet /></MembersOnly>} />
                     <Route path="/meet/:code" element={<MembersOnly what="race your mates in a Meet room"><MeetRoom /></MembersOnly>} />
-                    <Route path="/bugle" element={<Bugle />} />
+                    <Route path="/bugle" element={<MembersOnly what="read the Billabong Bugle"><Bugle /></MembersOnly>} />
                     <Route path="*" element={<NotFound />} />
                   </Routes>
                 </Suspense>

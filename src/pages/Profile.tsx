@@ -231,9 +231,11 @@ export default function Profile() {
         </div>
       )}
 
+{!isGuest && (
       <PixelCard title={`${isMe ? 'Your' : `${user.username}'s`} guestbook`} icon="book">
         <CommentThread type="profile" target={user.id} ownerId={user.id} placeholder={isMe ? 'Leave yourself a note…' : `Sign ${user.username}'s guestbook…`} emptyText="Nobody's signed yet. Be the first! ✍️" />
       </PixelCard>
+      )}
 
       {isMe && (
         <PixelCard title="Debt ledger" icon="coin">

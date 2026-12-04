@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth'
+import { MembersOnly } from '../components/MembersOnly'
 import { useCosmetics, useGuest } from '../hooks/useCtx'
 import { useDen, type DenData } from '../hooks/useDen'
 import { useToasts } from '../hooks/useToasts'
@@ -186,6 +187,8 @@ export default function Den() {
   const { den, save, like } = useDen(username)
   if (!username) return profile?.username ? <Navigate to={`/den/${profile.username}`} replace /> : <Spinner />
   const isMe = profile?.username === username
+  // SPEC §34 friends' dens are for members; a guest can still decorate their own
+  if (!isMe && profile?.is_guest) return <MembersOnly what="visit your mates' dens"><></></MembersOnly>
   return (
     <main className="mx-auto max-w-5xl space-y-4 p-3 pb-24 md:pb-6">
       <div className="flex flex-wrap items-end gap-3">
