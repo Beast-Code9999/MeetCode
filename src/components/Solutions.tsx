@@ -52,7 +52,9 @@ export function Solutions({ problemId }: { problemId: string }) {
     if (isGuest) return openSignup('react to solutions')
     const mine = rx.get(subId)?.get(profile.id)
     if (mine === emoji) await supabase.from('solution_reactions').delete().eq('submission_id', subId).eq('user_id', profile.id)
-    else await supabase.from('solution_reactions').upsert({ submission_id: subId, user_id: profile.id, emoji })
+    // only `emoji` is updatable (column grant), so switch reactions with UPDATE, not upsert
+    else if (mine) await supabase.from('solution_reactions').update({ emoji }).eq('submission_id', subId).eq('user_id', profile.id)
+    else await supabase.from('solution_reactions').insert({ submission_id: subId, user_id: profile.id, emoji })
     setVersion((v) => v + 1)
   }, [profile, rx, isGuest, openSignup])
 

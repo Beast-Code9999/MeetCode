@@ -11,6 +11,7 @@ import { Navbar } from './components/Navbar'
 import { NotificationsProvider } from './components/NotificationsProvider'
 import { PresenceProvider } from './components/PresenceProvider'
 import { ToastProvider } from './components/ToastProvider'
+import { ChatPings } from './components/chat/ChatPings'
 import { Spinner } from './components/ui'
 import { useAuth } from './hooks/useAuth'
 import { isPlaceholderHandle } from './lib/guest'
@@ -55,6 +56,7 @@ function Gate() {
           <FeedProvider>
             <PresenceProvider>
               <NotificationsProvider>
+                <ChatPings>
                 <Navbar />
                 <Suspense fallback={<Spinner />}>
                   <Routes>
@@ -79,6 +81,7 @@ function Gate() {
                     <Route path="*" element={<NotFound />} />
                   </Routes>
                 </Suspense>
+                </ChatPings>
               </NotificationsProvider>
             </PresenceProvider>
           </FeedProvider>

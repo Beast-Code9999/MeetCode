@@ -22,6 +22,7 @@ import { YourCard } from '../components/YourCard'
 import { ChompIntro } from '../components/quest/ChompIntro'
 import { Journey } from '../components/quest/Journey'
 import { CoinShower } from '../components/CoinShower'
+import { usePrefs } from '../hooks/usePrefs'
 import { useSideQuests } from '../hooks/useSideQuests'
 import { useToasts } from '../hooks/useToasts'
 import { play } from '../lib/sfx'
@@ -92,11 +93,9 @@ export default function QuestHome() {
   }
   // §30 friends on your map: each mate stands on the level they're up to (tap to visit their map)
   const { byId: cosmetics } = useCosmetics()
-  const [showFriends, setShowFriends] = useState(() => read('meetcode:quest-friends') === null || read('meetcode:quest-friends')!.has('on'))
-  const toggleFriends = () => {
-    write('meetcode:quest-friends', new Set([showFriends ? 'off' : 'on']))
-    setShowFriends(!showFriends)
-  }
+  const [prefs, setPrefs] = usePrefs()
+  const showFriends = prefs.matesOnMap
+  const toggleFriends = () => setPrefs({ matesOnMap: !showFriends })
   const friendPins = useMemo(() => {
     if (!showFriends) return []
     return rows

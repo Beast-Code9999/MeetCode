@@ -84,3 +84,12 @@ export interface PresenceState {
   cheers: Cheer[]
 }
 export const PresenceContext = createContext<PresenceState | null>(null)
+
+/** SPEC §31 Swamp Chat follows you around: unread count + pop-ups on other pages. */
+export interface ChatPingState {
+  unread: number
+  /** the last Swamp Chat message id you've seen (null until known) */
+  lastSeenId: number | null
+  markSeen: (id: number) => void
+}
+export const ChatPingContext = createContext<ChatPingState | null>(null)

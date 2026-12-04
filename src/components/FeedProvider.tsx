@@ -90,7 +90,9 @@ export function FeedProvider({ children }: { children: ReactNode }) {
         return m
       })
       if (mine === emoji) await supabase.from('feed_reactions').delete().eq('event_id', eventId).eq('user_id', uid)
-      else await supabase.from('feed_reactions').upsert({ event_id: eventId, user_id: uid, emoji })
+      // only `emoji` is updatable (column grant), so switch reactions with UPDATE, not upsert
+      else if (mine) await supabase.from('feed_reactions').update({ emoji }).eq('event_id', eventId).eq('user_id', uid)
+      else await supabase.from('feed_reactions').insert({ event_id: eventId, user_id: uid, emoji })
     },
     [uid, reactions, isGuest, openSignup],
   )

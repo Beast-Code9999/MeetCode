@@ -1,244 +1,148 @@
-import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useAuth } from '../hooks/useAuth'
-import { useChat, type ChatMessage } from '../hooks/useChat'
-import { useGuest } from '../hooks/useCtx'
-import { useCrocLook } from '../hooks/useEquipped'
+import { useChat, type ChatMessage, type ChatRoom } from '../hooks/useChat'
+import { useFeed, useGuest } from '../hooks/useCtx'
+import { useDaily } from '../hooks/useDaily'
 import { useLeaderboard } from '../hooks/useLeaderboard'
 import { useNow } from '../hooks/useNow'
-import { timeAgo } from '../lib/feed'
+import { usePrefs } from '../hooks/usePrefs'
+import { useTyping, type Typing } from '../hooks/useTyping'
+import { buildTimeline, chompPosts } from '../lib/chat'
 import { frame, PANEL_DARK } from '../lib/frame'
 import { play } from '../lib/sfx'
-import { STICKERS } from '../lib/stickers'
-import type { LeaderRow } from '../lib/types'
-import { Avatar } from './Avatar'
-import { CritterAvatar, CrocAvatar } from './pixel/Croc'
-import { PixelButton } from './pixel/kit'
-import { PixelIcon } from './pixel/PixelIcon'
+import { ChompRow, MomentRow } from './chat/Cards'
+import { Composer } from './chat/Composer'
+import { MessageRow } from './chat/MessageRow'
+import { CrocAvatar } from './pixel/Croc'
 import { Spinner } from './ui'
 
-const REACTS = ['🔥', '😂', '💀', '🐊', '👏', '❤️']
-
-/** Highlight @mentions in a message body. */
-export function RichText({ text, me }: { text: string; me?: string | null }) {
-  const parts = text.split(/(@[A-Za-z0-9_]{3,20})/g)
-  return (
-    <>
-      {parts.map((p, i) =>
-        p.startsWith('@') ? (
-          <span key={i} className={`font-bold ${p.slice(1).toLowerCase() === me ? 'bg-amber-400/25 text-amber-200' : 'text-billabong-300'}`}>
-            {p}
-          </span>
-        ) : (
-          <span key={i}>{p}</span>
-        ),
-      )}
-    </>
-  )
-}
-
-function Sticker({ id, user }: { id: string; user?: LeaderRow }) {
-  const s = STICKERS[id]
-  const look = useCrocLook(user)
-  if (!s) return <span className="text-zinc-500">[{id}]</span>
-  return (
-    <motion.div initial={{ scale: 0.4, rotate: -10 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: 'spring', stiffness: 400, damping: 12 }} className="inline-flex flex-col items-center">
-      <CritterAvatar species={look.species} skin={look.skin} hat={s.hat ?? null} pose={s.pose} size={84} bg="transparent" ring="transparent" />
-      <span className="-mt-1 font-ui text-[11px] font-black tracking-wide text-amber-300 uppercase">{s.label}</span>
-    </motion.div>
-  )
-}
-
-interface Props {
-  room: string
-  title?: ReactNode
+interface ViewProps {
+  chat: ChatRoom
+  typing: Typing
   className?: string
-  /** compact: smaller avatars, no header */
+  /** compact: smaller avatars */
   compact?: boolean
   placeholder?: string
+  /** draw the "new since you left" line after this message id */
+  lastSeenId?: number | null
 }
 
-export function ChatPanel({ room, className = '', compact, placeholder = 'Say g\'day… (@ to mention, Enter to send)' }: Props) {
+const NO_EVENTS: never[] = []
+
+/** SPEC §24.2 + §31 A chat room's timeline + composer. Swamp Chat also gets game moments and Chomp's posts. */
+export function ChatView({ chat, typing, className = '', compact, placeholder = 'Say g\'day… (/ for commands)', lastSeenId = null }: ViewProps) {
   const { profile } = useAuth()
-  const { isGuest, openSignup } = useGuest()
-  const { byId, rows } = useLeaderboard()
-  const { messages, reactions, send, react, remove } = useChat(room)
+  const { isGuest } = useGuest()
+  const { byId } = useLeaderboard()
+  const { events } = useFeed()
+  const [prefs] = usePrefs()
+  const daily = useDaily()
   const now = useNow(30_000)
-  const [text, setText] = useState('')
+  const { messages, reactions, send, react, remove, room } = chat
+  const swamp = room === 'swamp'
   const [reply, setReply] = useState<ChatMessage | null>(null)
-  const [stickers, setStickers] = useState(false)
   const listRef = useRef<HTMLDivElement>(null)
   const lastCount = useRef(0)
+  const stick = useRef(true)
 
-  // autoscroll + pop sound for others' new messages
-  useEffect(() => {
+  const lastAt = useMemo(() => {
+    for (let i = (messages?.length ?? 0) - 1; i >= 0; i--) if (!messages![i].deleted) return messages![i].created_at
+    return null
+  }, [messages])
+  const items = useMemo(
+    () => (messages ? buildTimeline({
+      messages,
+      moments: swamp && prefs.chatMoments ? events : NO_EVENTS,
+      chomp: swamp ? chompPosts(daily, lastAt, now) : NO_EVENTS,
+      lastSeenId,
+      meId: profile?.id,
+      now,
+    }) : []),
+    [messages, swamp, prefs.chatMoments, events, daily, lastAt, now, lastSeenId, profile?.id],
+  )
+  const byMsg = useMemo(() => new Map((messages ?? []).map((m) => [m.id, m])), [messages])
+
+  // stay pinned to the bottom unless you've scrolled up to read history; your own messages always jump down
+  useLayoutEffect(() => {
     const el = listRef.current
     if (!el || !messages) return
-    if (messages.length > lastCount.current && lastCount.current > 0) {
-      const last = messages[messages.length - 1]
-      if (last.user_id !== profile?.id) play('pop', 0.25)
-    }
+    const first = lastCount.current === 0
+    const grew = messages.length > lastCount.current
+    const last = messages[messages.length - 1]
+    if (grew && !first && last && last.user_id !== profile?.id) play('pop', 0.25)
     lastCount.current = messages.length
-    el.scrollTop = el.scrollHeight
-  }, [messages, profile?.id])
+    if (first) {
+      const marker = el.querySelector('[data-new-line]') as HTMLElement | null
+      el.scrollTop = marker ? marker.offsetTop - 40 : el.scrollHeight
+    } else if (stick.current || last?.user_id === profile?.id) el.scrollTop = el.scrollHeight
+  }, [messages, items.length, profile?.id])
+  useEffect(() => {
+    const el = listRef.current
+    if (el && stick.current) el.scrollTop = el.scrollHeight
+  }, [typing.typers.length])
 
-  const mention = text.match(/@([A-Za-z0-9_]{0,20})$/)
-  const suggestions = useMemo(
-    () => (mention ? rows.filter((r) => r.username.startsWith(mention[1].toLowerCase()) && r.id !== profile?.id).slice(0, 5) : []),
-    [mention, rows, profile?.id],
-  )
-
-  const submit = async (e?: FormEvent) => {
-    e?.preventDefault()
-    const body = text.trim()
-    if (!body) return
-    if (await send(body, null, reply?.id ?? null)) {
-      setText('')
-      setReply(null)
-    }
-  }
-  const sendSticker = async (id: string) => {
-    setStickers(false)
-    await send(null, id, reply?.id ?? null)
-    setReply(null)
-  }
-
-  const byMsg = useMemo(() => new Map((messages ?? []).map((m) => [m.id, m])), [messages])
+  const onReact = useCallback((id: number, e: string) => void react(id, e), [react])
+  const onDelete = useCallback((id: number) => void remove(id), [remove])
+  const typers = typing.typers.filter((id) => id !== profile?.id).map((id) => byId.get(id)?.username).filter(Boolean) as string[]
 
   return (
     <div className={`flex min-h-0 flex-col ${className}`}>
-      <div ref={listRef} className="min-h-0 flex-1 space-y-2 overflow-y-auto p-2" style={frame(PANEL_DARK, 2)}>
+      <div ref={listRef} className="min-h-0 flex-1 space-y-2.5 overflow-y-auto p-2" style={frame(PANEL_DARK, 2)}
+        onScroll={(e) => {
+          const el = e.currentTarget
+          stick.current = el.scrollHeight - el.scrollTop - el.clientHeight < 120
+        }}>
         {!messages ? (
           <Spinner label="Loading chat…" />
-        ) : messages.length === 0 ? (
+        ) : items.length === 0 ? (
           <div className="flex flex-col items-center gap-2 p-6 text-center text-sm text-zinc-400">
             <CrocAvatar pose="wink" size={60} bg="transparent" />
             Nobody's said anything yet. Be the first critter to squawk!
           </div>
         ) : (
-          messages.map((m, i) => {
-            const u = byId.get(m.user_id)
-            const mine = m.user_id === profile?.id
-            const grouped = i > 0 && messages[i - 1].user_id === m.user_id && new Date(m.created_at).getTime() - new Date(messages[i - 1].created_at).getTime() < 120_000
-            const rx = reactions.get(m.id)
-            const counts = new Map<string, number>()
-            rx?.forEach((e) => counts.set(e, (counts.get(e) ?? 0) + 1))
-            const myRx = profile ? rx?.get(profile.id) : undefined
-            const quoted = m.reply_to ? byMsg.get(m.reply_to) : undefined
-            return (
-              <motion.div key={m.id} initial={{ opacity: 0, x: mine ? 12 : -12 }} animate={{ opacity: 1, x: 0 }} className={`group flex gap-2 ${grouped ? '-mt-1' : ''}`}>
-                <div className="w-9 shrink-0">{!grouped && <Avatar user={u} size={compact ? 30 : 36} />}</div>
-                <div className="min-w-0 flex-1">
-                  {!grouped && (
-                    <div className="flex items-baseline gap-2">
-                      <span className={`font-ui text-sm font-bold ${mine ? 'text-croc-300' : 'text-zinc-100'}`}>{u?.username ?? '…'}</span>
-                      <span className="text-[11px] text-zinc-500">{timeAgo(m.created_at, now)}</span>
-                    </div>
-                  )}
-                  {quoted && (
-                    <div className="mb-0.5 truncate border-l-[3px] border-zinc-600 pl-2 text-xs text-zinc-400">
-                      ↪ {byId.get(quoted.user_id)?.username}: {quoted.deleted ? 'deleted' : quoted.body ?? `[${quoted.sticker}]`}
-                    </div>
-                  )}
-                  {m.deleted ? (
-                    <p className="text-sm text-zinc-500 italic">🗑️ message chomped</p>
-                  ) : m.sticker ? (
-                    <Sticker id={m.sticker} user={u} />
-                  ) : (
-                    <p className="text-[15px] leading-snug break-words whitespace-pre-wrap text-zinc-100">
-                      <RichText text={m.body ?? ''} me={profile?.username} />
-                    </p>
-                  )}
-                  {(counts.size > 0 || !m.deleted) && (
-                    <div className="mt-0.5 flex flex-wrap items-center gap-1">
-                      {[...counts].map(([e, n]) => (
-                        <button key={e} onClick={() => void react(m.id, e)} className={`px-1 text-xs ${myRx === e ? 'bg-amber-400/25 ring-1 ring-amber-400/60' : 'bg-zinc-800'}`}>
-                          {e} {n}
-                        </button>
-                      ))}
-                      {!m.deleted && (
-                        <span className="flex gap-0.5 opacity-0 transition group-hover:opacity-100 focus-within:opacity-100">
-                          {REACTS.filter((e) => !counts.has(e)).map((e) => (
-                            <button key={e} onClick={() => void react(m.id, e)} className="px-0.5 text-xs opacity-60 hover:opacity-100" aria-label={`React ${e}`}>
-                              {e}
-                            </button>
-                          ))}
-                          {!isGuest && <button onClick={() => setReply(m)} className="ml-1 font-ui text-[11px] text-zinc-400 hover:text-white">reply</button>}
-                          {mine && <button onClick={() => void remove(m.id)} className="ml-1 font-ui text-[11px] text-zinc-500 hover:text-rose-400">delete</button>}
-                        </span>
-                      )}
-                    </div>
-                  )}
-                </div>
-              </motion.div>
-            )
+          items.map((it) => {
+            switch (it.kind) {
+              case 'day':
+                return (
+                  <div key={it.key} className="flex items-center gap-2 py-1 font-ui text-[11px] font-extrabold tracking-wider text-zinc-500 uppercase" role="separator">
+                    <span className="h-px flex-1 bg-zinc-700" />{it.label}<span className="h-px flex-1 bg-zinc-700" />
+                  </div>
+                )
+              case 'new':
+                return (
+                  <div key={it.key} data-new-line className="flex items-center gap-2 font-ui text-[11px] font-extrabold text-rose-300" role="separator">
+                    <span className="h-px flex-1 bg-rose-400/60" />New since you left<span className="h-px flex-1 bg-rose-400/60" />
+                  </div>
+                )
+              case 'moment':
+                return <MomentRow key={it.key} event={it.event} now={now} />
+              case 'chomp':
+                return <ChompRow key={it.key} post={it.post} now={now} />
+              default: {
+                const m = it.msg
+                const quoted = m.reply_to ? byMsg.get(m.reply_to) : undefined
+                return (
+                  <MessageRow key={it.key} msg={m} grouped={it.grouped} user={byId.get(m.user_id)} mine={m.user_id === profile?.id} me={profile?.username}
+                    rx={reactions.get(m.id)} myId={profile?.id} quoted={quoted} quotedName={quoted ? byId.get(quoted.user_id)?.username : undefined}
+                    canReply={!isGuest} compact={compact} now={now} onReact={onReact} onReply={setReply} onDelete={onDelete} />
+                )
+              }
+            }
           })
         )}
       </div>
-
-      {isGuest ? (
-        <button
-          onClick={() => openSignup('chat with the swamp')}
-          className="px-press mt-2 flex w-full items-center justify-center gap-2 px-3 py-2.5 font-ui text-sm font-bold text-zinc-200"
-          style={{ ...frame(PANEL_DARK, 2), borderStyle: 'dashed' }}
-        >
-          <PixelIcon name="lock" size={16} /> Sign up to chat (guests can read along)
-        </button>
-      ) : (
-        <form onSubmit={(e) => void submit(e)} className="relative mt-2">
-          <AnimatePresence>
-            {stickers && (
-              <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 10 }} className="absolute bottom-full left-0 z-20 mb-2 grid w-full max-w-sm grid-cols-5 gap-1 p-2" style={frame(PANEL_DARK, 2, '#050b07')}>
-                {Object.entries(STICKERS).map(([id, s]) => (
-                  <button key={id} type="button" onClick={() => void sendSticker(id)} className="flex flex-col items-center rounded-xl p-1 hover:bg-zinc-800" title={s.label}>
-                    <CritterAvatar species={profile?.croc?.species} skin={profile?.croc?.skin} hat={s.hat ?? null} pose={s.pose} size={44} bg="transparent" ring="transparent" />
-                    <span className="font-ui text-[10px] text-zinc-400">{s.label}</span>
-                  </button>
-                ))}
-              </motion.div>
-            )}
-            {suggestions.length > 0 && (
-              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="absolute bottom-full left-10 z-20 mb-2 w-56 p-1" style={frame(PANEL_DARK, 2, '#050b07')}>
-                {suggestions.map((r) => (
-                  <button key={r.id} type="button" onClick={() => setText(text.replace(/@([A-Za-z0-9_]{0,20})$/, `@${r.username} `))} className="flex w-full items-center gap-2 px-2 py-1 text-left hover:bg-zinc-700">
-                    <Avatar user={r} size={22} />
-                    <span className="font-ui text-sm">@{r.username}</span>
-                  </button>
-                ))}
-              </motion.div>
-            )}
-          </AnimatePresence>
-          {reply && (
-            <div className="mb-1 flex items-center gap-2 text-xs text-zinc-400">
-              ↪ replying to <b className="text-zinc-200">{byId.get(reply.user_id)?.username}</b>
-              <button type="button" onClick={() => setReply(null)} className="text-zinc-500 hover:text-white">✕</button>
-            </div>
-          )}
-          <div className="flex items-stretch gap-2">
-            <button type="button" onClick={() => setStickers((s) => !s)} className="shrink-0 px-2.5" style={frame(PANEL_DARK, 2)} aria-label="Stickers" title="Stickers">
-              <PixelIcon name="gift" size={18} />
-            </button>
-            <input
-              value={text}
-              onChange={(e) => setText(e.target.value)}
-              size={1} /* no intrinsic 20ch width: let flex size it, so the row never props a narrow screen open */
-              maxLength={500}
-              placeholder={placeholder}
-              className="min-w-0 flex-1 bg-zinc-950 px-3 py-2 text-[15px] text-zinc-50 outline-none placeholder:text-zinc-500"
-              style={frame(PANEL_DARK, 2)}
-              onKeyDown={(e) => {
-                if (e.key === 'Tab' && suggestions[0]) {
-                  e.preventDefault()
-                  setText(text.replace(/@([A-Za-z0-9_]{0,20})$/, `@${suggestions[0].username} `))
-                }
-              }}
-            />
-            <PixelButton type="submit" icon="chat" disabled={!text.trim()}>
-              Send
-            </PixelButton>
-          </div>
-        </form>
-      )}
+      <p className="h-5 px-1 pt-1 font-ui text-xs text-zinc-400" aria-live="polite">
+        {typers.length > 0 && <>✍️ {typers.length === 1 ? `${typers[0]} is typing…` : typers.length === 2 ? `${typers[0]} and ${typers[1]} are typing…` : 'Lots of critters are typing…'}</>}
+      </p>
+      <Composer send={send} reply={reply} replyName={reply ? byId.get(reply.user_id)?.username : undefined} clearReply={() => setReply(null)}
+        onTyping={typing.ping} onSent={typing.stop} placeholder={placeholder} />
     </div>
   )
+}
+
+/** A self-contained chat room (Meet rooms, duels, arenas, the leaderboard's side chat). */
+export function ChatPanel({ room, ...rest }: Omit<ViewProps, 'chat' | 'typing'> & { room: string }) {
+  const chat = useChat(room)
+  const typing = useTyping(room)
+  return <ChatView chat={chat} typing={typing} {...rest} />
 }

@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { frame, PANEL_DARK, PANEL_RAISED, TONES } from '../lib/frame'
 import type { IconName } from '../lib/sprites'
 import { useAuth } from '../hooks/useAuth'
-import { useGuest } from '../hooks/useCtx'
+import { useChatPings, useGuest } from '../hooks/useCtx'
 import { Avatar } from './Avatar'
 import { CrocAvatar } from './pixel/Croc'
 import { LeaveGuestModal } from './LeaveGuestModal'
@@ -32,6 +32,17 @@ const MORE: Item[] = [
   { to: '/bugle', label: 'Billabong Bugle', icon: 'book' },
 ]
 
+/** unread Swamp Chat messages (SPEC §31) */
+function Unread({ to, className = '' }: { to: string; className?: string }) {
+  const { unread } = useChatPings()
+  if (to !== '/chat' || !unread) return null
+  return (
+    <span className={`absolute -top-1.5 -right-1.5 min-w-[18px] rounded-full bg-rose-500 px-1 text-center font-ui text-[10px] leading-[18px] font-extrabold text-white ring-2 ring-zinc-950 ${className}`} aria-label={`${unread} unread`}>
+      {unread > 9 ? '9+' : unread}
+    </span>
+  )
+}
+
 function NavItem({ item, compact }: { item: Item; compact?: boolean }) {
   return (
     <NavLink to={item.to} end={item.end} className="shrink-0">
@@ -40,7 +51,7 @@ function NavItem({ item, compact }: { item: Item; compact?: boolean }) {
           className={`flex items-center gap-1.5 px-2 py-1 font-ui text-sm font-bold transition ${isActive ? 'text-zinc-950' : 'text-zinc-300 hover:text-white'}`}
           style={isActive ? frame(TONES.croc.face, 1.5) : { border: '2px solid transparent', borderRadius: 9 }}
         >
-          <PixelIcon name={item.icon} size={16} />
+          <span className="relative"><PixelIcon name={item.icon} size={16} /><Unread to={item.to} /></span>
           {!compact && <span className="hidden xl:inline">{item.label}</span>}
         </span>
       )}
@@ -152,7 +163,7 @@ export function Navbar() {
             </button>
           ) : (
             <NavLink key={i.to} to={i.to} end={i.end} className={({ isActive }) => `flex flex-col items-center gap-0.5 px-2 font-ui text-[10px] ${isActive ? 'text-croc-400' : 'text-zinc-300'}`}>
-              <PixelIcon name={i.icon} size={18} />
+              <span className="relative"><PixelIcon name={i.icon} size={18} /><Unread to={i.to} /></span>
               {i.label}
             </NavLink>
           ),

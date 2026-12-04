@@ -7,7 +7,7 @@ import { useLeaderboard } from '../hooks/useLeaderboard'
 import { useNow } from '../hooks/useNow'
 import { timeAgo } from '../lib/feed'
 import { Avatar } from './Avatar'
-import { RichText } from './ChatPanel'
+import { RichText } from './chat/RichBody'
 import { PixelButton } from './pixel/kit'
 import { input } from './styles'
 

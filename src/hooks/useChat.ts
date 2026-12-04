@@ -5,16 +5,8 @@ import { useAuth } from './useAuth'
 import { useGuest } from './useCtx'
 import { useToasts } from './useToasts'
 
-export interface ChatMessage {
-  id: number
-  room: string
-  user_id: string
-  body: string | null
-  sticker: string | null
-  reply_to: number | null
-  deleted: boolean
-  created_at: string
-}
+import type { ChatMessage } from '../lib/chat'
+export type { ChatMessage }
 
 type Reactions = Map<number, Map<string, string>>
 
@@ -48,11 +40,11 @@ export function useChat(room: string, limit = 80) {
     const ch = supabase
       .channel(uniqueTopic(`chat:${room}`))
       .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'chat_messages', filter: `room=eq.${room}` }, (p) => {
-        setMessages((ms) => [...(ms ?? []), p.new as ChatMessage].slice(-limit * 2))
+        setMessages((ms) => [...(ms ?? []), { ...(p.new as ChatMessage), arrived: Date.now() }].slice(-limit * 2))
       })
       .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'chat_messages', filter: `room=eq.${room}` }, (p) => {
         const m = p.new as ChatMessage
-        setMessages((ms) => (ms ?? []).map((x) => (x.id === m.id ? m : x)))
+        setMessages((ms) => (ms ?? []).map((x) => (x.id === m.id ? { ...m, arrived: x.arrived } : x)))
       })
       .on('postgres_changes', { event: '*', schema: 'public', table: 'chat_reactions' }, (p) => {
         setReactions((prev) => {
@@ -99,7 +91,9 @@ export function useChat(room: string, limit = 80) {
       if (isGuest) return openSignup('react to messages')
       const mine = reactions.get(messageId)?.get(uid)
       if (mine === emoji) await supabase.from('chat_reactions').delete().eq('message_id', messageId).eq('user_id', uid)
-      else await supabase.from('chat_reactions').upsert({ message_id: messageId, user_id: uid, emoji })
+      // only `emoji` is updatable (column grant), so switch reactions with UPDATE, not upsert
+      else if (mine) await supabase.from('chat_reactions').update({ emoji }).eq('message_id', messageId).eq('user_id', uid)
+      else await supabase.from('chat_reactions').insert({ message_id: messageId, user_id: uid, emoji })
     },
     [uid, reactions, isGuest, openSignup],
   )
@@ -108,5 +102,7 @@ export function useChat(room: string, limit = 80) {
     await supabase.rpc('delete_chat', { p_id: id })
   }, [])
 
-  return { messages, reactions, send, react, remove }
+  return { room, messages, reactions, send, react, remove }
 }
+
+export type ChatRoom = ReturnType<typeof useChat>

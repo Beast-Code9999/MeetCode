@@ -405,10 +405,14 @@ create index if not exists chat_user_idx on public.chat_messages (user_id, creat
 create table if not exists public.chat_reactions (
   message_id bigint not null references public.chat_messages (id) on delete cascade,
   user_id uuid not null references public.profiles (id) on delete cascade default auth.uid(),
-  emoji text not null check (emoji in ('🔥', '😂', '💀', '🐊', '👏', '❤️')),
+  emoji text not null,
   created_at timestamptz not null default now(),
   primary key (message_id, user_id)
 );
+-- §31 polls: a vote is your one reaction on the poll (1️⃣–4️⃣).
+alter table public.chat_reactions drop constraint if exists chat_reactions_emoji_check;
+alter table public.chat_reactions add constraint chat_reactions_emoji_check
+  check (emoji in ('🔥', '😂', '💀', '🐊', '👏', '❤️', '1️⃣', '2️⃣', '3️⃣', '4️⃣'));
 
 -- Threads on feed events, accepted solutions and profile guestbooks.
 create table if not exists public.comments (

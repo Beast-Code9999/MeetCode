@@ -978,3 +978,41 @@ Runtime awards are left out on purpose: runtimes depend on each player's device.
 **Friends on your map:** each mate's critter stands on the level they're up to. Tap one to visit their map. The toggle "👥 Hide/Show mates on the map" is saved per device. Profiles show a **Journey** card (worlds as hexes, their critter, your ghost) with "Visit their map".
 
 **Server:** `get_group_stats(since)` (security definer; only aggregates leave it, never code; guests excluded) and `get_side_quests_of(user)`. Tests are in `supabase/tests/game.sql` (§30 block) and `src/lib/stats.test.ts`.
+
+## 31. The campfire chat 🔥 (added 2026-12-04)
+Swamp Chat should feel like the group's place, not a work chat. Code: `src/lib/chat.ts` (pure, tested in `chat.test.ts`), `src/components/chat/`, `src/hooks/useTyping.ts`, `src/lib/prefs.ts`.
+
+**🔥 The campfire** sits at the top of Swamp Chat, a pixel sandbank on the billabong under the live sky (§26).
+- Everyone online (presence, §20.3) sits around the fire as their full-body critter, facing it. New arrivals walk in; leavers walk off.
+- A new message pops up as a speech bubble over its sender for ~7 s. Only live messages do this, never history.
+- Typers show "…" bubbles. Typing is an ephemeral broadcast on `typing:<room>`; nothing is stored, and guests are never announced.
+- From 23:00 to 05:00, critters who haven't spoken for 2 minutes doze off (z z). At night the fire glows brighter.
+- 💻 under a name means that mate is on a problem. Tap a critter to open their profile.
+
+**💬 Messages**
+- Speech bubbles tinted with the sender's critter colour. Yours sit on the right.
+- Day dividers, and a "New since you left" line. The last-seen message id is stored per device.
+- Formatting: ```fenced code``` (a tiny Python/JS highlighter), `inline code`, **bold**, @mentions and links.
+- A problem link (`/problem/id`, or the full URL) also shows as a card with a "Try it" button.
+- Hover a message (or tap it on a phone) to react or reply.
+
+**🔥 Game moments:** feed events (first bloods, rank-ups, duels, crowns, bounties…) are woven into Swamp Chat between messages, with feed reactions. They only fill the span the loaded messages cover. You can switch them off.
+
+**🐊 Chomp, the host:** posts are computed on the client and are the same for everyone, so nothing is stored.
+- Each morning (06:30 Darwin, or now if that's still ahead), Chomp announces the Daily Problem and its modifier, with a card.
+- After 36 hours of silence, Chomp pokes the group: a coding riddle (answer behind a spoiler) or a nudge to /duel or /poll.
+
+**/ Commands** (type `/` for a palette):
+- `/duel @mate` opens the challenge modal; `/hype @mate [why]` and `/nudge @mate` use the §24 RPCs.
+- `/poll Q | a | b` takes up to 4 options. It's stored as a normal message (`📊 POLL: …` plus 1️⃣–4️⃣ lines). A vote is your one reaction on it, so it's one vote each and you tap again to take it back.
+- `/roll [sides]`, `/flip` and `/shrug` post fun results. Friends trust: these rolls happen on the client.
+
+**📣 Chat follows you:**
+- An unread badge sits on the Chat tab (desktop and mobile).
+- When a mate posts in Swamp Chat while you're on another page, a pop-up (bottom left) shows their critter and message, with ↩ quick reply and "Open chat".
+- Its 🔕 menu offers: "Not on this page" (until you reload), "Only when I'm @mentioned" or "Turn chat pop-ups off".
+- Never during duels or a Battle Royale. Guests don't get pop-ups.
+
+**Preferences** live in one per-device store, `src/lib/prefs.ts` (`chatPopups: all|mentions|off`, `chatMoments`, `matesOnMap`), shown in Settings → Chat. New toggles go there, ready for a future all-in-one settings hub.
+
+**Server:** only one change: `chat_reactions` also accepts 1️⃣–4️⃣ (poll votes). Reactions everywhere now switch with UPDATE instead of upsert, because only the `emoji` column is updatable. The old upsert was being rejected.

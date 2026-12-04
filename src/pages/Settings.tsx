@@ -18,6 +18,8 @@ import { input } from '../components/styles'
 import { LeaveGuestModal } from '../components/LeaveGuestModal'
 import { SkySettings, ThemePicker } from '../components/ThemePicker'
 import { CodeHintSettings } from '../components/CodeHintSettings'
+import { usePrefs } from '../hooks/usePrefs'
+import type { ChatPopups } from '../lib/prefs'
 
 const OTHER_SLOTS = (Object.keys(SLOT_LABEL) as CosmeticType[]).filter((s) => s !== 'croc_hat')
 
@@ -43,6 +45,7 @@ export default function Settings() {
   const { push } = useToasts()
   const look = useCrocLook(profile)
   const [sounds, setSounds] = useState(soundsEnabled())
+  const [prefs, setPrefs] = usePrefs()
   const [crocName, setCrocName] = useState(profile?.croc?.name ?? speciesById(profile?.croc?.species).defaultName)
   const [status, setStatus] = useState(profile?.status ?? '')
   if (!profile) return null
@@ -189,6 +192,23 @@ export default function Settings() {
                 )
               })}
             </div>
+          </PixelCard>
+
+          <PixelCard title="Chat" icon="chat">
+            <div className="flex items-start justify-between gap-4 py-2">
+              <span>
+                <span className="font-ui font-bold">💬 Chat pop-ups</span>
+                <span className="block text-sm text-zinc-300">When a mate posts in Swamp Chat while you're on another page (never during duels or Battle Royale).</span>
+              </span>
+              <select aria-label="Chat pop-ups" value={prefs.chatPopups} onChange={(e) => setPrefs({ chatPopups: e.target.value as ChatPopups })} className="shrink-0 bg-zinc-950 px-2 py-1.5 text-sm text-zinc-100" style={frame(PANEL_DARK, 2)}>
+                <option value="all">Every message</option>
+                <option value="mentions">Only @mentions</option>
+                <option value="off">Off</option>
+              </select>
+            </div>
+            <Toggle on={prefs.chatMoments} onChange={(v) => setPrefs({ chatMoments: v })} label="🔥 Game moments in chat" hint="First bloods, rank-ups, duel results and more show up between messages." />
+            <Toggle on={prefs.matesOnMap} onChange={(v) => setPrefs({ matesOnMap: v })} label="👥 Mates on my quest map" hint="Your friends stand on the level they're up to. Tap one to visit their map." />
+            <p className="mt-1 text-xs text-zinc-500">These are saved on this device.</p>
           </PixelCard>
 
           <PixelCard title="Code hints" icon="book">
