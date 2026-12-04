@@ -11,7 +11,7 @@ import { useCosmetics } from '../hooks/useCtx'
 import { crocLook } from '../lib/cosmetics'
 import { bugName } from '../lib/bugs'
 import { shownHandle } from '../lib/guest'
-import { currentLevel, currentWorld, newlyCleared, QUEST_LEVEL_IDS, worldStates } from '../lib/questMap'
+import { currentLevel, currentWorld, newlyCleared, QUEST_LEVEL_IDS, worldStates, type LevelState, type WorldState } from '../lib/questMap'
 import { readiness } from '../lib/roadmap'
 import { DailyCard } from '../components/DailyCard'
 import { GuestBanner } from '../components/GuestBanner'
@@ -21,6 +21,7 @@ import { OnlineList } from '../components/OnlineList'
 import { YourCard } from '../components/YourCard'
 import { ChompIntro } from '../components/quest/ChompIntro'
 import { Journey } from '../components/quest/Journey'
+import { MatesFinder, type MateSpot } from '../components/quest/MatesFinder'
 import { CoinShower } from '../components/CoinShower'
 import { usePrefs } from '../hooks/usePrefs'
 import { useSideQuests } from '../hooks/useSideQuests'
@@ -96,16 +97,22 @@ export default function QuestHome() {
   const [prefs, setPrefs] = usePrefs()
   const showFriends = prefs.matesOnMap
   const toggleFriends = () => setPrefs({ matesOnMap: !showFriends })
-  const friendPins = useMemo(() => {
-    if (!showFriends) return []
+  const mates = useMemo(() => {
     return rows
       .filter((r) => r.id !== profile?.id && !r.is_guest)
       .map((r) => {
         const w = currentWorld(worldStates(solves.byUser.get(r.id) ?? new Set()))
         const l = currentLevel(w)
-        return { id: r.id, username: r.username, look: crocLook(r, cosmetics), at: l?.index ?? 0, world: w.quest.id }
+        return { id: r.id, username: r.username, look: crocLook(r, cosmetics), at: l?.index ?? 0, world: w.quest.id, w, l }
       })
-  }, [showFriends, rows, profile?.id, solves.byUser, cosmetics])
+  }, [rows, profile?.id, solves.byUser, cosmetics])
+  const friendPins = useMemo(() => (showFriends ? mates : []), [showFriends, mates])
+  // 👥 the finder: everyone (you included) from furthest along to just starting
+  const [focus, setFocus] = useState<{ id: string; n: number } | null>(null)
+  const spot = (id: string, username: string, lk: typeof look, w: WorldState, l: LevelState | undefined, me = false): MateSpot => ({
+    id, username, look: lk, me, worldIndex: w.index, worldEmoji: w.quest.emoji, worldName: w.quest.name,
+    level: (l?.index ?? 0) + 1, levels: w.levels.length, boss: !!l?.boss,
+  })
   const sideQuests = useSideQuests()
   const onClaim = async (q: SideQuest) => {
     const res = await sideQuests.claim(q.id)
@@ -124,6 +131,21 @@ export default function QuestHome() {
   const r = readiness(solved)
   const cw = currentWorld(worldStates(solved))
   const next = currentLevel(cw)
+  const spots = [...mates.map((m) => spot(m.id, m.username, m.look, m.w, m.l)), ...(profile ? [spot(profile.id, profile.username ?? 'you', look, cw, next, true)] : [])]
+    .sort((a, b) => b.worldIndex - a.worldIndex || b.level - a.level || Number(!!b.me) - Number(!!a.me))
+  const findMate = (m: MateSpot) => {
+    if (m.me) return document.getElementById(`lvl-${next?.id}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    if (!showFriends) setPrefs({ matesOnMap: true })
+    setFocus((f) => ({ id: m.id, n: (f?.n ?? 0) + 1 }))
+  }
+  useEffect(() => {
+    if (!focus) return
+    const go = () => document.querySelector(`[data-pins~="${focus.id}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    const a = setTimeout(go, 60)
+    const b = setTimeout(go, 700) // worlds far down the page lay out as they come into view; settle on the right spot
+    const c = setTimeout(() => setFocus((f) => (f?.n === focus.n ? null : f)), 3200)
+    return () => [a, b, c].forEach(clearTimeout)
+  }, [focus])
   const myRank = [...rows].sort((a, b) => b.mp - a.mp).findIndex((x) => x.id === profile?.id) + 1
   const guestRank = isGuest && profile ? 1 + rows.filter((x) => x.mp > profile.mp).length : 0
 
@@ -167,7 +189,8 @@ export default function QuestHome() {
             )}
           </AnimatePresence>
 
-          <Journey worlds={worlds} displaySolved={displaySolved} queue={queue} onShown={onShown} victoryId={victoryId} look={look} side={sideQuests.progress} onClaim={onClaim} pins={friendPins} />
+          <Journey worlds={worlds} displaySolved={displaySolved} queue={queue} onShown={onShown} victoryId={victoryId} look={look} side={sideQuests.progress} onClaim={onClaim} pins={friendPins} focus={focus?.id ?? null} />
+          <MatesFinder mates={spots} shown={showFriends} onToggle={toggleFriends} onFind={findMate} />
         </div>
 
         <aside className="space-y-4 xl:sticky xl:top-16 xl:max-h-[calc(100vh-5rem)] xl:self-start xl:overflow-y-auto xl:pr-1">

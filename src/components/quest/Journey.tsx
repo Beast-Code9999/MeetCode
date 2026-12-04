@@ -33,6 +33,8 @@ interface Props {
   visitor?: Visitor
   /** critters standing on the map (friends, or your ghost), by world id */
   pins?: (Pin & { world: string })[]
+  /** a mate picked in the finder (their pin bounces) */
+  focus?: string | null
   /** shown above the world strip, inside the same sticky bar (the visitor banner) */
   header?: React.ReactNode
 }
@@ -40,7 +42,7 @@ interface Props {
 const NO_PINS: (Pin & { world: string })[] = []
 
 /** SPEC §28.3 The whole quest journey: 18 worlds stacked vertically, Duolingo-style. */
-export function Journey({ worlds, displaySolved, queue, onShown, victoryId, look, side, onClaim, visitor, pins = NO_PINS, header }: Props) {
+export function Journey({ worlds, displaySolved, queue, onShown, victoryId, look, side, onClaim, visitor, pins = NO_PINS, focus = null, header }: Props) {
   const reduce = useReducedMotion()
   const box = useRef<HTMLDivElement>(null)
   const [W, setW] = useState(900)
@@ -180,7 +182,7 @@ export function Journey({ worlds, displaySolved, queue, onShown, victoryId, look
       </div>
       {worlds.map((w, i) => (
         <div key={w.quest.id}>
-          <WorldSection world={w} W={W} look={look} side={side} onClaim={onClaim} player={playerState(w)} fx={fx?.world === w.quest.id ? fx.fx : NO_FX} busy={busy} visitor={visitor} pins={pinsBy.get(w.quest.id)} />
+          <WorldSection world={w} W={W} look={look} side={side} onClaim={onClaim} player={playerState(w)} fx={fx?.world === w.quest.id ? fx.fx : NO_FX} busy={busy} visitor={visitor} pins={pinsBy.get(w.quest.id)} focus={focus} />
           {i < worlds.length - 1 && (
             <div className="flex h-14 items-center justify-center" aria-hidden>
               <span className="h-full w-2 rounded-full" style={{ background: w.cleared ? 'repeating-linear-gradient(#ffd23f 0 10px, transparent 10px 18px)' : 'repeating-linear-gradient(var(--color-zinc-600) 0 10px, transparent 10px 18px)' }} />

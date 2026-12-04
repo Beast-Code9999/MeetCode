@@ -195,7 +195,36 @@ body {
 @keyframes rise { from { transform: translateY(0); opacity: 1 } to { transform: translateY(-120px); opacity: 0 } }
 @keyframes coin-fall { from { transform: translateY(-40px) rotate(0); } to { transform: translateY(110vh) rotate(720deg); } }
 
+/* critters on the quest map stand in a ring of golden light, rising from the ground */
+.grace { position: absolute; left: 50%; bottom: 0; width: var(--w); height: calc(var(--w) * 2); transform: translateX(-50%); pointer-events: none; z-index: 0; }
+.grace-beam {
+  position: absolute; left: 6%; right: 6%; bottom: calc(var(--w) * 0.02); height: 100%;
+  background: linear-gradient(to top, #ffe28aee 0%, #ffc53d88 22%, #ffc53d33 55%, transparent 92%);
+  border-radius: 50% 50% 0 0 / 18% 18% 0 0; filter: blur(4px); mix-blend-mode: screen; transform-origin: 50% 100%;
+  animation: grace-beam 3s ease-in-out var(--phase, 0s) infinite;
+}
+.grace-ring {
+  position: absolute; left: -14%; right: -14%; bottom: calc(var(--w) * -0.12); height: calc(var(--w) * 0.34); border-radius: 50%;
+  border: 3px solid #fff1b8; box-shadow: 0 0 14px 4px #ffc53d, 0 0 30px 8px #ffb02e66, inset 0 0 12px 4px #ffc53daa;
+  background: radial-gradient(closest-side, #ffe9a088, #ffc53d22 70%, transparent);
+  animation: grace-pulse 3s ease-in-out var(--phase, 0s) infinite;
+}
+.grace-ripple { background: none; border-width: 2px; box-shadow: 0 0 10px 2px #ffc53dbb; animation: grace-ripple 3s ease-out var(--phase, 0s) infinite; }
+.grace-mote {
+  position: absolute; bottom: 0; width: 4px; height: 4px; background: #fffbe0; box-shadow: 0 0 6px 2px #ffc53d; opacity: 0;
+  animation: grace-mote var(--d, 2.6s) linear var(--delay, 0s) infinite;
+}
+@keyframes grace-beam { 0%, 100% { opacity: 0.7; transform: scaleY(0.85) } 50% { opacity: 1; transform: scaleY(1) } }
+@keyframes grace-pulse { 0%, 100% { opacity: 0.8; transform: scale(1) } 50% { opacity: 1; transform: scale(1.08) } }
+@keyframes grace-ripple { from { opacity: 1; transform: scale(0.5) } to { opacity: 0; transform: scale(1.6) } }
+@keyframes grace-mote { from { transform: translate(0, 0); opacity: 0 } 12% { opacity: 1 } 80% { opacity: 0.9 } to { transform: translate(var(--dx, 0), calc(var(--w) * -1.9)); opacity: 0 } }
+/* "here they are!" when you pick a mate from the finder */
+.pin-found { animation: pin-found 0.6s steps(3) 4; }
+@keyframes pin-found { 0%, 100% { transform: translateY(0) scale(1) } 50% { transform: translateY(-8px) scale(1.15) } }
+
 @media (prefers-reduced-motion: reduce) {
+  .grace-beam, .grace-ring, .pin-found { animation: none !important; }
+  .grace-ripple, .grace-mote { display: none; }
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
   .legend-shimmer, .animate-pulse, .animate-bounce { animation: none; }
   .bug-frame-a, .bug-glitch, .node-pulse, .block-bob, .amb-rise, .amb-fall, .amb-drift, .amb-blink, .amb-wave, .flow, .portal-spin, .chest-shine { animation: none !important; }

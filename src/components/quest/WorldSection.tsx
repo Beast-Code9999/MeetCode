@@ -18,6 +18,7 @@ import { PixelIcon } from '../pixel/PixelIcon'
 import { Sprite } from '../pixel/Sprite'
 import { SwampScene } from '../pixel/SwampScene'
 import { Ambient } from './Ambient'
+import { GraceGlow } from './GraceGlow'
 import { BugSprite } from './BugSprite'
 
 export interface Pt { x: number; y: number }
@@ -179,10 +180,12 @@ interface Props {
   visitor?: Visitor
   /** friends on your map (or your ghost on theirs) */
   pins?: Pin[]
+  /** a mate just picked in the finder: shown first and bounces */
+  focus?: string | null
 }
 
 /** SPEC §28.3 One world on the journey. */
-export const WorldSection = memo(function WorldSection({ world, W, look, side, onClaim, player, fx, busy, visitor, pins = [] }: Props) {
+export const WorldSection = memo(function WorldSection({ world, W, look, side, onClaim, player, fx, busy, visitor, pins = [], focus = null }: Props) {
   const reduce = useReducedMotion()
   const theme = themeOf(world.quest.id)
   const lay = useMemo(() => sectionLayout(world, W), [world, W])
@@ -297,7 +300,7 @@ export const WorldSection = memo(function WorldSection({ world, W, look, side, o
         )}
 
         {/* friends on your map / your ghost on theirs */}
-        <Pins pins={pins} pts={pts} small={small} levels={world.levels.length} />
+        <Pins pins={pins} pts={pts} small={small} levels={world.levels.length} focus={focus} />
 
         {/* you (or, when visiting, them) */}
         {pPos && (
@@ -305,7 +308,10 @@ export const WorldSection = memo(function WorldSection({ world, W, look, side, o
             animate={{ left: pPos.x + (player?.attack ? (small ? 26 : 34) : 0), top: pPos.y, scale: player?.at === 'gate' ? 0.2 : 1, rotate: player?.at === 'gate' ? 360 : 0 }}
             transition={player?.attack ? { duration: 0.12 } : { duration: player?.warp ? 0.7 : travel, ease: player?.warp ? 'backOut' : 'linear' }}
             onAnimationStart={() => !player?.attack && travel > 0.3 && setWalking(true)} onAnimationComplete={() => setWalking(false)}>
-            <Critter species={look.species} skin={look.skin} hat={look.hat} pose="happy" scale={small ? 1.5 : 2} walk={walking} chomping={!!player?.attack} flip={leg.left} />
+            <span className="relative block">
+              {player?.at !== 'gate' && <GraceGlow w={small ? 60 : 84} />}
+              <span className="relative block"><Critter species={look.species} skin={look.skin} hat={look.hat} pose="happy" scale={small ? 1.5 : 2} walk={walking} chomping={!!player?.attack} flip={leg.left} /></span>
+            </span>
           </motion.div>
         )}
 
@@ -467,23 +473,29 @@ function ChestCard({ q, st, at, W, onClaim, onClose, visitor }: { q: SideQuest; 
 }
 
 /** Friends standing on their current level (tap to visit their map), or your ghost on someone else's map. */
-function Pins({ pins, pts, small, levels }: { pins: Pin[]; pts: Pt[]; small: boolean; levels: number }) {
+function Pins({ pins, pts, small, levels, focus }: { pins: Pin[]; pts: Pt[]; small: boolean; levels: number; focus: string | null }) {
   const byLevel = new Map<number, Pin[]>()
   for (const p of pins) if (p.at >= 0 && p.at < levels) (byLevel.get(p.at) ?? byLevel.set(p.at, []).get(p.at)!).push(p)
+  // the mate you just looked for always makes the cut
+  for (const ps of byLevel.values()) ps.sort((a, b) => Number(b.id === focus) - Number(a.id === focus))
+  const size = small ? 30 : 38
   return (
     <>
       {[...byLevel].map(([i, ps]) => {
         const at = pts[i]
         const shown = ps.slice(0, 3)
         return (
-          <div key={i} className="absolute z-[15] flex items-end gap-0.5" style={{ left: at.x + (small ? 40 : 56), top: at.y - (small ? 74 : 86) }}>
+          <div key={i} data-pins={ps.map((p) => p.id).join(' ')} className="absolute z-[15] flex items-end gap-0.5" style={{ left: at.x + (small ? 40 : 56), top: at.y - (small ? 74 : 86) }}>
             {shown.map((p) => {
               const body = (
                 <>
-                  <span className={p.ghost ? 'opacity-55 grayscale-[30%]' : 'animate-bob'} style={{ animationDelay: `${(p.id.charCodeAt(0) % 7) * 0.2}s` }}>
-                    <CritterAvatar species={p.look.species} skin={p.look.skin} hat={p.look.hat} size={small ? 30 : 38} bg="transparent" ring="transparent" pose={p.ghost ? 'wink' : 'idle'} />
+                  <span className="relative block">
+                    {!p.ghost && <GraceGlow w={size + 4} motes={4} phase={(p.id.charCodeAt(0) % 9) * 0.33} />}
+                    <span className={`relative block ${p.ghost ? 'opacity-55 grayscale-[30%]' : p.id === focus ? 'pin-found' : 'animate-bob'}`} style={{ animationDelay: p.id === focus ? undefined : `${(p.id.charCodeAt(0) % 7) * 0.2}s` }}>
+                      <CritterAvatar species={p.look.species} skin={p.look.skin} hat={p.look.hat} size={size} bg="transparent" ring="transparent" pose={p.ghost ? 'wink' : p.id === focus ? 'happy' : 'idle'} />
+                    </span>
                   </span>
-                  <span className={`-mt-0.5 max-w-[4.5rem] truncate rounded-full px-1.5 font-ui text-[10px] leading-4 font-bold ${p.ghost ? 'border border-dashed border-amber-300 bg-zinc-950/80 text-amber-200' : 'bg-zinc-950/80 text-zinc-100'}`}>{p.username}</span>
+                  <span className={`relative -mt-0.5 max-w-[4.5rem] truncate rounded-full px-1.5 font-ui text-[10px] leading-4 font-bold ${p.id === focus ? 'bg-amber-300 text-zinc-950' : p.ghost ? 'border border-dashed border-amber-300 bg-zinc-950/80 text-amber-200' : 'bg-zinc-950/80 text-zinc-100'}`}>{p.username}</span>
                 </>
               )
               return p.ghost ? (
