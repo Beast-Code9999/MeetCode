@@ -87,7 +87,7 @@ export function ChatView({ chat, typing, className = '', compact, placeholder = 
 
   return (
     <div className={`flex min-h-0 flex-col ${className}`}>
-      <div ref={listRef} className="min-h-0 flex-1 space-y-2.5 overflow-y-auto p-2" style={frame(PANEL_DARK, 2)}
+      <div ref={listRef} className="min-h-0 flex-1 space-y-2.5 overflow-y-auto px-2 pt-3 pb-2" style={frame(PANEL_DARK, 2)}
         onScroll={(e) => {
           const el = e.currentTarget
           stick.current = el.scrollHeight - el.scrollTop - el.clientHeight < 120

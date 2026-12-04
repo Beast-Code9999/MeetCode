@@ -61,8 +61,8 @@ export const MessageRow = memo(function MessageRow({ msg: m, grouped, user, mine
   const shownCounts = [...counts].filter(([e]) => !POLL.has(e) || !poll)
 
   return (
-    // tabIndex: on a phone, tapping a message focuses it, which reveals its react/reply buttons
-    <motion.div tabIndex={-1} initial={{ opacity: 0, x: mine ? 14 : -14 }} animate={{ opacity: 1, x: 0 }} className={`group flex gap-2 outline-none ${mine ? 'flex-row-reverse' : ''} ${grouped ? '-mt-1.5' : ''}`}>
+    // tabIndex: on a phone, tapping a message focuses it, which shows its toolbar
+    <motion.div tabIndex={-1} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.2 }} className={`group/msg flex gap-2 outline-none ${mine ? 'flex-row-reverse' : ''} ${grouped ? '-mt-1.5' : ''}`}>
       <div className="w-9 shrink-0">{!grouped && !mine && <Link to={`/profile/${user?.username ?? ''}`} aria-label={`${user?.username ?? 'Someone'}'s profile`}><Avatar user={user} size={compact ? 30 : 36} /></Link>}</div>
       <div className={`flex min-w-0 flex-1 flex-col ${mine ? 'items-end' : 'items-start'}`}>
         {!grouped && (
@@ -74,41 +74,50 @@ export const MessageRow = memo(function MessageRow({ msg: m, grouped, user, mine
             <span className="text-[11px] text-zinc-500">{timeAgo(m.created_at, now)}</span>
           </div>
         )}
-        <div className={`max-w-[min(34rem,100%)] ${bubble ? `rounded-2xl px-3 py-1.5 ${mine ? 'rounded-tr-md' : 'rounded-tl-md'}` : ''}`}
-          style={bubble ? { background: `${tint}${mine ? '33' : '22'}`, border: `1px solid ${tint}66` } : undefined}>
-          {quoted && (
-            <div className="mb-0.5 truncate border-l-[3px] border-zinc-500 pl-2 text-xs text-zinc-400">
-              ↪ {quotedName}: {quoted.deleted ? 'deleted' : (parsePoll(quoted.body)?.question ?? quoted.body ?? `[${quoted.sticker}]`)}
+        <div className="relative max-w-[min(34rem,100%)]">
+          <div className={bubble ? `rounded-2xl px-3 py-1.5 ${mine ? 'rounded-tr-md' : 'rounded-tl-md'}` : ''}
+            style={bubble ? { background: `${tint}${mine ? '33' : '22'}`, border: `1px solid ${tint}66` } : undefined}>
+            {quoted && (
+              <div className="mb-0.5 truncate border-l-[3px] border-zinc-500 pl-2 text-xs text-zinc-400">
+                ↪ {quotedName}: {quoted.deleted ? 'deleted' : (parsePoll(quoted.body)?.question ?? quoted.body ?? `[${quoted.sticker}]`)}
+              </div>
+            )}
+            {m.deleted ? (
+              <p className="text-sm text-zinc-500 italic">🗑️ message chomped</p>
+            ) : m.sticker ? (
+              <Sticker id={m.sticker} user={user} />
+            ) : poll ? (
+              <PollCard question={poll.question} options={poll.options} votes={counts} mine={myRx} onVote={(e) => onReact(m.id, e)} />
+            ) : (
+              <div className="text-[15px] leading-snug text-zinc-100"><RichBody body={m.body ?? ''} me={me} /></div>
+            )}
+            {cards.map((id) => <ProblemCard key={id} id={id} />)}
+          </div>
+          {/* the toolbar floats beside the bubble (above it on phones): same buttons, same order, nothing moves */}
+          {!m.deleted && (
+            <div role="toolbar" aria-label="Message actions"
+              className={`pointer-events-none absolute -top-9 z-10 flex items-center whitespace-nowrap sm:top-1/2 sm:-translate-y-1/2 gap-px rounded-full border border-zinc-600 bg-zinc-900 px-1 py-0.5 opacity-0 shadow-[0_2px_0_#050b07] transition-opacity duration-150 group-hover/msg:pointer-events-auto group-hover/msg:opacity-100 group-hover/msg:delay-100 group-focus/msg:pointer-events-auto group-focus/msg:opacity-100 focus-within:pointer-events-auto focus-within:opacity-100 ${mine ? 'right-0 sm:right-full sm:mr-1.5' : 'left-0 sm:left-full sm:ml-1.5'}`}>
+              {!poll && REACTS.map((e) => (
+                <button key={e} onClick={() => onReact(m.id, e)} aria-label={`React ${e}`} aria-pressed={myRx === e}
+                  className={`grid h-7 w-7 place-items-center rounded-full text-[15px] transition-colors hover:bg-zinc-700 ${myRx === e ? 'bg-amber-400/25' : ''}`}>{e}</button>
+              ))}
+              {canReply && (
+                <button onClick={() => onReply(m)} aria-label="Reply" title="Reply" className={`grid h-7 place-items-center rounded-full px-2 font-ui text-xs font-bold text-zinc-300 transition-colors hover:bg-zinc-700 hover:text-white ${poll ? '' : 'ml-0.5 border-l border-zinc-700'}`}>↩ Reply</button>
+              )}
+              {mine && (
+                <button onClick={() => onDelete(m.id)} aria-label="Delete" title="Delete" className="grid h-7 w-7 place-items-center rounded-full text-sm text-zinc-400 transition-colors hover:bg-rose-500/20 hover:text-rose-300">🗑</button>
+              )}
             </div>
           )}
-          {m.deleted ? (
-            <p className="text-sm text-zinc-500 italic">🗑️ message chomped</p>
-          ) : m.sticker ? (
-            <Sticker id={m.sticker} user={user} />
-          ) : poll ? (
-            <PollCard question={poll.question} options={poll.options} votes={counts} mine={myRx} onVote={(e) => onReact(m.id, e)} />
-          ) : (
-            <div className="text-[15px] leading-snug text-zinc-100"><RichBody body={m.body ?? ''} me={me} /></div>
-          )}
-          {cards.map((id) => <ProblemCard key={id} id={id} />)}
         </div>
-        {(shownCounts.length > 0 || !m.deleted) && (
-          // with no reactions yet, the row takes no space until you hover/tap the message
-          <div className={`flex flex-wrap items-center gap-1 ${mine ? 'flex-row-reverse' : ''} ${shownCounts.length ? 'mt-0.5' : 'max-h-0 overflow-hidden group-hover:mt-0.5 group-hover:max-h-10 group-focus:mt-0.5 group-focus:max-h-10 group-focus-within:mt-0.5 group-focus-within:max-h-10'}`}>
+        {shownCounts.length > 0 && (
+          <div className={`mt-1 flex flex-wrap items-center gap-1 ${mine ? 'flex-row-reverse' : ''}`}>
             {shownCounts.map(([e, n]) => (
-              <button key={e} onClick={() => onReact(m.id, e)} className={`rounded-full px-1.5 text-xs ${myRx === e ? 'bg-amber-400/25 ring-1 ring-amber-400/60' : 'bg-zinc-800'}`}>
+              <button key={e} onClick={() => onReact(m.id, e)} aria-pressed={myRx === e}
+                className={`rounded-full border px-1.5 py-px text-xs tabular-nums transition-colors ${myRx === e ? 'border-amber-400/60 bg-amber-400/20 text-amber-100' : 'border-zinc-700 bg-zinc-800/80 text-zinc-300 hover:border-zinc-500'}`}>
                 {e} {n}
               </button>
             ))}
-            {!m.deleted && (
-              <span className={`flex gap-0.5 opacity-0 transition group-hover:opacity-100 group-focus:opacity-100 focus-within:opacity-100 ${mine ? 'flex-row-reverse' : ''}`}>
-                {!poll && REACTS.filter((e) => !counts.has(e)).map((e) => (
-                  <button key={e} onClick={() => onReact(m.id, e)} className="px-0.5 text-xs opacity-60 hover:opacity-100" aria-label={`React ${e}`}>{e}</button>
-                ))}
-                {canReply && <button onClick={() => onReply(m)} className="mx-1 font-ui text-[11px] text-zinc-400 hover:text-white">reply</button>}
-                {mine && <button onClick={() => onDelete(m.id)} className="mx-1 font-ui text-[11px] text-zinc-500 hover:text-rose-400">delete</button>}
-              </span>
-            )}
           </div>
         )}
       </div>

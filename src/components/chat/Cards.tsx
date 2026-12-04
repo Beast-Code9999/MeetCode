@@ -69,17 +69,20 @@ export function MomentRow({ event, now }: { event: FeedEvent; now: number }) {
   const mine = profile ? rx?.get(profile.id) : undefined
   const pid = typeof event.payload.problem_id === 'string' ? event.payload.problem_id : null
   return (
-    <div className="group/m flex justify-center px-2">
-      <div className={`flex max-w-[92%] flex-wrap items-center justify-center gap-x-2 gap-y-0.5 rounded-full border px-3 py-1 text-center font-ui text-[13px] ${d.shame ? 'border-zinc-700 bg-zinc-900/60 text-zinc-400' : 'border-amber-400/30 bg-amber-400/10 text-amber-100'}`}>
+    <div className="group/m flex justify-center px-2" tabIndex={-1}>
+      <div className={`relative flex max-w-[92%] flex-wrap items-center justify-center gap-x-2 gap-y-0.5 rounded-full border px-3 py-1 text-center font-ui text-[13px] ${d.shame ? 'border-zinc-700 bg-zinc-900/60 text-zinc-400' : 'border-amber-400/30 bg-amber-400/10 text-amber-100'}`}>
         <span aria-hidden>{d.emoji}</span>
         {pid ? <Link to={`/problem/${pid}`} className="hover:underline">{d.text}</Link> : <span>{d.text}</span>}
         <span className="text-[11px] text-zinc-500">{timeAgo(event.created_at, now)}</span>
         {[...counts].map(([e, n]) => (
-          <button key={e} onClick={() => void react(event.id, e)} className={`rounded-full px-1 text-xs ${mine === e ? 'bg-amber-400/30' : 'bg-zinc-800'}`}>{e} {n}</button>
+          <button key={e} onClick={() => void react(event.id, e)} aria-pressed={mine === e} className={`rounded-full border px-1.5 text-xs tabular-nums ${mine === e ? 'border-amber-400/60 bg-amber-400/20' : 'border-zinc-700 bg-zinc-800/80'}`}>{e} {n}</button>
         ))}
-        <span className="hidden gap-0.5 group-hover/m:flex group-focus-within/m:flex">
-          {FEED_REACTIONS.filter((e) => !counts.has(e)).map((e) => (
-            <button key={e} onClick={() => void react(event.id, e)} className="text-xs opacity-60 hover:opacity-100" aria-label={`React ${e}`}>{e}</button>
+        {/* floating reactions: fade in over the pill's top edge, nothing shifts */}
+        <span role="toolbar" aria-label="React"
+          className="pointer-events-none absolute -top-4 left-1/2 z-10 flex -translate-x-1/2 gap-px rounded-full border border-zinc-600 bg-zinc-900 px-1 py-0.5 opacity-0 shadow-[0_2px_0_#050b07] transition-opacity duration-150 group-hover/m:pointer-events-auto group-hover/m:opacity-100 group-hover/m:delay-100 group-focus/m:pointer-events-auto group-focus/m:opacity-100 focus-within:pointer-events-auto focus-within:opacity-100">
+          {FEED_REACTIONS.map((e) => (
+            <button key={e} onClick={() => void react(event.id, e)} aria-label={`React ${e}`} aria-pressed={mine === e}
+              className={`grid h-7 w-7 place-items-center rounded-full text-[15px] transition-colors hover:bg-zinc-700 ${mine === e ? 'bg-amber-400/25' : ''}`}>{e}</button>
           ))}
         </span>
       </div>
