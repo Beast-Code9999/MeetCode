@@ -8,10 +8,11 @@ import { useLeaderboard } from '../../hooks/useLeaderboard'
 import { useNow } from '../../hooks/useNow'
 import { useSky } from '../../hooks/useSky'
 import { parsePoll, type ChatMessage } from '../../lib/chat'
+import { chompMood, type ChompPost, type TodaySolve } from '../../lib/chomp'
 import { problemTitle } from '../../lib/problems'
 import { STICKERS } from '../../lib/stickers'
 import type { CrocUser } from '../../lib/cosmetics'
-import { Critter, type Pose } from '../pixel/Croc'
+import { Chomp, Critter, type Pose } from '../pixel/Croc'
 import { SwampScene } from '../pixel/SwampScene'
 
 const SAY_MS = 7000
@@ -93,11 +94,45 @@ function CamperSprite({ c, x, faceRight, saying, typing, dozing, small }: { c: C
   )
 }
 
+const plain = (s: string) => s.replace(/```[a-z]*\n?/gi, '').replace(/\*\*|\|\|/g, '').replace(/`/g, '')
+const clip = (s: string, n = 70) => (s.length > n ? `${s.slice(0, n - 2)}…` : s)
+
+/** SPEC §32 Chomp keeps the fire going: his mood follows how the crew is doing today; he says his lines out loud. */
+function ChompSeat({ mood, saying, small }: { mood: ReturnType<typeof chompMood>; saying: string | null; small: boolean }) {
+  return (
+    <div className="absolute bottom-[21%] left-1/2 z-[4] flex -translate-x-1/2 flex-col items-center" data-chomp-seat={mood.pose} title={mood.label}>
+      <AnimatePresence>
+        {saying && (
+          <motion.div key={saying} initial={{ opacity: 0, y: 6, scale: 0.8 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -4 }}
+            className="absolute bottom-full z-30 mb-1 max-w-[16rem] rounded-xl border-2 border-[#0b1a0f] bg-[#d9f7c8] px-2 py-1 font-ui text-xs leading-snug font-bold break-words text-zinc-950 shadow-[0_2px_0_#0b1a0f]"
+            style={{ width: 'max-content' }}>
+            🐊 {saying}
+            <span className="absolute -bottom-[6px] left-1/2 h-2.5 w-2.5 -translate-x-1/2 rotate-45 border-r-2 border-b-2 border-[#0b1a0f] bg-[#d9f7c8]" />
+          </motion.div>
+        )}
+      </AnimatePresence>
+      {mood.pose === 'sleep' && !saying && (
+        <span className="pointer-events-none absolute -top-2 right-0 font-arcade text-[9px] text-sky-100" aria-hidden>
+          {[0, 1].map((i) => <span key={i} className="absolute" style={{ animation: `zzz 2.4s ${i * 1.2}s infinite`, opacity: 0 }}>z</span>)}
+        </span>
+      )}
+      <div className={saying ? 'animate-bob' : ''}><Chomp pose={saying ? 'happy' : mood.pose} scale={small ? 1 : 1.3} /></div>
+      <span className="mt-0.5 rounded-full bg-croc-500/85 px-1.5 font-ui text-[10px] font-extrabold text-zinc-950">Chomp</span>
+    </div>
+  )
+}
+
 /**
  * SPEC §31 🔥 The campfire at the top of Swamp Chat: everyone online sits around the fire as their critter,
  * under the live Darwin sky. New messages pop up as speech bubbles; typers get dots; night owls doze off.
  */
-export function Campfire({ messages, typers, className = '' }: { messages: ChatMessage[] | null; typers: string[]; className?: string }) {
+export function Campfire({ messages, typers, chomp, className = '' }: {
+  messages: ChatMessage[] | null
+  typers: string[]
+  /** Chomp's seat: today's solves (his mood) and his posts (what he says out loud) */
+  chomp?: { solves: TodaySolve[]; posts: ChompPost[] }
+  className?: string
+}) {
   const { profile } = useAuth()
   const { online } = usePresence()
   const { byId } = useLeaderboard()
@@ -131,16 +166,28 @@ export function Campfire({ messages, typers, className = '' }: { messages: ChatM
   const saying = useMemo(() => {
     const m = new Map<string, string>()
     for (const msg of messages ?? []) {
-      if (!msg.arrived || now - msg.arrived > SAY_MS || msg.deleted) continue
+      if (!msg.arrived || now - msg.arrived > SAY_MS || msg.deleted || msg.bot) continue
       const poll = parsePoll(msg.body)
-      const text = msg.sticker ? `[${STICKERS[msg.sticker]?.label ?? 'sticker'}]` : poll ? `📊 ${poll.question}` : (msg.body ?? '').replace(/```[a-z]*\n?/gi, '').replace(/\*\*/g, '')
-      m.set(msg.user_id, text.length > 70 ? `${text.slice(0, 68)}…` : text)
+      const text = msg.sticker ? `[${STICKERS[msg.sticker]?.label ?? 'sticker'}]` : poll ? `📊 ${poll.question}` : plain(msg.body ?? '')
+      m.set(msg.user_id, clip(text))
     }
     return m
   }, [messages, now])
+  // Chomp says his newest line: a fresh @chomp reply, or a post that just came due
+  const chompSays = useMemo(() => {
+    let best: { t: number; text: string } | null = null
+    for (const msg of messages ?? []) {
+      if (msg.bot && msg.arrived && now - msg.arrived <= SAY_MS && !msg.deleted && (!best || msg.arrived > best.t)) best = { t: msg.arrived, text: msg.body ?? '' }
+    }
+    for (const p of chomp?.posts ?? []) {
+      const t = Date.parse(p.at)
+      if (now - t >= 0 && now - t <= SAY_MS + 3000 && (!best || t > best.t)) best = { t, text: p.text }
+    }
+    return best ? clip(plain(best.text), 64) : null
+  }, [messages, chomp?.posts, now])
   const lastSpoke = useMemo(() => {
     const m = new Map<string, number>()
-    for (const msg of messages ?? []) m.set(msg.user_id, Date.parse(msg.created_at))
+    for (const msg of messages ?? []) if (!msg.bot) m.set(msg.user_id, Date.parse(msg.created_at))
     return m
   }, [messages])
 
@@ -162,6 +209,7 @@ export function Campfire({ messages, typers, className = '' }: { messages: ChatM
       <div className="pointer-events-none absolute bottom-0 left-1/2 h-[120%] w-[70%] -translate-x-1/2"
         style={{ background: 'radial-gradient(ellipse at 50% 88%, #ffb34a 0%, #ff7a1c55 28%, transparent 62%)', animation: 'glow-pulse 2.4s ease-in-out infinite', ['--glow' as string]: sky.dark ? 0.75 : 0.32 }} />
       {sky.dark && <div className="pointer-events-none absolute inset-0 bg-[#060a1a]/25" />}
+      {chomp && <ChompSeat mood={chompMood(chomp.solves, byId.size, now)} saying={chompSays} small={small} />}
       <div className="absolute bottom-[4%] left-1/2 z-[5] -translate-x-1/2"><FirePit big={!small} /></div>
       <AnimatePresence>
         {seats.map((c, i) => {

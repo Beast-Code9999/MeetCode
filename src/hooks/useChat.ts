@@ -72,15 +72,16 @@ export function useChat(room: string, limit = 80) {
     }
   }, [room, uid, limit])
 
+  /** resolves to the new message id, or null if it wasn't sent */
   const send = useCallback(
-    async (body: string | null, sticker: string | null = null, replyTo: number | null = null) => {
+    async (body: string | null, sticker: string | null = null, replyTo: number | null = null): Promise<number | null> => {
       if (isGuest) {
         openSignup('chat with the swamp')
-        return false
+        return null
       }
-      const { error } = await supabase.rpc('send_chat', { p_room: room, p_body: body, p_sticker: sticker, p_reply_to: replyTo })
+      const { data, error } = await supabase.rpc('send_chat', { p_room: room, p_body: body, p_sticker: sticker, p_reply_to: replyTo })
       if (error) push({ tone: 'error', croc: 'wow', title: 'Message not sent', body: error.message })
-      return !error
+      return error ? null : (data as number)
     },
     [room, push, isGuest, openSignup],
   )

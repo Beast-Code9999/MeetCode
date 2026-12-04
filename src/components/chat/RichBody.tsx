@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { getProblem, problemTitle } from '../../lib/problems'
 import { highlight, splitBlocks, splitInline, type TokenKind } from '../../lib/chat'
@@ -5,6 +6,16 @@ import { highlight, splitBlocks, splitInline, type TokenKind } from '../../lib/c
 const isProblem = (id: string) => !!getProblem(id)
 const TOKEN: Record<TokenKind, string> = {
   kw: 'text-[#ff8fb1]', str: 'text-[#b5e8a0]', num: 'text-[#ffcf7a]', com: 'text-zinc-500 italic', fn: 'text-[#8fd3ff]', plain: 'text-zinc-100',
+}
+
+/** ||hidden|| until you tap it (riddle answers). */
+function Spoiler({ text }: { text: string }) {
+  const [open, setOpen] = useState(false)
+  return open ? (
+    <span className="rounded bg-amber-300/15 px-1 text-amber-100">{text}</span>
+  ) : (
+    <button type="button" onClick={() => setOpen(true)} className="rounded bg-zinc-600 px-1.5 font-ui text-xs font-bold text-zinc-200 hover:bg-zinc-500" aria-label="Reveal the answer">👀 tap to reveal</button>
+  )
 }
 
 /** @mentions, `code`, **bold**, problem links and plain links in one line of text. */
@@ -23,6 +34,8 @@ export function RichText({ text, me }: { text: string; me?: string | null }) {
             return <Link key={i} to={`/problem/${p.id}`} className="font-bold text-amber-300 underline decoration-amber-300/40 hover:decoration-amber-300">🧩 {problemTitle(p.id)}</Link>
           case 'link':
             return <a key={i} href={p.href} target="_blank" rel="noopener noreferrer nofollow" className="break-all text-billabong-300 underline">{p.href}</a>
+          case 'spoiler':
+            return <Spoiler key={i} text={p.text} />
           default:
             return <span key={i}>{p.text}</span>
         }

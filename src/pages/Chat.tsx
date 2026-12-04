@@ -1,9 +1,12 @@
 import { useEffect, useState } from 'react'
 import { useChat } from '../hooks/useChat'
+import { useChomp, useChompPosts } from '../hooks/useChomp'
 import { useChatPings, usePresence } from '../hooks/useCtx'
+import { useNow } from '../hooks/useNow'
 import { usePrefs } from '../hooks/usePrefs'
 import { useTyping } from '../hooks/useTyping'
 import { COMMANDS } from '../lib/chat'
+import { CHOMP_COMMANDS } from '../lib/chomp'
 import { ChatView } from '../components/ChatPanel'
 import { Campfire } from '../components/chat/Campfire'
 import { OnlineList } from '../components/OnlineList'
@@ -20,6 +23,9 @@ export default function Chat() {
   const [prefs, setPrefs] = usePrefs()
   const chat = useChat('swamp')
   const typing = useTyping('swamp')
+  const chomp = useChomp(true)
+  const now = useNow(5000)
+  const posts = useChompPosts(chomp, chat.messages, now)
   // where you left off, frozen when you open the page (the line stays put while you read)
   const [seenAtOpen] = useState(lastSeenId)
   const newest = chat.messages?.[chat.messages.length - 1]?.id
@@ -42,13 +48,13 @@ export default function Chat() {
             🔥 Game moments: {prefs.chatMoments ? 'on' : 'off'}
           </button>
         }>
-        <Campfire messages={chat.messages} typers={typing.typers} className="h-36 shrink-0 sm:h-44" />
-        <ChatView chat={chat} typing={typing} lastSeenId={seenAtOpen} className="h-[60vh] lg:h-auto lg:min-h-0 lg:flex-1" />
+        <Campfire messages={chat.messages} typers={typing.typers} chomp={{ solves: chomp.solves, posts }} className="h-36 shrink-0 sm:h-44" />
+        <ChatView chat={chat} typing={typing} chomp={chomp} lastSeenId={seenAtOpen} className="h-[60vh] lg:h-auto lg:min-h-0 lg:flex-1" />
       </PixelCard>
       <aside className="space-y-4 lg:overflow-y-auto">
         <div className="flex items-end gap-2">
           <Chomp pose="wink" scale={1.5} />
-          <SpeechBubble tail="left" className="mb-4 text-xs">Pull up a log! Roast code, not critters. 🐊</SpeechBubble>
+          <SpeechBubble tail="left" className="mb-4 text-xs">Pull up a log! Roast code, not critters. Need me? Say <b>@chomp</b> 🐊</SpeechBubble>
         </div>
         <PixelCard title="Who's around" icon="bell">
           <OnlineList />
@@ -67,6 +73,7 @@ export default function Chat() {
         <PixelCard title="Pro tips" icon="hint">
           <ul className="space-y-1 text-sm text-zinc-300">
             <li>• <b>@name</b> pings a friend (Tab to autocomplete)</li>
+            <li>• Ask the host: <b className="text-croc-300">@chomp</b> + {CHOMP_COMMANDS.map((c) => c.name).join(' · ')}</li>
             <li>• Type <b>/</b> for commands: {COMMANDS.map((c) => `/${c.name}`).join(' ')}</li>
             <li>• Wrap code in <code className="text-amber-200">```</code> to share a snippet</li>
             <li>• Paste a problem link and it turns into a card</li>

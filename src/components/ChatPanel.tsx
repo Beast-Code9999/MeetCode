@@ -2,15 +2,16 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { useAuth } from '../hooks/useAuth'
 import { useChat, type ChatMessage, type ChatRoom } from '../hooks/useChat'
 import { useFeed, useGuest } from '../hooks/useCtx'
-import { useDaily } from '../hooks/useDaily'
+import { useChomp, useChompPosts, type Chomp } from '../hooks/useChomp'
 import { useLeaderboard } from '../hooks/useLeaderboard'
 import { useNow } from '../hooks/useNow'
 import { usePrefs } from '../hooks/usePrefs'
 import { useTyping, type Typing } from '../hooks/useTyping'
-import { buildTimeline, chompPosts } from '../lib/chat'
+import { buildTimeline } from '../lib/chat'
 import { frame, PANEL_DARK } from '../lib/frame'
 import { play } from '../lib/sfx'
 import { ChompRow, MomentRow } from './chat/Cards'
+import { DareCard, QuizCard } from './chat/ChompGames'
 import { Composer } from './chat/Composer'
 import { MessageRow } from './chat/MessageRow'
 import { CrocAvatar } from './pixel/Croc'
@@ -25,18 +26,19 @@ interface ViewProps {
   placeholder?: string
   /** draw the "new since you left" line after this message id */
   lastSeenId?: number | null
+  /** Swamp Chat's host (SPEC §32) */
+  chomp?: Chomp
 }
 
 const NO_EVENTS: never[] = []
 
 /** SPEC §24.2 + §31 A chat room's timeline + composer. Swamp Chat also gets game moments and Chomp's posts. */
-export function ChatView({ chat, typing, className = '', compact, placeholder = 'Say g\'day… (/ for commands)', lastSeenId = null }: ViewProps) {
+export function ChatView({ chat, typing, className = '', compact, placeholder = 'Say g\'day… (/ for commands)', lastSeenId = null, chomp }: ViewProps) {
   const { profile } = useAuth()
   const { isGuest } = useGuest()
   const { byId } = useLeaderboard()
   const { events } = useFeed()
   const [prefs] = usePrefs()
-  const daily = useDaily()
   const now = useNow(30_000)
   const { messages, reactions, send, react, remove, room } = chat
   const swamp = room === 'swamp'
@@ -45,20 +47,17 @@ export function ChatView({ chat, typing, className = '', compact, placeholder = 
   const lastCount = useRef(0)
   const stick = useRef(true)
 
-  const lastAt = useMemo(() => {
-    for (let i = (messages?.length ?? 0) - 1; i >= 0; i--) if (!messages![i].deleted) return messages![i].created_at
-    return null
-  }, [messages])
+  const posts = useChompPosts(swamp ? chomp : undefined, messages, now)
   const items = useMemo(
     () => (messages ? buildTimeline({
       messages,
       moments: swamp && prefs.chatMoments ? events : NO_EVENTS,
-      chomp: swamp ? chompPosts(daily, lastAt, now) : NO_EVENTS,
+      chomp: posts,
       lastSeenId,
       meId: profile?.id,
       now,
     }) : []),
-    [messages, swamp, prefs.chatMoments, events, daily, lastAt, now, lastSeenId, profile?.id],
+    [messages, swamp, prefs.chatMoments, events, posts, lastSeenId, profile?.id, now],
   )
   const byMsg = useMemo(() => new Map((messages ?? []).map((m) => [m.id, m])), [messages])
 
@@ -117,10 +116,22 @@ export function ChatView({ chat, typing, className = '', compact, placeholder = 
               case 'moment':
                 return <MomentRow key={it.key} event={it.event} now={now} />
               case 'chomp':
-                return <ChompRow key={it.key} post={it.post} now={now} />
+                return (
+                  <ChompRow key={it.key} post={it.post} now={now}>
+                    {it.post.card === 'quiz' && chomp?.today?.quiz && <QuizCard quiz={chomp.today.quiz} onAnswer={chomp.answer} />}
+                    {it.post.card === 'dare' && chomp?.today && <DareCard dare={chomp.today.dare} me={profile?.username} onClaim={chomp.claimDare} />}
+                  </ChompRow>
+                )
               default: {
                 const m = it.msg
                 const quoted = m.reply_to ? byMsg.get(m.reply_to) : undefined
+                if (m.bot === 'chomp') {
+                  if (m.deleted) return null
+                  return (
+                    <ChompRow key={it.key} post={{ id: String(m.id), at: m.created_at, kind: 'reply', text: m.body ?? '' }} now={now}
+                      quote={quoted ? `${byId.get(quoted.user_id)?.username ?? 'someone'}: ${quoted.body ?? ''}` : undefined} />
+                  )
+                }
                 return (
                   <MessageRow key={it.key} msg={m} grouped={it.grouped} user={byId.get(m.user_id)} mine={m.user_id === profile?.id} me={profile?.username}
                     rx={reactions.get(m.id)} myId={profile?.id} quoted={quoted} quotedName={quoted ? byId.get(quoted.user_id)?.username : undefined}
@@ -135,7 +146,7 @@ export function ChatView({ chat, typing, className = '', compact, placeholder = 
         {typers.length > 0 && <>✍️ {typers.length === 1 ? `${typers[0]} is typing…` : typers.length === 2 ? `${typers[0]} and ${typers[1]} are typing…` : 'Lots of critters are typing…'}</>}
       </p>
       <Composer send={send} reply={reply} replyName={reply ? byId.get(reply.user_id)?.username : undefined} clearReply={() => setReply(null)}
-        onTyping={typing.ping} onSent={typing.stop} placeholder={placeholder} />
+        onTyping={typing.ping} onSent={typing.stop} onPosted={swamp && chomp ? chomp.ask : undefined} placeholder={placeholder} />
     </div>
   )
 }
@@ -144,5 +155,6 @@ export function ChatView({ chat, typing, className = '', compact, placeholder = 
 export function ChatPanel({ room, ...rest }: Omit<ViewProps, 'chat' | 'typing'> & { room: string }) {
   const chat = useChat(room)
   const typing = useTyping(room)
-  return <ChatView chat={chat} typing={typing} {...rest} />
+  const chomp = useChomp(room === 'swamp')
+  return <ChatView chat={chat} typing={typing} chomp={chomp} {...rest} />
 }

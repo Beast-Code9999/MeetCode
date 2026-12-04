@@ -98,6 +98,8 @@ export function ChatPings({ children }: { children: ReactNode }) {
         if (m.user_id === uid) return markSeen(m.id)
         if (s.onChat) return markSeen(m.id)
         setUnread((n) => Math.min(99, n + 1))
+        // Chomp's replies are stamped with the asker's id: count them, but don't pop them up as that friend talking
+        if (m.bot) return
         const mode = s.prefs.chatPopups
         const wanted = mode === 'all' || (mode === 'mentions' && mentions(m.body, s.username))
         if (!wanted || QUIET.test(s.path) || s.mutedPath === s.path) return

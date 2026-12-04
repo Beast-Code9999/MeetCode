@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
-  buildTimeline, chompPosts, flipBody, highlight, linkedProblems, mentions, parseCommand, parsePoll, pollBody, rollBody,
+  buildTimeline, flipBody, highlight, linkedProblems, mentions, parseCommand, parsePoll, pollBody, rollBody,
   splitBlocks, splitInline, suggestCommands, type ChatMessage,
 } from './chat'
 import type { FeedEvent } from './feed'
@@ -65,27 +65,6 @@ describe('commands', () => {
   })
 })
 
-describe('Chomp', () => {
-  const daily = { day: '2026-12-04', problem_id: 'two-sum', title: 'Two Sum', difficulty: 'Easy', modifier: 'no_loops' }
-  it('announces the daily at 06:30 Darwin (or now, if earlier)', () => {
-    const now = Date.parse('2026-12-04T05:00:00Z')
-    const [p] = chompPosts(daily, '2026-12-04T04:00:00Z', now)
-    expect(p.kind).toBe('daily')
-    expect(p.at).toBe('2026-12-03T21:00:00.000Z')
-    expect(p.text).toContain('Two Sum (Easy)')
-    expect(p.text).toContain('No Loops')
-    expect(chompPosts(daily, null, Date.parse('2026-12-03T20:00:00Z'))[0].at).toBe('2026-12-03T20:00:00.000Z')
-  })
-  it('pokes when the chat has been quiet for 36h', () => {
-    const now = Date.parse('2026-12-04T05:00:00Z')
-    expect(chompPosts(null, '2026-12-03T20:00:00Z', now)).toEqual([])
-    const [poke] = chompPosts(null, '2026-12-01T00:00:00Z', now)
-    expect(poke.kind).toBe('poke')
-    expect(poke.at).toBe('2026-12-02T12:00:00.000Z')
-    expect(chompPosts(null, null, now)[0].kind).toBe('poke')
-  })
-})
-
 describe('timeline', () => {
   const now = Date.parse('2026-12-04T12:00:00')
   const ev = (id: number, at: string): FeedEvent => ({ id, type: 'first_blood', actor: 'b', target: null, payload: {}, created_at: at })
@@ -104,6 +83,16 @@ describe('timeline', () => {
   it('groups quick runs from the same player', () => {
     const items = buildTimeline({ messages: [msg(1, 'a', '2026-12-04T10:00:00'), msg(2, 'a', '2026-12-04T10:01:00'), msg(3, 'a', '2026-12-04T10:05:00')], now })
     expect(items.filter((i) => i.kind === 'msg').map((i) => (i as { grouped: boolean }).grouped)).toEqual([false, true, false])
+  })
+  it('drops moments Chomp voices himself and parses spoilers', () => {
+    const items = buildTimeline({
+      messages: [msg(1, 'a', '2026-12-04T10:00:00')],
+      moments: [ev(9, '2026-12-04T10:30:00')],
+      chomp: [{ id: 'cheer-9', at: '2026-12-04T10:30:00', kind: 'cheer', text: 'yay', voices: 9 }],
+      now,
+    })
+    expect(items.map((i) => i.kind)).toEqual(['day', 'msg', 'chomp'])
+    expect(splitInline('answer: ||a queue||', isProblem)).toEqual([{ kind: 'text', text: 'answer: ' }, { kind: 'spoiler', text: 'a queue' }])
   })
   it('marks where the unread messages start (not your own)', () => {
     const messages = [msg(1, 'a', '2026-12-04T10:00:00'), msg(2, 'me', '2026-12-04T10:01:00'), msg(3, 'b', '2026-12-04T10:02:00')]

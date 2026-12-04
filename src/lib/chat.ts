@@ -1,7 +1,7 @@
 // SPEC §31 The campfire chat: message formatting, slash commands, polls, and the merged timeline
 // (messages + game moments + Chomp's posts). Pure functions; the UI lives in components/chat/.
 import type { FeedEvent } from './feed'
-import { MODIFIERS, type ModifierKey } from './modifiers'
+import type { ChompPost } from './chomp'
 
 export interface ChatMessage {
   id: number
@@ -12,6 +12,8 @@ export interface ChatMessage {
   reply_to: number | null
   deleted: boolean
   created_at: string
+  /** 'chomp' = Chomp's reply to an @chomp message (user_id is whoever asked) */
+  bot?: 'chomp' | null
   /** client-only: when this tab received it live (drives campfire speech bubbles) */
   arrived?: number
 }
@@ -46,10 +48,11 @@ export type Inline =
   | { kind: 'problem'; id: string }
   | { kind: 'link'; href: string }
   | { kind: 'bold'; text: string }
+  | { kind: 'spoiler'; text: string }
 
-const INLINE = /(`[^`\n]+`)|(@[A-Za-z0-9_]{3,20})|((?:https?:\/\/[^\s/]+)?\/problem\/([a-z0-9-]+))|(https?:\/\/[^\s<>"]+[^\s<>".,!?)])|(\*\*([^*\n]+)\*\*)/g
+const INLINE = /(`[^`\n]+`)|(@[A-Za-z0-9_]{3,20})|((?:https?:\/\/[^\s/]+)?\/problem\/([a-z0-9-]+))|(https?:\/\/[^\s<>"]+[^\s<>".,!?)])|(\*\*([^*\n]+)\*\*)|(\|\|([^|\n]+)\|\|)/g
 
-/** Inline code, @mentions, problem links (full URL or /problem/id), plain links and **bold**. */
+/** Inline code, @mentions, problem links (full URL or /problem/id), plain links, **bold** and ||spoilers||. */
 export function splitInline(text: string, isProblem: (id: string) => boolean): Inline[] {
   const out: Inline[] = []
   let last = 0
@@ -67,6 +70,7 @@ export function splitInline(text: string, isProblem: (id: string) => boolean): I
     else if (m[3] && isProblem(m[4])) out.push({ kind: 'problem', id: m[4] })
     else if (m[5]) out.push({ kind: 'link', href: m[5] })
     else if (m[6]) out.push({ kind: 'bold', text: m[7] })
+    else if (m[8]) out.push({ kind: 'spoiler', text: m[9] })
     else push(m[0])
   }
   push(text.slice(last))
@@ -181,63 +185,6 @@ export function rollBody(rest: string, rnd = Math.random): string {
 
 export const flipBody = (rnd = Math.random) => `🪙 flipped a coin: **${rnd() < 0.5 ? 'Heads' : 'Tails'}**`
 
-// ───────────────────────────────────────────── Chomp's posts
-export interface ChompPost {
-  id: string
-  at: string
-  kind: 'daily' | 'poke'
-  text: string
-  problem?: string
-  spoiler?: string
-}
-
-export interface DailyInfo {
-  day: string
-  problem_id: string
-  title?: string
-  difficulty?: string
-  modifier?: string | null
-}
-
-const HELLOS = ['Morning, crew! 🌅', "G'day billabong! ☀️", 'Rise and grind, critters! 🐊', 'Wakey wakey, eggs and bakey! 🍳', 'New day, new bugs! 🐛']
-const POKES: { text: string; spoiler?: string }[] = [
-  { text: "It's gone quiet around the fire… 🦗 Riddle: I let you in at the back and out at the front. What am I?", spoiler: 'A queue! (FIFO)' },
-  { text: 'Nobody\'s said a peep in ages. Who\'s brave enough to /duel someone? ⚔️' },
-  { text: 'Riddle: the more of me you take, the more you leave behind. What am I?', spoiler: 'Footsteps… or recursive calls on the stack 😉' },
-  { text: 'Fire\'s burning low 🔥 Toss a log on: what problem are you stuck on right now?' },
-  { text: 'Riddle: I double in size when I\'m full, and nobody minds. What am I?', spoiler: 'A dynamic array (Python list, JS array)!' },
-  { text: 'Quiet billabong… Start a /poll for tonight\'s problem? 📊' },
-  { text: "Riddle: I'm always sorted, yet I keep my smallest on top. What am I?", spoiler: 'A min-heap!' },
-]
-
-const dayIndex = (day: string) => Math.floor(Date.parse(`${day}T00:00:00Z`) / 86_400_000)
-/** 06:30 Darwin time on a Darwin calendar day (UTC+9:30). */
-const darwinMorning = (day: string) => Date.parse(`${day}T00:00:00Z`) - 9.5 * 3_600_000 + 6.5 * 3_600_000
-
-/** Chomp announces the Daily Problem and pokes the group when the chat goes quiet (same for everyone). */
-export function chompPosts(daily: DailyInfo | null, lastMessageAt: string | null, now: number): ChompPost[] {
-  const out: ChompPost[] = []
-  if (daily) {
-    const i = dayIndex(daily.day)
-    const mod = daily.modifier && daily.modifier in MODIFIERS ? MODIFIERS[daily.modifier as ModifierKey] : null
-    out.push({
-      id: `daily-${daily.day}`,
-      at: new Date(Math.min(now, darwinMorning(daily.day))).toISOString(),
-      kind: 'daily',
-      problem: daily.problem_id,
-      text: `${HELLOS[((i % HELLOS.length) + HELLOS.length) % HELLOS.length]} Today's Daily is ${daily.title ?? daily.problem_id}${daily.difficulty ? ` (${daily.difficulty})` : ''}${mod ? `, with a twist: ${mod.emoji} ${mod.name}` : ''}. Solve it for +50% MP!`,
-    })
-  }
-  const last = lastMessageAt ? Date.parse(lastMessageAt) : null
-  const QUIET = 36 * 3_600_000
-  if (last === null || now - last > QUIET) {
-    const at = last === null ? now : last + QUIET
-    const p = POKES[Math.abs(Math.floor(at / 86_400_000)) % POKES.length]
-    out.push({ id: `poke-${Math.floor(at / 3_600_000)}`, at: new Date(at).toISOString(), kind: 'poke', text: p.text, spoiler: p.spoiler })
-  }
-  return out
-}
-
 // ───────────────────────────────────────────── the timeline
 export type Item =
   | { kind: 'day'; key: string; label: string }
@@ -275,16 +222,21 @@ export function buildTimeline({ messages, moments = [], chomp = [], lastSeenId =
   messages.forEach((m, i) => {
     const prev = messages[i - 1]
     const t = Date.parse(m.created_at)
-    const grouped = !!prev && prev.user_id === m.user_id && t - Date.parse(prev.created_at) < 120_000
+    // Chomp's replies carry the asker's user_id, so they never join (or start) a run
+    const grouped = !!prev && !prev.bot && !m.bot && prev.user_id === m.user_id && t - Date.parse(prev.created_at) < 120_000
     rows.push({ t, order: 1, item: { kind: 'msg', key: `m${m.id}`, msg: m, grouped } })
   })
+  // moments Chomp talks about himself (rank-ups, streaks) aren't shown twice
+  const voiced = new Set(chomp.map((p) => p.voices).filter((v) => v !== undefined))
   for (const e of moments) {
+    if (voiced.has(e.id)) continue
     const t = Date.parse(e.created_at)
     if (t >= from) rows.push({ t, order: 0, item: { kind: 'moment', key: `e${e.id}`, event: e } })
   }
   for (const p of chomp) {
     const t = Date.parse(p.at)
-    if (t >= from || p.kind === 'poke') rows.push({ t, order: 2, item: { kind: 'chomp', key: `c${p.id}`, post: p } })
+    // fewer than a full page (80) loaded = we have the whole history, so nothing of Chomp's is "too old"
+    if (t >= from || p.kind === 'poke' || messages.length < 80) rows.push({ t, order: 2, item: { kind: 'chomp', key: `c${p.id}`, post: p } })
   }
   rows.sort((a, b) => a.t - b.t || a.order - b.order)
 
@@ -308,7 +260,7 @@ export function buildTimeline({ messages, moments = [], chomp = [], lastSeenId =
       // a moment or divider in between breaks a run of grouped messages
       const item = { ...r.item, grouped: r.item.grouped && lastSpeaker === r.item.msg.user_id }
       out.push(item)
-      lastSpeaker = r.item.msg.user_id
+      lastSpeaker = r.item.msg.bot ? null : r.item.msg.user_id
     } else {
       out.push(r.item)
       lastSpeaker = null

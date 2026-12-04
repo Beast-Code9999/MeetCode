@@ -1016,3 +1016,37 @@ Swamp Chat should feel like the group's place, not a work chat. Code: `src/lib/c
 **Preferences** live in one per-device store, `src/lib/prefs.ts` (`chatPopups: all|mentions|off`, `chatMoments`, `matesOnMap`), shown in Settings → Chat. New toggles go there, ready for a future all-in-one settings hub.
 
 **Server:** only one change: `chat_reactions` also accepts 1️⃣–4️⃣ (poll votes). Reactions everywhere now switch with UPDATE instead of upsert, because only the `emoji` column is updatable. The old upsert was being rejected.
+
+## 32. Chomp, the host 🐊 (added 2026-12-04)
+Chomp lives in Swamp Chat. He watches the game, answers questions and runs two small daily games. There's no AI yet: everything is rule-based. An AI "brain" is far-future scope.
+
+**His eyes (posts).** `chompPosts()` in `src/lib/chomp.ts` works these out on each client. They're deterministic, so everyone sees the same thing, and nothing is stored. All times are Darwin time.
+
+| When | Post |
+|---|---|
+| 06:30 | Today's Daily and its modifier, plus the 🎯 dare card |
+| 10:00 | 🧠 quiz card |
+| First Daily solve | "X just chomped the Daily". This replaces the first-blood moment. |
+| 12:30 | Check-in (who has solved it so far) |
+| 19:00 Sunday | Weekly recap (the week's MVP) |
+| 20:30 | Wrap-up: MVP and streaks at risk |
+| Rank-ups / streak milestones | A cheer in his own voice. This replaces the feed moment (`voices`). |
+| 36h of silence | A poke with a riddle (answer hidden as a `||spoiler||`) |
+
+**His ears (`@chomp`).** A message starting with `@chomp` gets a reply. Commands: `hint` (topic plus pattern blurb for the Daily, no spoilers), `next` (the roadmap's next problem), `standings`, `roast me`, `riddle` and `fact`. The composer suggests him after `@` and lists his commands.
+
+The asker's client writes the reply. It's stored as a `chat_messages` row with `bot='chomp'`, `reply_to` set to the question, and `user_id` = the asker, through `chomp_reply()`. The server only accepts it as a reply to your own non-bot `@chomp` message that's under 2 minutes old, and only once per question.
+
+Bot rows:
+- render as Chomp
+- don't group with the asker's messages
+- don't trigger pop-ups
+- don't count toward the chat rate limit or the chat mission
+
+**His games** (`chomp_today()` returns both):
+- **Daily quiz.** One question a day from a 40-question bank (`supabase/chomp_quiz.sql`): concept quizzes plus Python/JS "guess the output". The bank is readable only through RPCs, so answers never ship to the client. You get one guess (`answer_chomp_quiz`). The first correct answer wins +15 🪙, and every correct answer earns +10 XP. The answer and explanation show up only after you've guessed.
+- **Group dare.** The target is 2–3 solves of today's Daily, depending on how many people were active this week. Once the target is met, each solver claims +15 🪙 (`claim_chomp_dare`, once per day).
+
+**At the campfire.** Chomp sits behind the fire. His mood is `chompMood()`: asleep from 23:00 to 05:00, happy once half the crew has solved something today, hungry/sad after noon with no solves, idle otherwise. New posts and replies pop up over his head.
+
+The username `chomp` is reserved.

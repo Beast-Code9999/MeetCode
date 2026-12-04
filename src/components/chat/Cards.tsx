@@ -2,12 +2,15 @@ import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { useAuth } from '../../hooks/useAuth'
 import { useFeed } from '../../hooks/useCtx'
-import { POLL_EMOJI, type ChompPost } from '../../lib/chat'
+import type { ReactNode } from 'react'
+import { linkedProblems, POLL_EMOJI } from '../../lib/chat'
+import type { ChompPost } from '../../lib/chomp'
 import { describeFeed, FEED_REACTIONS, timeAgo, type FeedEvent } from '../../lib/feed'
 import { frame, PANEL_DARK } from '../../lib/frame'
 import { getProblem } from '../../lib/problems'
 import { TOPIC } from '../../lib/roadmap'
-import { CrocAvatar } from '../pixel/Croc'
+import { CrocAvatar, type Pose } from '../pixel/Croc'
+import { RichBody } from './RichBody'
 
 const DIFF = { Easy: 'bg-croc-500/25 text-croc-200', Medium: 'bg-amber-400/25 text-amber-200', Hard: 'bg-rose-500/25 text-rose-200' } as const
 
@@ -90,11 +93,15 @@ export function MomentRow({ event, now }: { event: FeedEvent; now: number }) {
   )
 }
 
-/** 🐊 Chomp, the campfire host: the Daily Problem each morning, and a poke when it's gone quiet. */
-export function ChompRow({ post, now }: { post: ChompPost; now: number }) {
+const POSE: Record<string, Pose> = { daily: 'happy', quiz: 'think', first: 'chomp', cheer: 'happy', checkin: 'wink', wrap: 'wink', recap: 'cool', poke: 'wink', reply: 'cool' }
+const isProblem = (id: string) => !!getProblem(id)
+
+/** 🐊 Chomp, the campfire host: his daily posts, games (as `children`), and replies to @chomp. */
+export function ChompRow({ post, now, quote, children }: { post: Pick<ChompPost, 'id' | 'at' | 'text' | 'problem' | 'spoiler'> & { kind: string }; now: number; quote?: string; children?: ReactNode }) {
+  const cards = [...new Set([...(post.problem ? [post.problem] : []), ...linkedProblems(post.text, isProblem)])]
   return (
-    <div className="flex gap-2">
-      <div className="w-9 shrink-0"><CrocAvatar pose={post.kind === 'daily' ? 'happy' : 'wink'} size={36} /></div>
+    <div className="flex gap-2" data-chomp={post.kind}>
+      <div className="w-9 shrink-0"><CrocAvatar pose={POSE[post.kind] ?? 'wink'} size={36} /></div>
       <div className="min-w-0 flex-1">
         <div className="flex items-baseline gap-2">
           <span className="font-ui text-sm font-bold text-croc-300">Chomp</span>
@@ -102,14 +109,16 @@ export function ChompRow({ post, now }: { post: ChompPost; now: number }) {
           <span className="text-[11px] text-zinc-500">{timeAgo(post.at, now)}</span>
         </div>
         <div className="mt-0.5 inline-block max-w-[34rem] rounded-2xl rounded-tl-md border border-croc-500/40 bg-croc-500/12 px-3 py-1.5 text-[15px] leading-snug text-zinc-100">
-          {post.text}
+          {quote && <div className="mb-0.5 truncate border-l-[3px] border-croc-500/60 pl-2 text-xs text-zinc-400">↪ {quote}</div>}
+          <RichBody body={post.text} />
           {post.spoiler && (
             <details className="mt-1 text-sm">
               <summary className="cursor-pointer font-ui font-bold text-amber-300">Show the answer</summary>
               <span className="text-zinc-200">{post.spoiler}</span>
             </details>
           )}
-          {post.problem && <ProblemCard id={post.problem} />}
+          {cards.map((id) => <ProblemCard key={id} id={id} />)}
+          {children}
         </div>
       </div>
     </div>

@@ -281,6 +281,7 @@ begin
   if public.is_guest(v_uid) then raise exception 'Sign up to claim a handle' using hint = 'guest'; end if;
   if v_name !~ '^[a-z0-9_]{3,20}$' then raise exception 'Username must be 3–20 characters: a–z, 0–9 or _'; end if;
   if v_name ~ '^guest_' then raise exception 'Handles starting with guest_ are saved for guests. Pick another!'; end if;
+  if v_name = 'chomp' then raise exception 'That name belongs to the host 🐊 Pick another!'; end if;
   if exists (select 1 from public.profiles where username = v_name and id <> v_uid) then
     raise exception 'That username is taken';
   end if;
@@ -1778,7 +1779,7 @@ begin
   end if;
   if v_body is null and p_sticker is null then raise exception 'Say something!'; end if;
   if char_length(v_body) > 500 then raise exception 'Max 500 characters'; end if;
-  if (select count(*) from public.chat_messages where user_id = v_uid and created_at > now() - interval '10 seconds') >= 5 then
+  if (select count(*) from public.chat_messages where user_id = v_uid and bot is null and created_at > now() - interval '10 seconds') >= 5 then
     raise exception 'Easy, chatterbox. Give it a sec.' using hint = 'rate_limited';
   end if;
   insert into public.chat_messages (room, user_id, body, sticker, reply_to)
@@ -1977,7 +1978,7 @@ begin
                      + (select count(*) from public.chat_reactions where user_id = p_user and created_at >= v_from and created_at < v_to)
                      + (select count(*) from public.solution_reactions where user_id = p_user and created_at >= v_from and created_at < v_to)
     when 'hype2' then (select count(*) from public.social_actions where kind = 'hype' and from_user = p_user and created_at >= v_from and created_at < v_to)
-    when 'chat3' then (select count(*) from public.chat_messages where user_id = p_user and not deleted and created_at >= v_from and created_at < v_to)
+    when 'chat3' then (select count(*) from public.chat_messages where user_id = p_user and bot is null and not deleted and created_at >= v_from and created_at < v_to)
     when 'comment' then (select count(*) from public.comments where user_id = p_user and created_at >= v_from and created_at < v_to)
     when 'nudge' then (select count(*) from public.social_actions where kind = 'nudge' and from_user = p_user and created_at >= v_from and created_at < v_to)
     when 'duel' then (select count(*) from public.duels where status = 'finished' and p_user in (challenger, opponent) and ended_at >= v_from and ended_at < v_to)
@@ -2239,6 +2240,117 @@ returns jsonb language sql stable security definer set search_path = '' as $$
   where not public.is_guest(p_user) or p_user = auth.uid();  -- §25 guests are invisible
 $$;
 
+-- ═════════════════════════════════════════════════════════════ 17. Chomp, the host (SPEC §32)
+-- 🐊 Chomp answers "@chomp …" messages. The asker's app writes the (rule-based) reply; the server only checks it
+-- answers that person's own fresh @chomp message, once. Friends trust, like /roll.
+create or replace function public.chomp_reply(p_to bigint, p_body text)
+returns bigint language plpgsql security definer set search_path = '' as $$
+declare v_uid uuid := auth.uid(); m record; v_id bigint;
+begin
+  perform public.assert_member('talk to Chomp');
+  select * into m from public.chat_messages where id = p_to;
+  if not found or m.user_id <> v_uid or m.bot is not null or m.deleted or coalesce(m.body, '') !~* '^\s*@chomp\M'
+     or m.created_at < now() - interval '2 minutes' then
+    raise exception 'Chomp only answers your own fresh @chomp messages';
+  end if;
+  perform pg_advisory_xact_lock(hashtext('chomp:' || p_to));
+  if exists (select 1 from public.chat_messages where reply_to = p_to and bot = 'chomp') then raise exception 'Chomp already answered that'; end if;
+  if coalesce(btrim(p_body), '') = '' or char_length(p_body) > 500 then raise exception 'Chomp lost his words'; end if;
+  insert into public.chat_messages (room, user_id, body, reply_to, bot) values (m.room, v_uid, p_body, p_to, 'chomp') returning id into v_id;
+  return v_id;
+end;
+$$;
+
+-- Today's quiz: the same question for everyone, cycling through the bank.
+create or replace function public.chomp_quiz_for(p_day date)
+returns int language sql stable security definer set search_path = '' as $$
+  select id from public.chomp_quiz order by id
+  offset (((p_day - date '2026-01-01') % greatest((select count(*) from public.chomp_quiz), 1)::int + greatest((select count(*) from public.chomp_quiz), 1)::int)
+          % greatest((select count(*) from public.chomp_quiz), 1)::int)
+  limit 1;
+$$;
+
+-- How many of the crew must solve the Daily for Chomp's dare: 2 or 3, depending on who's been around this week.
+create or replace function public.chomp_dare_target()
+returns int language sql stable security definer set search_path = '' as $$
+  select least(3, greatest(2, (select count(distinct s.user_id)::int from public.submissions s join public.profiles p on p.id = s.user_id
+                                where not p.is_guest and s.created_at > now() - interval '7 days')));
+$$;
+
+create or replace function public.chomp_dare_solvers(p_day date)
+returns table (user_id uuid, at timestamptz) language sql stable security definer set search_path = '' as $$
+  select s.user_id, min(s.created_at) from public.submissions s join public.profiles p on p.id = s.user_id and not p.is_guest
+  where s.passed and s.problem_id = (select problem_id from public.daily_problems where day = p_day)
+    and s.created_at >= public.darwin_midnight(p_day) and s.created_at < public.darwin_midnight(p_day) + interval '1 day'
+  group by s.user_id;
+$$;
+
+-- Everything Chomp's games need today, for the chat. The quiz answer only appears once you've answered.
+create or replace function public.chomp_today()
+returns jsonb language plpgsql stable security definer set search_path = '' as $$
+declare
+  v_uid uuid := auth.uid();
+  v_day date := public.darwin_today();
+  q record;
+  me record;
+begin
+  select * into q from public.chomp_quiz where id = public.chomp_quiz_for(v_day);
+  select * into me from public.chomp_quiz_answers where day = v_day and user_id = v_uid;
+  return jsonb_build_object(
+    'day', v_day,
+    'quiz', case when q.id is null then null else jsonb_build_object(
+      'id', q.id, 'kind', q.kind, 'question', q.question, 'code', q.code, 'lang', q.lang, 'options', q.options,
+      'mine', case when me.user_id is null then null else jsonb_build_object('choice', me.choice, 'correct', me.correct) end,
+      'answer', case when me.user_id is not null then q.answer end,
+      'explain', case when me.user_id is not null then q.explain end,
+      'answers', (select count(*) from public.chomp_quiz_answers a join public.profiles p on p.id = a.user_id and not p.is_guest where a.day = v_day),
+      'right', (select count(*) from public.chomp_quiz_answers a join public.profiles p on p.id = a.user_id and not p.is_guest where a.day = v_day and a.correct),
+      'winner', (select p.username from public.chomp_quiz_answers a join public.profiles p on p.id = a.user_id and not p.is_guest
+                 where a.day = v_day and a.correct order by a.created_at limit 1)) end,
+    'dare', jsonb_build_object(
+      'target', public.chomp_dare_target(),
+      'solvers', coalesce((select jsonb_agg(p.username order by d.at) from public.chomp_dare_solvers(v_day) d join public.profiles p on p.id = d.user_id), '[]'::jsonb),
+      'claimed', exists (select 1 from public.chomp_dare_claims where day = v_day and user_id = v_uid),
+      'coins', 15));
+end;
+$$;
+
+-- One answer per player per day. First correct answer: +15 coins. Any correct answer: +10 XP.
+create or replace function public.answer_chomp_quiz(p_choice int)
+returns jsonb language plpgsql security definer set search_path = '' as $$
+declare v_uid uuid := auth.uid(); v_day date := public.darwin_today(); q record; v_ok bool; v_first bool := false; v_coins int := 0;
+begin
+  perform public.assert_member('play Chomp''s quiz');
+  select * into q from public.chomp_quiz where id = public.chomp_quiz_for(v_day);
+  if not found then raise exception 'No quiz today'; end if;
+  if p_choice is null or p_choice < 0 or p_choice >= jsonb_array_length(q.options) then raise exception 'Pick one of the options'; end if;
+  perform pg_advisory_xact_lock(hashtext('chomp_quiz:' || v_day));
+  v_ok := p_choice = q.answer;
+  insert into public.chomp_quiz_answers (day, user_id, choice, correct) values (v_day, v_uid, p_choice, v_ok) on conflict do nothing;
+  if not found then raise exception 'You already answered today''s quiz. Back tomorrow!'; end if;
+  if v_ok then
+    v_first := not exists (select 1 from public.chomp_quiz_answers where day = v_day and correct and user_id <> v_uid);
+    if v_first then v_coins := public.award_coins(v_uid, 15, 'chomp_quiz'); end if;
+    perform public.award_xp(v_uid, 10, 'chomp_quiz');
+  end if;
+  return jsonb_build_object('correct', v_ok, 'answer', q.answer, 'explain', q.explain, 'first', v_first, 'coins', v_coins);
+end;
+$$;
+
+create or replace function public.claim_chomp_dare()
+returns jsonb language plpgsql security definer set search_path = '' as $$
+declare v_uid uuid := auth.uid(); v_day date := public.darwin_today(); v_n int;
+begin
+  perform public.assert_member('take Chomp''s dare');
+  if not exists (select 1 from public.chomp_dare_solvers(v_day) where user_id = v_uid) then raise exception 'Solve today''s Daily first!'; end if;
+  select count(*) into v_n from public.chomp_dare_solvers(v_day);
+  if v_n < public.chomp_dare_target() then raise exception 'Not yet: % of % have solved the Daily', v_n, public.chomp_dare_target(); end if;
+  insert into public.chomp_dare_claims (day, user_id) values (v_day, v_uid) on conflict do nothing;
+  if not found then raise exception 'Already claimed. Nice one!'; end if;
+  return jsonb_build_object('coins', public.award_coins(v_uid, 15, 'chomp_dare'));
+end;
+$$;
+
 -- ═════════════════════════════════════════════════════════════ 15. permissions
 do $$
 declare f record;
@@ -2266,7 +2378,8 @@ grant execute on function
   public.post_comment(text, text, text), public.delete_comment(bigint), public.hype(uuid, text), public.nudge(uuid),
   public.get_missions(), public.claim_mission(text), public.claim_chest(), public.buy_cosmetic(text),
   public.my_side_quests(), public.claim_side_quest(text),
-  public.get_profile_extras(uuid, int), public.get_bugle(date), public.get_group_stats(timestamptz), public.get_side_quests_of(uuid)
+  public.get_profile_extras(uuid, int), public.get_bugle(date), public.get_group_stats(timestamptz), public.get_side_quests_of(uuid),
+  public.chomp_reply(bigint, text), public.chomp_today(), public.answer_chomp_quiz(int), public.claim_chomp_dare()
 to authenticated;
 
 do $$

@@ -414,6 +414,37 @@ alter table public.chat_reactions drop constraint if exists chat_reactions_emoji
 alter table public.chat_reactions add constraint chat_reactions_emoji_check
   check (emoji in ('🔥', '😂', '💀', '🐊', '👏', '❤️', '1️⃣', '2️⃣', '3️⃣', '4️⃣'));
 
+-- §32 Chomp's replies are stored as chat messages: bot = 'chomp', user_id = whoever asked (they reply_to the question).
+alter table public.chat_messages add column if not exists bot text check (bot in ('chomp'));
+
+-- §32 Chomp's daily quiz. The bank (supabase/chomp_quiz.sql) holds the answers, so nobody reads it directly:
+-- the quiz goes out through chomp_today(), which only reveals the answer once you've answered.
+create table if not exists public.chomp_quiz (
+  id int primary key,
+  kind text not null default 'quiz' check (kind in ('quiz', 'output')),
+  question text not null,
+  code text,
+  lang text check (lang in ('python', 'javascript')),
+  options jsonb not null,
+  answer int not null,
+  explain text not null
+);
+create table if not exists public.chomp_quiz_answers (
+  day date not null,
+  user_id uuid not null references public.profiles (id) on delete cascade,
+  choice int not null,
+  correct bool not null,
+  created_at timestamptz not null default now(),
+  primary key (day, user_id)
+);
+-- §32 Chomp's group dare: once enough of the crew solve the Daily, each of them claims coins.
+create table if not exists public.chomp_dare_claims (
+  day date not null,
+  user_id uuid not null references public.profiles (id) on delete cascade,
+  created_at timestamptz not null default now(),
+  primary key (day, user_id)
+);
+
 -- Threads on feed events, accepted solutions and profile guestbooks.
 create table if not exists public.comments (
   id bigint generated always as identity primary key,
@@ -514,7 +545,7 @@ begin
     'discord_queue', 'duels', 'bounties', 'crowns', 'powerup_inventory', 'powerup_uses', 'hint_unlocks', 'badges',
     'solution_reactions', 'season_results', 'quests_progress', 'quests', 'cosmetics', 'user_cosmetics', 'pass_claims',
     'group_goals', 'arenas', 'arena_players', 'arena_rounds', 'chat_messages', 'chat_reactions', 'comments',
-    'social_actions', 'mission_claims', 'side_quests', 'side_quest_claims']
+    'social_actions', 'mission_claims', 'side_quests', 'side_quest_claims', 'chomp_quiz', 'chomp_quiz_answers', 'chomp_dare_claims']
   loop
     execute format('alter table public.%I enable row level security', t);
   end loop;

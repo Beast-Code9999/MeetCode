@@ -4,6 +4,7 @@ import { useAuth } from '../../hooks/useAuth'
 import { useGuest } from '../../hooks/useCtx'
 import { useLeaderboard } from '../../hooks/useLeaderboard'
 import { useSocial } from '../../hooks/useSocial'
+import { CHOMP_COMMANDS } from '../../lib/chomp'
 import { COMMANDS, flipBody, parseCommand, pollBody, rollBody, suggestCommands, type ChatMessage } from '../../lib/chat'
 import { frame, PANEL_DARK } from '../../lib/frame'
 import { STICKERS } from '../../lib/stickers'
@@ -15,17 +16,19 @@ import { PixelButton } from '../pixel/kit'
 import { PixelIcon } from '../pixel/PixelIcon'
 
 interface Props {
-  send: (body: string | null, sticker?: string | null, replyTo?: number | null) => Promise<boolean>
+  send: (body: string | null, sticker?: string | null, replyTo?: number | null) => Promise<number | null>
   reply: ChatMessage | null
   replyName?: string
   clearReply: () => void
   onTyping: () => void
   onSent: () => void
+  /** a text message went out (Chomp listens for @chomp) */
+  onPosted?: (id: number, body: string) => void
   placeholder: string
 }
 
 /** The chat input: @mentions, /commands, stickers of your own critter, replies. */
-export function Composer({ send, reply, replyName, clearReply, onTyping, onSent, placeholder }: Props) {
+export function Composer({ send, reply, replyName, clearReply, onTyping, onSent, onPosted, placeholder }: Props) {
   const { profile } = useAuth()
   const { isGuest, openSignup } = useGuest()
   const { rows } = useLeaderboard()
@@ -41,6 +44,10 @@ export function Composer({ send, reply, replyName, clearReply, onTyping, onSent,
     [mention, rows, profile?.id],
   )
   const cmds = suggestCommands(text)
+  // 🐊 Chomp in the @ list, then his commands once you've called him
+  const chompName = !!mention && 'chomp'.startsWith(mention[1].toLowerCase()) && /^\s*@[a-z]*$/i.test(text)
+  const chompAsk = text.match(/^\s*@chomp\s+([a-z' ]*)$/i)
+  const chompCmds = chompAsk ? CHOMP_COMMANDS.filter((c) => c.name.startsWith(chompAsk[1].toLowerCase())) : []
 
   const finish = (ok: boolean) => {
     if (!ok) return
@@ -49,7 +56,11 @@ export function Composer({ send, reply, replyName, clearReply, onTyping, onSent,
     clearReply()
     onSent()
   }
-  const post = async (body: string) => finish(await send(body, null, reply?.id ?? null))
+  const post = async (body: string) => {
+    const id = await send(body, null, reply?.id ?? null)
+    finish(id !== null)
+    if (id !== null) onPosted?.(id, body)
+  }
 
   /** returns true when the text was a command (handled or explained) */
   const runCommand = async (raw: string): Promise<boolean> => {
@@ -113,7 +124,7 @@ export function Composer({ send, reply, replyName, clearReply, onTyping, onSent,
   }
   const sendSticker = async (id: string) => {
     setStickers(false)
-    finish(await send(null, id, reply?.id ?? null))
+    finish((await send(null, id, reply?.id ?? null)) !== null)
   }
 
   if (isGuest)
@@ -127,7 +138,7 @@ export function Composer({ send, reply, replyName, clearReply, onTyping, onSent,
     <form onSubmit={(e) => void submit(e)} className="relative mt-2">
       <AnimatePresence>
         {stickers && (
-          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 10 }} className="absolute bottom-full left-0 z-20 mb-2 grid w-full max-w-sm grid-cols-5 gap-1 p-2" style={frame(PANEL_DARK, 2, '#050b07')}>
+          <motion.div key="stickers" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 10 }} className="absolute bottom-full left-0 z-20 mb-2 grid w-full max-w-sm grid-cols-5 gap-1 p-2" style={frame(PANEL_DARK, 2, '#050b07')}>
             {Object.entries(STICKERS).map(([id, s]) => (
               <button key={id} type="button" onClick={() => void sendSticker(id)} className="flex flex-col items-center rounded-xl p-1 hover:bg-zinc-800" title={s.label}>
                 <CritterAvatar species={profile?.croc?.species} skin={profile?.croc?.skin} hat={s.hat ?? null} pose={s.pose} size={44} bg="transparent" ring="transparent" />
@@ -136,18 +147,34 @@ export function Composer({ send, reply, replyName, clearReply, onTyping, onSent,
             ))}
           </motion.div>
         )}
-        {people.length > 0 && (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="absolute bottom-full left-10 z-20 mb-2 w-56 p-1" style={frame(PANEL_DARK, 2, '#050b07')}>
+        {(people.length > 0 || chompName) && (
+          <motion.div key="people" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="absolute bottom-full left-10 z-20 mb-2 w-64 p-1" style={frame(PANEL_DARK, 2, '#050b07')}>
             {people.map((r) => (
               <button key={r.id} type="button" onClick={() => setText(text.replace(/@([A-Za-z0-9_]{0,20})$/, `@${r.username} `))} className="flex w-full items-center gap-2 px-2 py-1 text-left hover:bg-zinc-700">
                 <Avatar user={r} size={22} />
                 <span className="font-ui text-sm">@{r.username}</span>
               </button>
             ))}
+            {chompName && (
+              <button type="button" onClick={() => setText('@chomp ')} aria-label="Ask Chomp" className="flex w-full items-center gap-2 px-2 py-1 text-left hover:bg-zinc-700">
+                <CritterAvatar pose="wink" size={22} bg="transparent" ring="transparent" />
+                <span className="font-ui text-sm">@chomp</span><span className="font-ui text-xs text-zinc-400">the host: ask him things</span>
+              </button>
+            )}
+          </motion.div>
+        )}
+        {chompCmds.length > 0 && (
+          <motion.div key="chomp" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="absolute bottom-full left-10 z-20 mb-2 w-80 max-w-[calc(100%-2.5rem)] p-1" style={frame(PANEL_DARK, 2, '#050b07')} role="listbox" aria-label="Chomp's commands">
+            {chompCmds.map((c) => (
+              <button key={c.name} type="button" role="option" aria-selected={false} onClick={() => setText(`@chomp ${c.name}`)} className="flex w-full items-baseline gap-2 px-2 py-1 text-left hover:bg-zinc-700">
+                <span className="font-mono text-sm font-bold text-croc-300">{c.name}</span>
+                <span className="truncate font-ui text-xs text-zinc-400">{c.blurb}</span>
+              </button>
+            ))}
           </motion.div>
         )}
         {cmds.length > 0 && (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="absolute bottom-full left-10 z-20 mb-2 w-80 max-w-[calc(100%-2.5rem)] p-1" style={frame(PANEL_DARK, 2, '#050b07')} role="listbox" aria-label="Commands">
+          <motion.div key="cmds" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="absolute bottom-full left-10 z-20 mb-2 w-80 max-w-[calc(100%-2.5rem)] p-1" style={frame(PANEL_DARK, 2, '#050b07')} role="listbox" aria-label="Commands">
             {cmds.map((c) => (
               <button key={c.name} type="button" role="option" aria-selected={false} onClick={() => setText(`/${c.name} `)} className="flex w-full items-baseline gap-2 px-2 py-1 text-left hover:bg-zinc-700">
                 <span className="font-mono text-sm font-bold text-amber-300">/{c.name}</span>
@@ -182,7 +209,13 @@ export function Composer({ send, reply, replyName, clearReply, onTyping, onSent,
           style={frame(PANEL_DARK, 2)}
           onKeyDown={(e) => {
             if (e.key !== 'Tab') return
-            if (people[0]) {
+            if (chompCmds[0]) {
+              e.preventDefault()
+              setText(`@chomp ${chompCmds[0].name}`)
+            } else if (chompName && !people[0]) {
+              e.preventDefault()
+              setText('@chomp ')
+            } else if (people[0]) {
               e.preventDefault()
               setText(text.replace(/@([A-Za-z0-9_]{0,20})$/, `@${people[0].username} `))
             } else if (cmds[0]) {
