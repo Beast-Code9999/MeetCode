@@ -327,7 +327,7 @@ create table if not exists public.cosmetics (
 );
 alter table public.cosmetics drop constraint if exists cosmetics_type_check;
 alter table public.cosmetics add constraint cosmetics_type_check check (type in
-  ('editor_theme', 'name_color', 'profile_frame', 'avatar_border', 'rankup_sound', 'confetti', 'croc_skin', 'croc_hat', 'app_theme'));
+  ('editor_theme', 'name_color', 'profile_frame', 'avatar_border', 'rankup_sound', 'confetti', 'croc_skin', 'croc_hat', 'app_theme', 'den'));
 
 create table if not exists public.user_cosmetics (
   user_id uuid not null references public.profiles (id) on delete cascade,
@@ -445,6 +445,23 @@ create table if not exists public.chomp_dare_claims (
   primary key (day, user_id)
 );
 
+-- §33 Dens: your critter's room. Layout is a list of placed furniture ({i: cosmetic id, x, y, f: flipped});
+-- written only through save_den(), which checks you own everything.
+create table if not exists public.dens (
+  user_id uuid primary key references public.profiles (id) on delete cascade,
+  layout jsonb not null default '[]',
+  wall text not null default 'wood',
+  floor text not null default 'planks',
+  updated_at timestamptz not null default now()
+);
+-- "🔥 Cosy!" from a visiting friend: once per friend per den, ever.
+create table if not exists public.den_likes (
+  owner uuid not null references public.profiles (id) on delete cascade,
+  user_id uuid not null references public.profiles (id) on delete cascade,
+  created_at timestamptz not null default now(),
+  primary key (owner, user_id)
+);
+
 -- Threads on feed events, accepted solutions and profile guestbooks.
 create table if not exists public.comments (
   id bigint generated always as identity primary key,
@@ -545,7 +562,7 @@ begin
     'discord_queue', 'duels', 'bounties', 'crowns', 'powerup_inventory', 'powerup_uses', 'hint_unlocks', 'badges',
     'solution_reactions', 'season_results', 'quests_progress', 'quests', 'cosmetics', 'user_cosmetics', 'pass_claims',
     'group_goals', 'arenas', 'arena_players', 'arena_rounds', 'chat_messages', 'chat_reactions', 'comments',
-    'social_actions', 'mission_claims', 'side_quests', 'side_quest_claims', 'chomp_quiz', 'chomp_quiz_answers', 'chomp_dare_claims']
+    'social_actions', 'mission_claims', 'side_quests', 'side_quest_claims', 'chomp_quiz', 'chomp_quiz_answers', 'chomp_dare_claims', 'dens', 'den_likes']
   loop
     execute format('alter table public.%I enable row level security', t);
   end loop;
@@ -753,3 +770,41 @@ insert into public.cosmetics (id, type, name, data, source) values
   ('app-wet-season', 'app_theme', 'Wet Season', '{"accent":"#7fb7d9","hue":235,"tint":0.6,"price":120,"emoji":"⛈️"}', 'shop'),
   ('app-ghost-gum', 'app_theme', 'Ghost Gum', '{"accent":"#dfe8e2","hue":150,"tint":0.15,"price":200,"emoji":"🌳"}', 'shop')
 on conflict (id) do update set type = excluded.type, name = excluded.name, data = excluded.data, source = excluded.source;
+
+-- §33 den furniture + wall/floor styles (generated from src/lib/den.ts; a unit test keeps them in sync).
+-- 'starter' rows are everyone's from day one; 'shop' rows are bought with buy_cosmetic().
+insert into public.cosmetics (id, type, name, data, source) values
+  ('den-crate', 'den', 'Milk crate', '{"price":0,"art":"crate","layer":"floor"}', 'starter'),
+  ('den-pot_plant', 'den', 'Pot plant', '{"price":0,"art":"pot_plant","layer":"floor"}', 'starter'),
+  ('den-poster_hello', 'den', 'Hello World poster', '{"price":0,"art":"poster_hello","layer":"wall"}', 'starter'),
+  ('den-fern', 'den', 'Big fern', '{"price":30,"art":"fern","layer":"floor"}', 'shop'),
+  ('den-poster_bigo', 'den', 'Big-O poster', '{"price":35,"art":"poster_bigo","layer":"wall"}', 'shop'),
+  ('den-cactus', 'den', 'Cactus', '{"price":35,"art":"cactus","layer":"floor"}', 'shop'),
+  ('den-rug_round', 'den', 'Round rug', '{"price":40,"art":"rug_round","layer":"rug"}', 'shop'),
+  ('den-clock', 'den', 'Wall clock', '{"price":40,"art":"clock","layer":"wall"}', 'shop'),
+  ('den-lamp', 'den', 'Floor lamp', '{"price":45,"art":"lamp","layer":"floor"}', 'shop'),
+  ('den-shelf', 'den', 'Mug shelf', '{"price":45,"art":"shelf","layer":"wall"}', 'shop'),
+  ('den-lights', 'den', 'Fairy lights', '{"price":55,"art":"lights","layer":"wall"}', 'shop'),
+  ('den-rug_long', 'den', 'Runner rug', '{"price":60,"art":"rug_long","layer":"rug"}', 'shop'),
+  ('den-window', 'den', 'Window', '{"price":60,"art":"window","layer":"wall"}', 'shop'),
+  ('den-beanbag', 'den', 'Beanbag', '{"price":70,"art":"beanbag","layer":"floor"}', 'shop'),
+  ('den-chair', 'den', 'Gaming chair', '{"price":80,"art":"chair","layer":"floor"}', 'shop'),
+  ('den-bookshelf', 'den', 'Bookshelf', '{"price":90,"art":"bookshelf","layer":"floor"}', 'shop'),
+  ('den-desk', 'den', 'Coding desk', '{"price":120,"art":"desk","layer":"floor"}', 'shop'),
+  ('den-neon', 'den', 'Neon </> sign', '{"price":150,"art":"neon","layer":"wall"}', 'shop'),
+  ('den-bed', 'den', 'Comfy bed', '{"price":150,"art":"bed","layer":"floor"}', 'shop'),
+  ('den-aquarium', 'den', 'Barra tank', '{"price":200,"art":"aquarium","layer":"floor"}', 'shop'),
+  ('den-trophy', 'den', 'Trophy cabinet', '{"price":250,"art":"trophy","layer":"floor"}', 'shop'),
+  ('den-server', 'den', 'Server rack', '{"price":300,"art":"server","layer":"floor"}', 'shop'),
+  ('den-arcade', 'den', 'Arcade cabinet', '{"price":500,"art":"arcade","layer":"floor"}', 'shop'),
+  ('den-statue', 'den', 'Golden Chomp statue', '{"price":800,"art":"statue","layer":"floor"}', 'shop'),
+  ('wall-wood', 'den', 'Timber', '{"price":0,"surface":"wall","key":"wood"}', 'starter'),
+  ('wall-mint', 'den', 'Mint paint', '{"price":40,"surface":"wall","key":"mint"}', 'shop'),
+  ('wall-brick', 'den', 'Red brick', '{"price":60,"surface":"wall","key":"brick"}', 'shop'),
+  ('wall-leafy', 'den', 'Jungle paper', '{"price":80,"surface":"wall","key":"leafy"}', 'shop'),
+  ('wall-stars', 'den', 'Night sky', '{"price":120,"surface":"wall","key":"stars"}', 'shop'),
+  ('floor-planks', 'den', 'Floorboards', '{"price":0,"surface":"floor","key":"planks"}', 'starter'),
+  ('floor-carpet', 'den', 'Teal carpet', '{"price":50,"surface":"floor","key":"carpet"}', 'shop'),
+  ('floor-tiles', 'den', 'Checker tiles', '{"price":60,"surface":"floor","key":"tiles"}', 'shop'),
+  ('floor-grass', 'den', 'Indoor lawn', '{"price":80,"surface":"floor","key":"grass"}', 'shop')
+ on conflict (id) do update set type = excluded.type, name = excluded.name, data = excluded.data, source = excluded.source;

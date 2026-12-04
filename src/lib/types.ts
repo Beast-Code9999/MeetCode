@@ -1,13 +1,13 @@
 import type { Difficulty } from './ranking'
 
 export type Equipped = Partial<Record<CosmeticType, string>>
-export type CosmeticType = 'editor_theme' | 'name_color' | 'profile_frame' | 'avatar_border' | 'rankup_sound' | 'confetti' | 'croc_skin' | 'croc_hat' | 'app_theme'
+export type CosmeticType = 'editor_theme' | 'name_color' | 'profile_frame' | 'avatar_border' | 'rankup_sound' | 'confetti' | 'croc_skin' | 'croc_hat' | 'app_theme' | 'den'
 
 export interface Cosmetic {
   id: string
   type: CosmeticType
   name: string
-  data: { class?: string; color?: string; emoji?: string | string[]; sound?: string; hat?: string; skin?: string; price?: number; base?: string; bg?: string; fg?: string; accent?: string; keyword?: string; string?: string; number?: string; comment?: string; hue?: number; tint?: number; tier?: number; species?: string }
+  data: { class?: string; color?: string; emoji?: string | string[]; sound?: string; hat?: string; skin?: string; price?: number; base?: string; bg?: string; fg?: string; accent?: string; keyword?: string; string?: string; number?: string; comment?: string; hue?: number; tint?: number; tier?: number; species?: string; art?: string; layer?: string; surface?: 'wall' | 'floor'; key?: string }
   source: string
 }
 

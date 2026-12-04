@@ -1,10 +1,12 @@
 // Dev tool: renders every sprite to a PNG sheet so the pixel art can be reviewed.
 //   node scripts/sprite-sheet.ts out.png            → Chomp, hats, skins, eggs, icons + the whole critter cast
 //   node scripts/sprite-sheet.ts out.png roo,frog   → just those critters (every expression, hat and skin)
+//   node scripts/sprite-sheet.ts out.png den        → den furniture, walls and floors (SPEC §33)
 import { writeFileSync } from 'node:fs'
 import { deflateSync } from 'node:zlib'
 import { toRGBA, type Grid, type Palette } from '../src/lib/pixel.ts'
 import { SPECIES_LIST } from '../src/lib/critters.ts'
+import { DEN_ITEMS, DEN_PALETTE, denArt, FLOOR_IDS, surfaceGrid, WALL_IDS } from '../src/lib/den.ts'
 import { critterAvatar, critterMascot, critterPalette, critterPeek, crocAvatar, crocMascot, crocPalette, crocPeek, EGG, EGG_CRACKED, HATCHLING, HATS, ICON_PALETTE, ICONS, SKINS, TIER_HATS } from '../src/lib/sprites.ts'
 
 const SCALE = 6, GAP = 4, BG = [0x14, 0x24, 0x1a]
@@ -23,7 +25,13 @@ const items: { g: Grid; p: Palette }[][] = [
 
 // focus mode: every expression / hat / skin for the named critters
 const only = process.argv[3]?.split(',').filter(Boolean)
-if (only?.length) {
+if (only?.[0] === 'den') {
+  items.length = 0
+  const row = (ids: typeof DEN_ITEMS) => ids.map((d) => ({ g: denArt(d.art), p: DEN_PALETTE }))
+  items.push(row(DEN_ITEMS.slice(0, 12)), row(DEN_ITEMS.slice(12)))
+  const surf = (kind: 'wall' | 'floor', id: string) => { const s = surfaceGrid(kind, id); return { g: s.grid.map((r) => r.slice(0, 60).replace(/\./g, '~')).slice(0, 30), p: { ...DEN_PALETTE, '~': s.base } } }
+  items.push([...WALL_IDS.map((id) => surf('wall', id)), ...FLOOR_IDS.map((id) => surf('floor', id))])
+} else if (only?.length) {
   items.length = 0
   for (const id of only) {
     const p = critterPalette(id)

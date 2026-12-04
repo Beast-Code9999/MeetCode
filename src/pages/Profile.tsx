@@ -156,6 +156,7 @@ export default function Profile() {
         {!isMe && me?.rival_id === user.id && <Chip tone="danger">😤 Your rival</Chip>}
         {isMe && tierFor(user.mp).name === 'MeetCode Legend' && <PixelButton tone="mango" icon="star" onClick={() => setPrestigeOpen(true)}>Prestige</PixelButton>}
         {isMe && <PixelButton tone="stone" icon="hammer" to="/settings">Customise critter</PixelButton>}
+        {!user.is_guest && <PixelButton tone="stone" icon="home" to={`/den/${user.username}`}>{isMe ? 'My den' : 'Visit den'}</PixelButton>}
         {isMe && user.is_guest && <PixelButton tone="mango" icon="star" onClick={() => openSignup()}>Save my progress</PixelButton>}
       </div>
 

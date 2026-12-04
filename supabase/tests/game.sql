@@ -718,6 +718,45 @@ begin
       assert public.get_side_quests_of(g) = '{}'::jsonb, 'stats: a guest''s chests are invisible';
     end;
 
+    -- ── §33 dens: only owned/starter furniture, unique, in the room; Cosy once per friend (+5 coins to the owner)
+    declare d jsonb; c0 int;
+    begin
+      perform pg_temp.act(u1);
+      perform public.save_den('[{"i":"den-crate","x":10,"y":90},{"i":"den-poster_hello","x":40,"y":10,"f":true}]', 'wood', 'planks');
+      d := public.get_den('t_alice');
+      assert jsonb_array_length(d -> 'layout') = 2 and (d -> 'layout' -> 1 ->> 'f')::bool, 'den: starters save (flip kept)';
+      failed := false;
+      begin perform public.save_den('[{"i":"den-arcade","x":10,"y":60}]', 'wood', 'planks'); exception when others then failed := true; end;
+      assert failed, 'den: unowned furniture rejected';
+      failed := false;
+      begin perform public.save_den('[{"i":"den-crate","x":10,"y":90},{"i":"den-crate","x":50,"y":90}]', 'wood', 'planks'); exception when others then failed := true; end;
+      assert failed, 'den: no duplicates';
+      failed := false;
+      begin perform public.save_den('[{"i":"den-crate","x":999,"y":90}]', 'wood', 'planks'); exception when others then failed := true; end;
+      assert failed, 'den: must be inside the room';
+      failed := false;
+      begin perform public.save_den('[]', 'stars', 'planks'); exception when others then failed := true; end;
+      assert failed, 'den: unowned wallpaper rejected';
+      update public.profiles set coins = 1000 where id = u1;
+      perform public.buy_cosmetic('den-arcade'); perform public.buy_cosmetic('wall-stars');
+      perform public.save_den('[{"i":"den-arcade","x":10,"y":60}]', 'stars', 'planks');
+      assert (public.get_den('t_alice') ->> 'wall') = 'stars', 'den: bought things can be placed';
+      failed := false;
+      begin perform public.buy_cosmetic('den-crate'); exception when others then failed := true; end;
+      assert failed, 'den: starters are not for sale';
+      select coins into c0 from public.profiles where id = u1;
+      perform pg_temp.act(u2);
+      assert (public.like_den(u1) ->> 'likes')::int = 1, 'den: cosy';
+      perform public.like_den(u1);
+      assert (select coins from public.profiles where id = u1) = c0 + 5, 'den: owner gets +5 once per friend';
+      assert exists (select 1 from public.notifications where user_id = u1 and type = 'den_like'), 'den: owner is pinged';
+      assert (public.get_den('t_alice') ->> 'liked')::bool, 'den: liked flag';
+      failed := false;
+      begin perform public.like_den(u2); exception when others then failed := true; end;
+      assert failed, 'den: can''t cosy your own';
+      assert (public.get_den('t_bob') -> 'layout') = 'null'::jsonb, 'den: undecorated den has no layout';
+    end;
+
     raise exception 'MEETCODE_TESTS_OK';
   exception when others then
     if sqlerrm = 'MEETCODE_TESTS_OK' then

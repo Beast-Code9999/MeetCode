@@ -30,6 +30,7 @@ const ArenaLive = lazy(() => import('./pages/ArenaLive'))
 const Leaderboard = lazy(() => import('./pages/Leaderboard'))
 const Pass = lazy(() => import('./pages/Pass'))
 const Shop = lazy(() => import('./pages/Shop'))
+const Den = lazy(() => import('./pages/Den'))
 const Profile = lazy(() => import('./pages/Profile'))
 const Settings = lazy(() => import('./pages/Settings'))
 const Admin = lazy(() => import('./pages/Admin'))
@@ -71,6 +72,8 @@ function Gate() {
                     <Route path="/quest/:username" element={<QuestVisit />} />
                     <Route path="/pass" element={<Pass />} />
                     <Route path="/shop" element={<Shop />} />
+                    <Route path="/den" element={<Den />} />
+                    <Route path="/den/:username" element={<Den />} />
                     <Route path="/profile/:username" element={<Profile />} />
                     <Route path="/settings" element={<Settings />} />
                     <Route path="/admin" element={<Admin />} />

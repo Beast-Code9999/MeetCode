@@ -1050,3 +1050,37 @@ Bot rows:
 **At the campfire.** Chomp sits behind the fire. His mood is `chompMood()`: asleep from 23:00 to 05:00, happy once half the crew has solved something today, hungry/sad after noon with no solves, idle otherwise. New posts and replies pop up over his head.
 
 The username `chomp` is reserved.
+
+## 33. Dens 🏠 (added 2026-12-04)
+Every critter has a den: a little pixel room at `/den/:username`. You can get there from the More menu ("My Den") and from every profile ("Visit den"). Coins buy furniture, and friends can drop by.
+
+**Shop.** There's a new **Den** tab in the Trading Post. Den things are cosmetics with `type = 'den'`, bought with `buy_cosmetic`. The price mix:
+
+| Range | Items |
+|---|---|
+| 30–80 🪙 | Big fern, Big-O poster, cactus, rugs, wall clock, floor lamp, mug shelf, fairy lights, window, beanbag, gaming chair |
+| 90–300 🪙 | Bookshelf, coding desk, neon `</>` sign, comfy bed, barra tank, trophy cabinet, server rack |
+| Big goals | Arcade cabinet (500), Golden Chomp statue (800) |
+| Wallpapers | Timber (free), Mint 40, Red brick 60, Jungle 80, Night sky 120 |
+| Floors | Floorboards (free), Teal carpet 50, Checker tiles 60, Indoor lawn 80 |
+
+Everyone starts with three free starters: a milk crate, a pot plant and a Hello World poster (`source = 'starter'`, not for sale).
+
+**The room** is 200×120 art pixels, drawn as one SVG (`src/components/den/DenRoom.tsx`), with the wall on top and the floor below.
+- Wall things hang on the wall, rugs lie flat on the floor, and everything else stands on the floor. Floor things are drawn back to front by their feet (`drawOrder`).
+- The window shows the live Darwin sky, the trophy cup takes the owner's tier colour, and the neon sign glows at night.
+- Your critter wanders around the room, and falls asleep from 11pm to 6am.
+
+**Decorating** (owner only):
+- **Decorate** opens a tray of things you own but haven't placed. Tap one to drop it in.
+- Drag things around; they snap into their zone (`clampPlace`). Tap one for Flip, Put away and arrow nudges.
+- Pick a wallpaper and floor (locked ones show 🔒).
+- **Save den** calls `save_den(layout, wall, floor)`. The server checks that every item is starter or owned, used once, at most 40 items, inside the room, and that you own the wallpaper and floor.
+
+**Visiting.** Friends press **🔥 Cosy!** (`like_den`). It works once per friend per den, can't be used on your own den, and is members only. The first time each friend does it, the owner gets +5 🪙 and a `den_like` ping. The den also shows a count of cosies and the last 8 visitors.
+
+`get_den(username)` returns the owner, layout (`null` = never decorated, so the starter room is shown), wall, floor, likes, whether you've liked it, and visitors. Guests' dens are invisible, like guests everywhere else.
+
+**Data:** `dens(user_id pk, layout jsonb, wall, floor, updated_at)` and `den_likes(owner, user_id, pk(owner, user_id))`. Both have RLS on and no policies; all access is through RPCs.
+
+The art, prices and placement rules live in `src/lib/den.ts`. The catalogue rows in `schema.sql` must match it (`den.test.ts` checks this). Preview the art with `node scripts/sprite-sheet.ts out.png den`.

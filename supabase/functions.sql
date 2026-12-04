@@ -2352,6 +2352,76 @@ end;
 $$;
 
 -- ═════════════════════════════════════════════════════════════ 15. permissions
+-- ═════════════════════════════════════════════════════════════ 18. Dens (SPEC §33)
+-- Starter furniture/styles are everyone's; the rest must be in your wardrobe (bought via buy_cosmetic).
+create or replace function public.owns_den_thing(p_user uuid, p_id text)
+returns bool language sql stable security definer set search_path = '' as $$
+  select exists (select 1 from public.cosmetics c where c.id = p_id and c.type = 'den'
+    and (c.source = 'starter' or exists (select 1 from public.user_cosmetics u where u.user_id = p_user and u.cosmetic_id = p_id)));
+$$;
+
+create or replace function public.save_den(p_layout jsonb, p_wall text, p_floor text)
+returns jsonb language plpgsql security definer set search_path = '' as $$
+declare v_uid uuid := auth.uid(); e jsonb; v_ids text[] := '{}'; v_clean jsonb := '[]'; v_id text; v_x int; v_y int;
+begin
+  perform public.assert_member('decorate a den');
+  if jsonb_typeof(p_layout) is distinct from 'array' then raise exception 'Bad layout'; end if;
+  if jsonb_array_length(p_layout) > 40 then raise exception 'That''s a lot of stuff! Max 40 things in a den.'; end if;
+  for e in select * from jsonb_array_elements(p_layout) loop
+    v_id := e ->> 'i';
+    if v_id is null or v_id = any (v_ids) then raise exception 'Each thing can only go in once'; end if;
+    if not exists (select 1 from public.cosmetics where id = v_id and type = 'den' and data ? 'art') then raise exception 'Unknown furniture %', v_id; end if;
+    if not public.owns_den_thing(v_uid, v_id) then raise exception 'You don''t own %', v_id; end if;
+    begin
+      v_x := (e ->> 'x')::int; v_y := (e ->> 'y')::int;
+    exception when others then raise exception 'Bad position';
+    end;
+    if v_x is null or v_y is null or v_x < 0 or v_x > 200 or v_y < 0 or v_y > 120 then raise exception 'Out of the room'; end if;
+    v_ids := v_ids || v_id;
+    v_clean := v_clean || jsonb_build_array(jsonb_build_object('i', v_id, 'x', v_x, 'y', v_y) || case when (e ->> 'f')::bool then '{"f":true}'::jsonb else '{}'::jsonb end);
+  end loop;
+  if not public.owns_den_thing(v_uid, 'wall-' || p_wall) then raise exception 'You don''t own that wallpaper'; end if;
+  if not public.owns_den_thing(v_uid, 'floor-' || p_floor) then raise exception 'You don''t own that floor'; end if;
+  insert into public.dens (user_id, layout, wall, floor, updated_at) values (v_uid, v_clean, p_wall, p_floor, now())
+  on conflict (user_id) do update set layout = excluded.layout, wall = excluded.wall, floor = excluded.floor, updated_at = now();
+  return jsonb_build_object('saved', jsonb_array_length(v_clean));
+end;
+$$;
+
+-- A den to look at: yours or a friend's (guests are invisible, like everywhere else). layout null = never decorated.
+create or replace function public.get_den(p_username text)
+returns jsonb language sql stable security definer set search_path = '' as $$
+  select jsonb_build_object(
+    'owner', jsonb_build_object('id', p.id, 'username', p.username, 'croc', p.croc, 'equipped', p.equipped, 'mp', p.mp),
+    'layout', d.layout, 'wall', coalesce(d.wall, 'wood'), 'floor', coalesce(d.floor, 'planks'), 'updated_at', d.updated_at,
+    'likes', (select count(*) from public.den_likes l where l.owner = p.id),
+    'liked', exists (select 1 from public.den_likes l where l.owner = p.id and l.user_id = auth.uid()),
+    'visitors', coalesce((select jsonb_agg(q.username order by q.created_at desc) from (
+        select pr.username, l.created_at from public.den_likes l join public.profiles pr on pr.id = l.user_id
+        where l.owner = p.id order by l.created_at desc limit 8) q), '[]'::jsonb))
+  from public.profiles p left join public.dens d on d.user_id = p.id
+  where lower(p.username) = lower(p_username) and auth.uid() is not null and (not p.is_guest or p.id = auth.uid());
+$$;
+
+-- 🔥 Cosy! Once per friend per den; the owner gets +5 coins and a ping the first time each friend does it.
+create or replace function public.like_den(p_owner uuid)
+returns jsonb language plpgsql security definer set search_path = '' as $$
+declare v_uid uuid := auth.uid(); v_name text; v_n int;
+begin
+  perform public.assert_member('cheer a den');
+  if p_owner = v_uid then raise exception 'You can''t cosy your own den 😄'; end if;
+  if not exists (select 1 from public.profiles where id = p_owner and not is_guest) then raise exception 'No such den'; end if;
+  insert into public.den_likes (owner, user_id) values (p_owner, v_uid) on conflict do nothing;
+  if found then
+    select username into v_name from public.profiles where id = v_uid;
+    perform public.award_coins(p_owner, 5, 'den_like');
+    perform public.notify(p_owner, 'den_like', jsonb_build_object('from', v_name));
+  end if;
+  select count(*) into v_n from public.den_likes where owner = p_owner;
+  return jsonb_build_object('likes', v_n);
+end;
+$$;
+
 do $$
 declare f record;
 begin
@@ -2379,7 +2449,8 @@ grant execute on function
   public.get_missions(), public.claim_mission(text), public.claim_chest(), public.buy_cosmetic(text),
   public.my_side_quests(), public.claim_side_quest(text),
   public.get_profile_extras(uuid, int), public.get_bugle(date), public.get_group_stats(timestamptz), public.get_side_quests_of(uuid),
-  public.chomp_reply(bigint, text), public.chomp_today(), public.answer_chomp_quiz(int), public.claim_chomp_dare()
+  public.chomp_reply(bigint, text), public.chomp_today(), public.answer_chomp_quiz(int), public.claim_chomp_dare(),
+  public.save_den(jsonb, text, text), public.get_den(text), public.like_den(uuid)
 to authenticated;
 
 do $$

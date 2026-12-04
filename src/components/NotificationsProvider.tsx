@@ -122,6 +122,10 @@ export function NotificationsProvider({ children }: { children: ReactNode }) {
           play('mission')
           push({ tone: 'success', croc: 'chomp', title: `Your nudge worked! ${p.who} is coding`, body: '+10 XP for both of you' })
           break
+        case 'den_like':
+          play('coin')
+          push({ tone: 'celebrate', emoji: '🏠', title: `${p.from} thinks your den is cosy! 🔥`, body: '+5 coins', actions: [{ label: 'Open den', primary: true, onClick: () => navigate('/den') }] })
+          break
         case 'mention':
           play('pop')
           push({ emoji: '💬', title: `${p.by} mentioned you`, body: String(p.snippet ?? ''), actions: [{ label: 'Open', primary: true, onClick: () => navigate(p.kind === 'chat' ? (String(p.room).startsWith('meet:') ? `/meet/${String(p.room).slice(5)}` : '/chat') : '/') }] })

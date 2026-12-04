@@ -28,6 +28,7 @@ const PRIMARY: Item[] = [
 const MORE: Item[] = [
   { to: '/arena', label: 'Battle Royale', icon: 'colosseum' },
   { to: '/pass', label: 'Season Pass', icon: 'ticket' },
+  { to: '/den', label: 'My Den', icon: 'home' },
   { to: '/shop', label: 'Shop & Wardrobe', icon: 'cart' },
   { to: '/bugle', label: 'Billabong Bugle', icon: 'book' },
 ]
